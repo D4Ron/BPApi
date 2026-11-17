@@ -1,0 +1,13 @@
+packages:
+  - apps/*
+  - packages/*
+  - tools/*
+
+onlyBuiltDependencies:
+  - argon2
+  - sharp
+  - esbuild
+  - "@biomejs/biome"
+  - cpu-features
+  - ssh2
+  - protobufjs

@@ -1,0 +1,30 @@
+{
+  "name": "bonplan",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.34.9",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev:api": "pnpm --filter @kapi/bonplan-api dev",
+    "dev:admin": "pnpm --filter @kapi/bonplan-admin dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "test": "pnpm -r test",
+    "db:generate": "pnpm --filter @kapi/bonplan-api db:generate",
+    "db:migrate": "pnpm --filter @kapi/bonplan-api db:migrate",
+    "db:seed": "pnpm --filter @kapi/bonplan-api db:seed",
+    "sdk:generate": "pnpm --filter @kapi/bonplan-api openapi:dump && pnpm --filter @kapi/bonplan-sdk generate",
+    "compose:up": "docker compose -f docker/compose.yml up -d",
+    "compose:down": "docker compose -f docker/compose.yml down"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.8",
+    "@types/node": "^24.19.2",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.0"
+  }
+}

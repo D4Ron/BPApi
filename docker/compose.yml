@@ -1,0 +1,73 @@
+# Dev services on non-conflicting ports (CLAUDE.md §3).
+#   docker compose -f docker/compose.yml up -d                 # deps only, run the API with pnpm dev:api
+#   docker compose -f docker/compose.yml --profile app up -d   # + the API container (needs .env)
+#   docker compose -f docker/compose.yml --profile av up -d    # + ClamAV (ingestion, phase 4)
+name: bonplan
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: bonplan
+      POSTGRES_PASSWORD: bonplan
+      POSTGRES_DB: bonplan
+    ports: ["${BONPLAN_PG_PORT:-5545}:5432"]
+    # Postgres 18 images keep data under /var/lib/postgresql/<major>/…; mount the parent.
+    volumes: ["pgdata:/var/lib/postgresql"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bonplan -d bonplan"]
+      interval: 5s
+      retries: 10
+
+  valkey:
+    image: valkey/valkey:8-alpine
+    command: ["valkey-server", "--appendonly", "yes"]
+    ports: ["6391:6379"]
+    volumes: ["valkeydata:/data"]
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 5s
+      retries: 10
+
+  # MinIO no longer publishes images on Docker Hub or quay.io; this is the community fork
+  # (drop-in, same CLI and S3 API). Any S3-compatible server works.
+  minio:
+    image: pgsty/minio:RELEASE.2026-08-04T00-00-00Z
+    command: ["server", "/data", "--console-address", ":9001"]
+    environment:
+      MINIO_ROOT_USER: bonplan
+      MINIO_ROOT_PASSWORD: bonplan-dev-secret
+    ports: ["9110:9000", "9111:9001"]
+    volumes: ["miniodata:/data"]
+
+  mailpit:
+    image: axllent/mailpit:v1.27
+    ports: ["8035:8025", "1035:1025"]
+
+  clamav:
+    image: clamav/clamav:stable
+    profiles: ["av"]
+    # TCP 3310, reachable only inside the compose network.
+    expose: ["3310"]
+
+  api:
+    profiles: ["app"]
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    env_file: ../.env
+    environment:
+      DATABASE_URL: postgres://bonplan:bonplan@postgres:5432/bonplan
+      VALKEY_URL: redis://valkey:6379
+      S3_ENDPOINT: http://minio:9000
+      MIGRATE_ON_START: "true"
+    ports: ["4100:4100"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      valkey: { condition: service_healthy }
+      minio: { condition: service_started }
+
+volumes:
+  pgdata:
+  valkeydata:
+  miniodata:
