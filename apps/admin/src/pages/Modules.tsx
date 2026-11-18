@@ -23,11 +23,11 @@ export function ModulesPage() {
   if (modules.isPending || sites.isPending) return <Loading />;
   return (
     <>
-      <PageTitle>Modules</PageTitle>
-      <p className="-mt-4 mb-6 text-sm text-slate-600">
-        Chaque fonctionnalité au-delà du socle est un module, activé site par site.
-        {me.role !== 'super_admin' && ' Seul un super administrateur peut changer ces réglages.'}
-      </p>
+      <PageTitle
+        subtitle={`Chaque fonctionnalité au-delà du socle est un module, activé site par site.${me.role !== 'super_admin' ? ' Seul un super administrateur peut changer ces réglages.' : ''}`}
+      >
+        Modules
+      </PageTitle>
       <ErrorBox error={modules.error ?? sites.error} />
       <div className="space-y-6">
         {modules.data?.map((m) => (

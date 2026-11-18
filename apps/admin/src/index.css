@@ -1,8 +1,179 @@
+@import "@fontsource-variable/inter";
 @import "tailwindcss";
 
+/*
+ * Kapi Consult / KBS look: KBS navy (#002060) as the brand, a brighter blue for actions (as in the
+ * KBS mockups), the Kapi yellow (#F8E05A) as a sparing accent, and the pale #F2F8FE as surface.
+ */
 @theme {
-  --color-brand-50: #fdf2f8;
-  --color-brand-100: #fce7f3;
-  --color-brand-600: #c0185a;
-  --color-brand-700: #9d174d;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-navy-950: #00102f;
+  --color-navy-900: #001a47;
+  --color-navy-800: #002060;
+  --color-navy-700: #0a2f7a;
+
+  --color-brand-50: #eef5ff;
+  --color-brand-100: #dbe8ff;
+  --color-brand-200: #bdd5ff;
+  --color-brand-300: #8fb8fb;
+  --color-brand-400: #5b93f2;
+  --color-brand-500: #2f6fe4;
+  --color-brand-600: #1a5ccf;
+  --color-brand-700: #154aa8;
+  --color-brand-800: #163f86;
+
+  --color-accent-300: #fbec9a;
+  --color-accent-400: #f8e05a;
+  --color-accent-500: #e9c92c;
+
+  --color-surface: #f4f7fc;
+
+  --shadow-card: 0 1px 2px rgb(16 24 40 / 0.04), 0 1px 3px rgb(16 24 40 / 0.06);
+  --shadow-lift: 0 10px 30px -12px rgb(0 32 96 / 0.25);
+
+  --animate-fade-up: fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade-in: fade-in 0.35s ease-out both;
+  --animate-scale-in: scale-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-slide-in: slide-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-float: float 9s ease-in-out infinite;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  --animate-pulse-dot: pulse-dot 2s ease-out infinite;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes scale-in {
+    from {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes slide-in {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: none;
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+      transform: translate3d(0, -18px, 0) scale(1.04);
+    }
+  }
+  @keyframes shimmer {
+    from {
+      background-position: -400px 0;
+    }
+    to {
+      background-position: 400px 0;
+    }
+  }
+  @keyframes pulse-dot {
+    0% {
+      box-shadow: 0 0 0 0 rgb(34 197 94 / 0.55);
+    }
+    70% {
+      box-shadow: 0 0 0 7px rgb(34 197 94 / 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgb(34 197 94 / 0);
+    }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+  body {
+    background: var(--color-surface);
+    color: var(--color-slate-900);
+  }
+  ::selection {
+    background: var(--color-brand-200);
+  }
+}
+
+/* Stagger children: <div className="stagger"> … each child fades up a little later. */
+.stagger > * {
+  animation: var(--animate-fade-up);
+}
+.stagger > *:nth-child(2) {
+  animation-delay: 60ms;
+}
+.stagger > *:nth-child(3) {
+  animation-delay: 120ms;
+}
+.stagger > *:nth-child(4) {
+  animation-delay: 180ms;
+}
+.stagger > *:nth-child(5) {
+  animation-delay: 240ms;
+}
+.stagger > *:nth-child(n + 6) {
+  animation-delay: 300ms;
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #eef2f8 0%, #f8fafd 50%, #eef2f8 100%);
+  background-size: 800px 100%;
+  animation: var(--animate-shimmer);
+}
+
+/* Server-rendered article bodies in previews. */
+.rich h2 {
+  font-weight: 600;
+  font-size: 1rem;
+  margin: 0.75rem 0 0.25rem;
+}
+.rich p {
+  margin: 0.4rem 0;
+}
+.rich ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+.rich a {
+  color: var(--color-brand-600);
+  text-decoration: underline;
+}
+
+/* Users who ask for less motion get none; !important is needed to beat per-element animations. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    /* biome-ignore lint/complexity/noImportantStyles: must override every animation */
+    animation-duration: 0.01ms !important;
+    /* biome-ignore lint/complexity/noImportantStyles: must override every animation */
+    animation-iteration-count: 1 !important;
+    /* biome-ignore lint/complexity/noImportantStyles: must override every transition */
+    transition-duration: 0.01ms !important;
+  }
 }

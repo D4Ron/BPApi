@@ -297,8 +297,8 @@ export function SaveBar({
   extra?: ReactNode;
 }) {
   return (
-    <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-      <h1 className="text-2xl font-bold tracking-tight">{title}</h1>
+    <div className="sticky top-16 z-10 -mx-4 mb-7 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/70 bg-surface/85 px-4 py-4 backdrop-blur-xl sm:-mx-6 sm:px-6 lg:-mx-10 lg:px-10 animate-fade-up">
+      <h1 className="text-2xl font-bold tracking-tight text-slate-900">{title}</h1>
       <div className="flex gap-2">
         {extra}
         {onDelete && (

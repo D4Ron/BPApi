@@ -11,7 +11,10 @@ export function SitesPage() {
   const [creating, setCreating] = useState(false);
   return (
     <>
-      <PageTitle actions={me.role === 'super_admin' && <Button onClick={() => setCreating(true)}>Nouveau site</Button>}>
+      <PageTitle
+        subtitle="Les sites du groupe qui lisent l’API : langues, origines autorisées, sections et clés."
+        actions={me.role === 'super_admin' && <Button onClick={() => setCreating(true)}>Nouveau site</Button>}
+      >
         Sites
       </PageTitle>
       {creating && <NewSite onDone={() => setCreating(false)} />}

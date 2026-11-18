@@ -32,7 +32,7 @@ export function UsersPage() {
   });
   return (
     <>
-      <PageTitle>Utilisateurs</PageTitle>
+      <PageTitle subtitle="Super administrateurs et éditeurs, avec les sites que chacun gère.">Utilisateurs</PageTitle>
       <NewUser sites={sites.data ?? []} />
       <Card className="mt-6">
         {users.isPending ? (

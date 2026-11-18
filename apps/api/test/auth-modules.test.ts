@@ -187,7 +187,17 @@ describe('api keys', () => {
     expect((await app.inject({ url: `/v1/sites/${site.slug}`, headers: { 'x-bonplan-key': secret } })).statusCode).toBe(
       200,
     );
+    // The admin sees the site as connected once a public read used the key.
+    const siteInfo = async () => (await app.inject({ url: `/v1/admin/sites/${site.id}`, headers: admin.get })).json();
+    let conn = (await siteInfo()).connection;
+    for (let i = 0; i < 20 && !conn.lastApiCallAt; i++) {
+      await new Promise((r) => setTimeout(r, 50)); // lastUsedAt is written in the background
+      conn = (await siteInfo()).connection;
+    }
+    expect(conn.activeKeys).toBe(1);
+    expect(conn.lastApiCallAt).toBeTruthy();
     await app.inject({ method: 'POST', url: `/v1/admin/keys/${key.id}/revoke`, headers: admin.write });
+    expect((await siteInfo()).connection.activeKeys).toBe(0);
     expect((await app.inject({ url: `/v1/sites/${site.slug}`, headers: { 'x-bonplan-key': secret } })).statusCode).toBe(
       401,
     );

@@ -1,8 +1,21 @@
 import { useQuery } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
+import { FileText, Plus } from 'lucide-react';
 import { useState } from 'react';
 import { api, formatDate, phaseLabels, type Site, statusLabels, type Tender } from '../../api.ts';
-import { Badge, Card, ErrorBox, Input, Loading, PageTitle, Select, Table, Td } from '../../ui.tsx';
+import {
+  Badge,
+  Card,
+  EmptyState,
+  ErrorBox,
+  Input,
+  Loading,
+  linkButton,
+  PageTitle,
+  Select,
+  Table,
+  Td,
+} from '../../ui.tsx';
 
 export function TendersPage() {
   const [siteId, setSiteId] = useState('');
@@ -21,13 +34,10 @@ export function TendersPage() {
   return (
     <>
       <PageTitle
+        subtitle="Appels d’offres des sociétés du groupe, avec leurs consignes de réponse."
         actions={
-          <Link
-            to="/tenders/$id"
-            params={{ id: 'nouveau' }}
-            className="rounded-md bg-brand-600 px-3 py-2 text-sm font-medium text-white hover:bg-brand-700"
-          >
-            Nouvel appel d'offres
+          <Link to="/tenders/$id" params={{ id: 'nouveau' }} className={linkButton}>
+            <Plus className="size-4" /> Nouvel appel d'offres
           </Link>
         }
       >
@@ -57,7 +67,9 @@ export function TendersPage() {
         {list.isPending ? (
           <Loading />
         ) : list.data?.items.length === 0 ? (
-          <p className="text-sm text-slate-500">Aucun appel d'offres.</p>
+          <EmptyState icon={FileText} title="Aucun appel d'offres">
+            Modifiez les filtres ou créez-en un nouveau.
+          </EmptyState>
         ) : (
           <Table head={['Référence', 'Intitulé', 'Émetteur', 'Phase', 'Statut', 'Date limite']}>
             {list.data?.items.map((t) => {

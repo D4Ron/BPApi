@@ -513,6 +513,10 @@ export interface paths {
                             notificationEmails: string[];
                             autoPublishIngested: boolean;
                             captchaRequired: boolean;
+                            connection: {
+                                activeKeys: number;
+                                lastApiCallAt: string | null;
+                            };
                             /** Format: date-time */
                             createdAt: string;
                             /** Format: date-time */
@@ -579,6 +583,10 @@ export interface paths {
                             notificationEmails: string[];
                             autoPublishIngested: boolean;
                             captchaRequired: boolean;
+                            connection: {
+                                activeKeys: number;
+                                lastApiCallAt: string | null;
+                            };
                             /** Format: date-time */
                             createdAt: string;
                             /** Format: date-time */
@@ -632,6 +640,10 @@ export interface paths {
                             notificationEmails: string[];
                             autoPublishIngested: boolean;
                             captchaRequired: boolean;
+                            connection: {
+                                activeKeys: number;
+                                lastApiCallAt: string | null;
+                            };
                             /** Format: date-time */
                             createdAt: string;
                             /** Format: date-time */
@@ -691,6 +703,10 @@ export interface paths {
                             notificationEmails: string[];
                             autoPublishIngested: boolean;
                             captchaRequired: boolean;
+                            connection: {
+                                activeKeys: number;
+                                lastApiCallAt: string | null;
+                            };
                             /** Format: date-time */
                             createdAt: string;
                             /** Format: date-time */

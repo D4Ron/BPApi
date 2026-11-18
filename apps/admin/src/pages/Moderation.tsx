@@ -1,8 +1,9 @@
 /** Moderation queue: ingested articles waiting for review (CLAUDE.md §5). */
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
+import { ShieldCheck } from 'lucide-react';
 import { type Article, api, formatDate, type Site } from '../api.ts';
-import { Button, Card, ErrorBox, Loading, PageTitle } from '../ui.tsx';
+import { Button, Card, EmptyState, ErrorBox, Loading, PageTitle } from '../ui.tsx';
 
 export function ModerationPage() {
   const qc = useQueryClient();
@@ -19,17 +20,17 @@ export function ModerationPage() {
   const name = (id: string | null) => sites.data?.find((s) => s.id === id)?.name ?? '—';
   return (
     <>
-      <PageTitle>Modération</PageTitle>
-      <p className="-mt-4 mb-6 text-sm text-slate-600">
-        Articles reçus par l'API d'ingestion (ou passés en relecture). Rien n'est visible sur les sites avant
-        approbation, sauf si le site publie automatiquement.
-      </p>
+      <PageTitle subtitle="Articles reçus par l’API d’ingestion ou passés en relecture. Rien n’est visible sur les sites avant approbation, sauf publication automatique.">
+        Modération
+      </PageTitle>
       <ErrorBox error={queue.error ?? decide.error} />
       {queue.isPending ? (
         <Loading />
       ) : queue.data?.items.length === 0 ? (
         <Card>
-          <p className="text-sm text-slate-500">Rien à relire.</p>
+          <EmptyState icon={ShieldCheck} title="Rien à relire">
+            Tout est à jour. Les nouveaux articles reçus apparaîtront ici.
+          </EmptyState>
         </Card>
       ) : (
         <div className="space-y-4">

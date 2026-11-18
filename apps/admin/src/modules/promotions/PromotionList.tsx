@@ -1,8 +1,21 @@
 import { useQuery } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
+import { Megaphone, Plus } from 'lucide-react';
 import { useState } from 'react';
 import { api, formatDate, type Promotion, type Site, statusLabels } from '../../api.ts';
-import { Badge, Card, ErrorBox, Input, Loading, PageTitle, Select, Table, Td } from '../../ui.tsx';
+import {
+  Badge,
+  Card,
+  EmptyState,
+  ErrorBox,
+  Input,
+  Loading,
+  linkButton,
+  PageTitle,
+  Select,
+  Table,
+  Td,
+} from '../../ui.tsx';
 
 export function PromotionsPage() {
   const [siteId, setSiteId] = useState('');
@@ -21,13 +34,10 @@ export function PromotionsPage() {
   return (
     <>
       <PageTitle
+        subtitle="Affiches ZenCard et cartes d’offres, publiées une fois et diffusées sur plusieurs sites."
         actions={
-          <Link
-            to="/promotions/$id"
-            params={{ id: 'nouvelle' }}
-            className="rounded-md bg-brand-600 px-3 py-2 text-sm font-medium text-white hover:bg-brand-700"
-          >
-            Nouvelle promotion
+          <Link to="/promotions/$id" params={{ id: 'nouvelle' }} className={linkButton}>
+            <Plus className="size-4" /> Nouvelle promotion
           </Link>
         }
       >
@@ -57,7 +67,9 @@ export function PromotionsPage() {
         {promos.isPending ? (
           <Loading />
         ) : promos.data?.items.length === 0 ? (
-          <p className="text-sm text-slate-500">Aucune promotion.</p>
+          <EmptyState icon={Megaphone} title="Aucune promotion">
+            Modifiez les filtres ou créez-en un nouveau.
+          </EmptyState>
         ) : (
           <Table head={['', 'Titre', 'Type', 'Statut', 'Sites', 'Fenêtre', 'Modifiée']}>
             {promos.data?.items.map((p) => {

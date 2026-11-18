@@ -1,7 +1,8 @@
 import { useInfiniteQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { api, formatDate } from '../api.ts';
-import { Button, Card, ErrorBox, Input, Loading, PageTitle, Table, Td } from '../ui.tsx';
+import { AUDIT_ACTIONS, auditAction } from '../labels.ts';
+import { Button, Card, ErrorBox, IconChip, Loading, PageTitle, Select, Table, Td } from '../ui.tsx';
 
 type Entry = {
   id: string;
@@ -30,14 +31,19 @@ export function AuditPage() {
   const rows = q.data?.pages.flatMap((p) => p.items) ?? [];
   return (
     <>
-      <PageTitle>Journal d'audit</PageTitle>
+      <PageTitle subtitle="Chaque action de l’admin, de l’API d’ingestion et chaque changement de module.">
+        Journal d'audit
+      </PageTitle>
       <Card>
         <div className="mb-4 max-w-xs">
-          <Input
-            placeholder="Filtrer par action (ex. module.enable)"
-            value={action}
-            onChange={(e) => setAction(e.target.value.trim())}
-          />
+          <Select value={action} onChange={(e) => setAction(e.target.value)} aria-label="Filtrer par action">
+            <option value="">Toutes les actions</option>
+            {Object.entries(AUDIT_ACTIONS).map(([k, [label]]) => (
+              <option key={k} value={k}>
+                {label}
+              </option>
+            ))}
+          </Select>
         </div>
         <ErrorBox error={q.error} />
         {q.isPending ? (
@@ -49,7 +55,13 @@ export function AuditPage() {
                 <Td className="whitespace-nowrap">{formatDate(r.at)}</Td>
                 <Td>{r.actorEmail ?? (r.actorKeyId ? `clé ${r.actorKeyId.slice(0, 8)}` : '—')}</Td>
                 <Td>
-                  <code>{r.action}</code>
+                  <div className="flex items-center gap-2.5">
+                    <IconChip icon={auditAction(r.action)[1]} color={auditAction(r.action)[2]} />
+                    <div>
+                      <p className="font-medium text-slate-800">{auditAction(r.action)[0]}</p>
+                      <code className="text-[11px] text-slate-400">{r.action}</code>
+                    </div>
+                  </div>
                 </Td>
                 <Td className="text-xs">
                   {r.targetType} {r.targetId?.slice(0, 13)}

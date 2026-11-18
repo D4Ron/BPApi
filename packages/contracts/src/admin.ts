@@ -65,6 +65,8 @@ export const AdminSite = z.object({
   notificationEmails: z.array(z.string()),
   autoPublishIngested: z.boolean(),
   captchaRequired: z.boolean(),
+  /** Whether the site reads the API: its active publishable keys and their most recent use. */
+  connection: z.object({ activeKeys: z.number().int(), lastApiCallAt: IsoDateTime.nullable() }),
   createdAt: IsoDateTime,
   updatedAt: IsoDateTime,
 });

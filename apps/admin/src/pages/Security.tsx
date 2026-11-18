@@ -17,7 +17,7 @@ export function SecurityPage() {
   });
   return (
     <>
-      <PageTitle>Mon compte</PageTitle>
+      <PageTitle subtitle="Mot de passe et double authentification.">Mon compte</PageTitle>
       <div className="grid gap-6 md:grid-cols-2">
         <Card title="Changer de mot de passe">
           <form

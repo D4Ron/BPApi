@@ -1,16 +1,38 @@
 import { Admin } from '@kapi/bonplan-contracts';
-import { asc, eq, inArray } from 'drizzle-orm';
+import { and, asc, count, eq, gt, inArray, isNull, max, or } from 'drizzle-orm';
 import type { FastifyPluginAsyncZod } from 'fastify-type-provider-zod';
 import { z } from 'zod';
-import { sites } from '../../db/schema/core.ts';
+import type { Db } from '../../db/client.ts';
+import { apiKeys, sites } from '../../db/schema/core.ts';
 import { audit } from '../../lib/audit.ts';
 import { randomToken } from '../../lib/crypto.ts';
-import { iso } from '../../lib/dates.ts';
+import { iso, isoOrNull } from '../../lib/dates.ts';
 import { notFound } from '../../lib/errors.ts';
 import { assertSiteAccess, currentUser } from '../../plugins/access.ts';
 import type { SiteRow } from '../../services/sites.ts';
 
-export function toAdminSite(s: SiteRow) {
+type Connection = { activeKeys: number; lastApiCallAt: string | null };
+const NO_CONNECTION: Connection = { activeKeys: 0, lastApiCallAt: null };
+
+/** Active publishable keys per site and when one was last used by a public read. */
+export async function connections(db: Db, siteIds: string[]): Promise<Map<string, Connection>> {
+  if (!siteIds.length) return new Map();
+  const rows = await db
+    .select({ siteId: apiKeys.siteId, activeKeys: count(), lastUsedAt: max(apiKeys.lastUsedAt) })
+    .from(apiKeys)
+    .where(
+      and(
+        inArray(apiKeys.siteId, siteIds),
+        eq(apiKeys.type, 'publishable'),
+        isNull(apiKeys.revokedAt),
+        or(isNull(apiKeys.expiresAt), gt(apiKeys.expiresAt, new Date())),
+      ),
+    )
+    .groupBy(apiKeys.siteId);
+  return new Map(rows.map((r) => [r.siteId, { activeKeys: r.activeKeys, lastApiCallAt: isoOrNull(r.lastUsedAt) }]));
+}
+
+export function toAdminSite(s: SiteRow, connection: Connection = NO_CONNECTION) {
   return {
     id: s.id,
     slug: s.slug,
@@ -24,6 +46,7 @@ export function toAdminSite(s: SiteRow) {
     notificationEmails: s.notificationEmails,
     autoPublishIngested: s.autoPublishIngested,
     captchaRequired: s.captchaRequired,
+    connection,
     createdAt: iso(s.createdAt),
     updatedAt: iso(s.updatedAt),
   };
@@ -49,7 +72,11 @@ const siteRoutes: FastifyPluginAsyncZod = async (app) => {
           : user.siteIds.length
             ? await db.select().from(sites).where(inArray(sites.id, user.siteIds)).orderBy(asc(sites.slug))
             : [];
-      return rows.map(toAdminSite);
+      const conn = await connections(
+        db,
+        rows.map((r) => r.id),
+      );
+      return rows.map((r) => toAdminSite(r, conn.get(r.id)));
     },
   );
 
@@ -60,7 +87,7 @@ const siteRoutes: FastifyPluginAsyncZod = async (app) => {
       assertSiteAccess(req, req.params.id);
       const site = await app.ctx.sites.byId(req.params.id);
       if (!site) throw notFound();
-      return toAdminSite(site);
+      return toAdminSite(site, (await connections(db, [site.id])).get(site.id));
     },
   );
 
@@ -77,7 +104,7 @@ const siteRoutes: FastifyPluginAsyncZod = async (app) => {
         siteId: row!.id,
         details: { slug: row!.slug },
       });
-      return toAdminSite(row!);
+      return toAdminSite(row!, (await connections(db, [row!.id])).get(row!.id));
     },
   );
 
@@ -107,7 +134,7 @@ const siteRoutes: FastifyPluginAsyncZod = async (app) => {
         siteId: row!.id,
         details: { fields: Object.keys(req.body) },
       });
-      return toAdminSite(row!);
+      return toAdminSite(row!, (await connections(db, [row!.id])).get(row!.id));
     },
   );
 

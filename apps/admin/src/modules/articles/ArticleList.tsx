@@ -1,8 +1,21 @@
 import { useQuery } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
+import { Newspaper, Plus } from 'lucide-react';
 import { useState } from 'react';
 import { type Article, api, formatDate, type Site, statusLabels } from '../../api.ts';
-import { Badge, Card, ErrorBox, Input, Loading, PageTitle, Select, Table, Td } from '../../ui.tsx';
+import {
+  Badge,
+  Card,
+  EmptyState,
+  ErrorBox,
+  Input,
+  Loading,
+  linkButton,
+  PageTitle,
+  Select,
+  Table,
+  Td,
+} from '../../ui.tsx';
 
 export function ArticlesPage() {
   const [siteId, setSiteId] = useState('');
@@ -21,13 +34,10 @@ export function ArticlesPage() {
   return (
     <>
       <PageTitle
+        subtitle="Actualités saisies ici ou reçues des sites partenaires par l’API d’ingestion."
         actions={
-          <Link
-            to="/articles/$id"
-            params={{ id: 'nouveau' }}
-            className="rounded-md bg-brand-600 px-3 py-2 text-sm font-medium text-white hover:bg-brand-700"
-          >
-            Nouvel article
+          <Link to="/articles/$id" params={{ id: 'nouveau' }} className={linkButton}>
+            <Plus className="size-4" /> Nouvel article
           </Link>
         }
       >
@@ -57,7 +67,9 @@ export function ArticlesPage() {
         {list.isPending ? (
           <Loading />
         ) : list.data?.items.length === 0 ? (
-          <p className="text-sm text-slate-500">Aucun article.</p>
+          <EmptyState icon={Newspaper} title="Aucun article">
+            Modifiez les filtres ou créez-en un nouveau.
+          </EmptyState>
         ) : (
           <Table head={['Titre', 'Statut', 'Origine', 'Sites', 'Publication', 'Modifié']}>
             {list.data?.items.map((a) => {
