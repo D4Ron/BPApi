@@ -1,5 +1,6 @@
 import type { Config } from './config.ts';
 import type { Db } from './db/client.ts';
+import type { ClamAV } from './lib/clamav.ts';
 import type { SecretBox } from './lib/crypto.ts';
 import type { Jobs } from './lib/jobs.ts';
 import type { Storage } from './lib/storage.ts';
@@ -16,6 +17,8 @@ export type AppContext = {
   sites: SiteDirectory;
   modules: ModuleService;
   events: ContentEvents;
+  /** Antivirus for non-central uploads; null when not configured (dev/test only). */
+  av: Pick<ClamAV, 'scan' | 'ping'> | null;
   /** Readiness probe for the rate-limit store, when there is one. */
   pingValkey: (() => Promise<unknown>) | null;
 };
@@ -28,7 +31,9 @@ export type Access =
   | { kind: 'none' }
   | { kind: 'login' }
   | { kind: 'public'; module?: string }
-  | { kind: 'admin'; role?: 'super_admin'; allowWithoutTotp?: boolean };
+  | { kind: 'admin'; role?: 'super_admin'; allowWithoutTotp?: boolean }
+  /** Secret key (`Authorization: Bearer sk_…`), server to server, with a required scope. */
+  | { kind: 'ingest'; scope: 'articles:write' | 'assets:write'; module?: string };
 
 export type AdminUser = {
   id: string;

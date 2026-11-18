@@ -6,20 +6,20 @@ Features beyond the core are **modules**, switched on per site.
 
 Design brief and decisions: [CLAUDE.md](CLAUDE.md). Site integration guide: [docs/consuming.md](docs/consuming.md).
 
-## Status: rollout phase 1 (foundation)
+## Status: API for rollout phases 1–4 built; sites not switched yet
 
-| Area | State |
-|---|---|
-| Monorepo, Docker Compose, Dockerfile | done |
-| DB schema + migrations (all v1 tables, including articles and tenders) | done |
-| Admin auth: argon2id, server-side sessions, CSRF, TOTP required for super admins | done |
-| Sites, users and editor scopes, API keys (sha256 only, shown once), sections | done |
-| Module registry + admin "Modules" page | done (`promotions` available; `articles`, `tenders`, `tender-responses` listed as planned) |
-| Promotions: public read API + admin CRUD + multi-site placements | done |
-| Uploads: magic-byte sniffing, sharp re-encode to WebP/AVIF variants, blur placeholder | done |
-| Revalidation webhooks (signed, retried ~24 h via pg-boss, scheduled at publish/unpublish times) | done |
-| SDK `@kapi/bonplan-sdk` (typed client, Next.js tags, `mergeSections`, webhook verifier) | done |
-| Articles/tenders routes (phase 3), ingestion + ClamAV (phase 4), importers (phases 2–3) | not started |
+| Area                                                                                                                   | State                                                                           |
+| ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| Foundation: monorepo, Docker, schema, admin auth (argon2id, sessions, CSRF, TOTP), sites, users, keys, sections, audit | done                                                                            |
+| Module registry + admin "Modules" page                                                                                 | done: `promotions`, `articles`, `tenders` available; `tender-responses` planned |
+| Promotions, articles, tenders: public read API, admin CRUD, multi-site placements                                      | done                                                                            |
+| Tenders: offline reply details, `open` → `evaluating` at the deadline (computed on read, persisted by a job)           | done                                                                            |
+| Ingestion API (secret keys, idempotent, ClamAV scan of uploads) + moderation queue                                     | done                                                                            |
+| Uploads: magic-byte sniffing, sharp re-encode to WebP/AVIF variants, blur placeholder                                  | done                                                                            |
+| Revalidation webhooks (signed, retried ~24 h via pg-boss, scheduled at publish/unpublish/deadline)                     | done                                                                            |
+| SDK `@kapi/bonplan-sdk` (promotions, articles, tenders, Next.js tags, `mergeSections`, webhook verifier)               | done                                                                            |
+| Importers: Diwa posters, Zener cards, Bonici, atogo (`tools/importers`)                                                | written; Diwa and Zener run against dev, Bonici and atogo need their databases  |
+| Switching the consumer sites (rollout steps 2–3 on the sites themselves)                                               | not started: changes the sites' own repos                                       |
 
 ## Run it locally
 
@@ -50,7 +50,7 @@ pnpm --filter @kapi/bonplan-admin build && pnpm dev:api
 
 - Admin: http://localhost:4100/admin/ (first login asks the super admin to enrol TOTP)
 - API docs: http://localhost:4100/docs, spec at `/v1/openapi.json`
-- Health: `/healthz` (liveness), `/readyz` (DB, Valkey, S3)
+- Health: `/healthz` (liveness), `/readyz` (DB, Valkey, S3, ClamAV when configured)
 - MinIO console: http://localhost:9111, Mailpit: http://localhost:8035
 
 For admin UI work with hot reload, run `pnpm dev:admin` too and open http://localhost:4101/admin/
@@ -64,14 +64,38 @@ Postgres moved from the planned 5441 because Windows reserves 5433–5532 on thi
 
 ## Commands
 
-| Command | What it does |
-|---|---|
-| `pnpm test` | API tests (Vitest + Testcontainers: real Postgres 18 and MinIO, Docker required) and SDK tests |
-| `pnpm typecheck` | `tsc --noEmit` in every package |
-| `pnpm lint` / `pnpm lint:fix` | Biome |
-| `pnpm db:generate` | new SQL migration from the Drizzle schema (review it, then commit) |
-| `pnpm sdk:generate` | dump the OpenAPI spec and regenerate the SDK types |
-| `pnpm build` | build the admin SPA and the SDK |
+| Command                       | What it does                                                                                   |
+| ----------------------------- | ---------------------------------------------------------------------------------------------- |
+| `pnpm test`                   | API tests (Vitest + Testcontainers: real Postgres 18 and MinIO, Docker required) and SDK tests |
+| `pnpm typecheck`              | `tsc --noEmit` in every package                                                                |
+| `pnpm lint` / `pnpm lint:fix` | Biome                                                                                          |
+| `pnpm db:generate`            | new SQL migration from the Drizzle schema (review it, then commit)                             |
+| `pnpm sdk:generate`           | dump the OpenAPI spec and regenerate the SDK types                                             |
+| `pnpm build`                  | build the admin SPA and the SDK                                                                |
+
+## Importing the existing sites (one-shot)
+
+Run after `pnpm db:seed`, from the repo root. Every importer is idempotent (`legacy_ids` records old → new ids, also
+for redirects) and supports `--dry-run`.
+
+```bash
+node --env-file=.env tools/importers/static-promotions.ts --diwa "../Diwa Industries/web"
+```
+
+```bash
+node --env-file=.env tools/importers/zener.ts --zener ../Zener/kbs/kbs
+```
+
+```bash
+node --env-file=.env tools/importers/bonici.ts --db <bonici DATABASE_URL> --uploads <Bonici UPLOAD_DIR>
+```
+
+```bash
+node --env-file=.env tools/importers/atogo.ts --db <atogo DATABASE_URL> --storage <atogo STORAGE_DIR>
+```
+
+The Bonici run prints how many tenders are `IN_PROGRESS` (mapped to `evaluating`; confirm that meaning first). The
+atogo run prints every free-text deadline it could not parse (stored as open-ended).
 
 ## Layout
 
@@ -79,11 +103,14 @@ Postgres moved from the planned 5441 because Windows reserves 5433–5532 on thi
 apps/api/            Fastify 5 server (runs TypeScript directly on Node 24, no build step)
   src/modules/<key>/ one folder per module: manifest, schema, routes
   src/plugins/access.ts  deny-by-default authz from each route's `config.access`
+  src/routes/ingest/ secret-key ingestion API
+  src/services/      shared content rules (scoping, placements), webhooks, module state
   drizzle/           SQL migrations (committed)
   test/              authz sweep over every route, plus feature tests
 apps/admin/          Vite + React SPA in French, served by the API at /admin
 packages/contracts/  zod schemas shared by api and admin; source of the OpenAPI spec
 packages/sdk/        @kapi/bonplan-sdk
+tools/importers/     one-shot migration scripts, one per source site
 docker/              compose.yml (dev services), Dockerfile (API + admin)
 ```
 

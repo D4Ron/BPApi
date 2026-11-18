@@ -4,15 +4,16 @@ import { generate, generateSecret } from 'otplib';
 import { inject } from 'vitest';
 import { type App, buildApp } from '../src/app.ts';
 import { loadConfig } from '../src/config.ts';
+import type { AppContext } from '../src/context.ts';
 import { apiKeys, sections, sessions, siteModules, sites, userSites, users } from '../src/db/schema/core.ts';
 import { randomToken, sha256 } from '../src/lib/crypto.ts';
 import { NoopJobs } from '../src/lib/jobs.ts';
 import { generateApiKey } from '../src/routes/admin/keys.ts';
 
-export async function makeApp(): Promise<{ app: App; jobs: NoopJobs }> {
+export async function makeApp(opts: { av?: AppContext['av'] } = {}): Promise<{ app: App; jobs: NoopJobs }> {
   const config = loadConfig(inject('testEnv'));
   const jobs = new NoopJobs();
-  const app = await buildApp({ config, jobs, logger: false });
+  const app = await buildApp({ config, jobs, logger: false, ...opts });
   await app.ready();
   return { app, jobs };
 }
@@ -50,11 +51,31 @@ export async function createSite(app: App, over: Partial<typeof sites.$inferInse
   return { site: site!, section };
 }
 
-export async function createKey(app: App, siteId: string, type: 'publishable' | 'secret' = 'publishable') {
+/** Turns a module on for a site and gives it a section of the matching type. */
+export async function addModuleSection(
+  app: App,
+  siteId: string,
+  moduleKey: 'articles' | 'tenders',
+  slug = moduleKey === 'articles' ? 'actualites' : 'appels-offres',
+) {
+  await app.ctx.db.insert(siteModules).values({ siteId, moduleKey, enabled: true }).onConflictDoNothing();
+  const [section] = await app.ctx.db
+    .insert(sections)
+    .values({ siteId, slug, type: moduleKey, titles: { fr: slug } })
+    .returning();
+  return section!;
+}
+
+export async function createKey(
+  app: App,
+  siteId: string,
+  type: 'publishable' | 'secret' = 'publishable',
+  scopes: string[] = [],
+) {
   const k = generateApiKey(type);
   const [row] = await app.ctx.db
     .insert(apiKeys)
-    .values({ siteId, name: 'test', type, prefix: k.prefix, keyHash: k.hash })
+    .values({ siteId, name: 'test', type, prefix: k.prefix, keyHash: k.hash, scopes })
     .returning();
   return { key: k.secret, row: row! };
 }

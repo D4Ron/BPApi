@@ -20,6 +20,15 @@ export type BonPlanSectionList = Awaited<ReturnType<BonPlanClient['getSections']
 export type BonPlanSection = BonPlanSectionList['items'][number];
 export type BonPlanPromotionList = Awaited<ReturnType<BonPlanClient['listPromotions']>>;
 export type BonPlanPromotion = BonPlanPromotionList['items'][number];
+export type BonPlanArticleList = Awaited<ReturnType<BonPlanClient['listArticles']>>;
+export type BonPlanArticleSummary = BonPlanArticleList['items'][number];
+export type BonPlanArticle = Awaited<ReturnType<BonPlanClient['getArticle']>>;
+export type BonPlanTenderList = Awaited<ReturnType<BonPlanClient['listTenders']>>;
+export type BonPlanTenderSummary = BonPlanTenderList['items'][number];
+export type BonPlanTender = Awaited<ReturnType<BonPlanClient['getTender']>>;
+export type BonPlanTenderPhase = BonPlanTender['phase'];
+
+type ListQuery = { section?: string; locale?: string; cursor?: string; limit?: number };
 
 export type BonPlanClientOptions = {
   baseUrl: string;
@@ -72,6 +81,10 @@ export function createBonPlanClient(opts: BonPlanClientOptions) {
     return baseFetch(req, init);
   };
 
+  /** Drops undefined values so the query string stays clean. */
+  const query = <T extends Record<string, unknown>>(q: T) =>
+    Object.fromEntries(Object.entries(q).filter(([, v]) => v !== undefined && v !== '')) as Partial<T>;
+
   function unwrap<T>(r: { data?: T; error?: unknown; response: Response }): T {
     if (r.data !== undefined && r.response.ok) return r.data;
     throw new BonPlanError(r.response.status, r.error);
@@ -97,20 +110,49 @@ export function createBonPlanClient(opts: BonPlanClientOptions) {
       );
     },
 
-    async listPromotions(q: { section?: string; locale?: string; cursor?: string; limit?: number } = {}) {
-      const locale = q.locale ?? opts.locale;
+    async listPromotions(q: ListQuery = {}) {
       return unwrap(
         await client.GET('/v1/sites/{site}/promotions', {
-          params: {
-            path: { site },
-            query: {
-              ...(q.section ? { section: q.section } : {}),
-              ...(locale ? { locale } : {}),
-              ...(q.cursor ? { cursor: q.cursor } : {}),
-              ...(q.limit ? { limit: q.limit } : {}),
-            },
-          },
+          params: { path: { site }, query: query({ ...q, locale: q.locale ?? opts.locale }) },
           fetch: fetchWith(bonPlanTags(site, 'promotion')),
+        }),
+      );
+    },
+
+    async listArticles(q: ListQuery = {}) {
+      return unwrap(
+        await client.GET('/v1/sites/{site}/articles', {
+          params: { path: { site }, query: query({ ...q, locale: q.locale ?? opts.locale }) },
+          fetch: fetchWith(bonPlanTags(site, 'article')),
+        }),
+      );
+    },
+
+    /** One article by slug (a slug from any of the site languages works); 404 → BonPlanError. */
+    async getArticle(slug: string, q: { locale?: string } = {}) {
+      return unwrap(
+        await client.GET('/v1/sites/{site}/articles/{slug}', {
+          params: { path: { site, slug }, query: query({ locale: q.locale ?? opts.locale }) },
+          fetch: fetchWith(bonPlanTags(site, 'article')),
+        }),
+      );
+    },
+
+    async listTenders(q: ListQuery & { phase?: 'open' | 'evaluating' | 'closed' | 'awarded' | 'cancelled' } = {}) {
+      return unwrap(
+        await client.GET('/v1/sites/{site}/tenders', {
+          params: { path: { site }, query: query({ ...q, locale: q.locale ?? opts.locale }) },
+          fetch: fetchWith(bonPlanTags(site, 'tender')),
+        }),
+      );
+    },
+
+    /** One tender by reference, with documents and offline reply details. */
+    async getTender(reference: string, q: { locale?: string } = {}) {
+      return unwrap(
+        await client.GET('/v1/sites/{site}/tenders/{reference}', {
+          params: { path: { site, reference }, query: query({ locale: q.locale ?? opts.locale }) },
+          fetch: fetchWith(bonPlanTags(site, 'tender')),
         }),
       );
     },

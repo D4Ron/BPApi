@@ -1,6 +1,6 @@
 /**
- * Idempotent seed: the group's sites, a default Bon Plan section on the promotion sites with the
- * promotions module enabled, and a first super admin from SEED_ADMIN_EMAIL / SEED_ADMIN_PASSWORD.
+ * Idempotent seed: the group's sites, their Bon Plan sections and modules, and a first super
+ * admin from SEED_ADMIN_EMAIL / SEED_ADMIN_PASSWORD. Existing rows are left as they are.
  * Run: pnpm db:seed
  */
 import argon2 from 'argon2';
@@ -13,14 +13,53 @@ const url = process.env.DATABASE_URL;
 if (!url) throw new Error('DATABASE_URL is required');
 const { db, pool } = createDb(url, 1);
 
-type SeedSite = { slug: string; name: string; locales: string[]; routeBase: string; promotions: boolean };
+type SectionSeed = { slug: string; type: 'promotions' | 'articles' | 'tenders'; titles: Record<string, string> };
+type SeedSite = { slug: string; name: string; locales: string[]; routeBase: string; sections: SectionSeed[] };
+
+const BONS_PLANS: SectionSeed = {
+  slug: 'bons-plans',
+  type: 'promotions',
+  titles: { fr: 'Bons plans', en: 'Deals', pt: 'Boas ofertas' },
+};
+const ACTUALITES: SectionSeed = { slug: 'actualites', type: 'articles', titles: { fr: 'Actualités', en: 'News' } };
+const APPELS = (slug: string): SectionSeed => ({
+  slug,
+  type: 'tenders',
+  titles: { fr: "Appels d'offres", en: 'Tenders' },
+});
+
+// Section slugs match each site's current URLs (routeBase + slug), so links keep working.
 const SITES: SeedSite[] = [
-  { slug: 'kapi', name: 'Kapi Consult', locales: ['fr'], routeBase: '/bons-plans', promotions: true },
-  { slug: 'diwa', name: 'Diwa Industries', locales: ['fr', 'en', 'pt'], routeBase: '/bons-plans', promotions: true },
-  { slug: 'zener', name: 'Zener', locales: ['fr'], routeBase: '/bons-plans', promotions: true },
-  { slug: 'daba', name: 'Daba', locales: ['fr'], routeBase: '/bon-plan', promotions: true },
-  { slug: 'bonici', name: 'Bonici', locales: ['fr'], routeBase: '/bon-plan', promotions: false },
-  { slug: 'atogo', name: 'atogo', locales: ['fr', 'en'], routeBase: '/bon-plan', promotions: false },
+  { slug: 'kapi', name: 'Kapi Consult', locales: ['fr'], routeBase: '/bons-plans', sections: [BONS_PLANS] },
+  {
+    slug: 'diwa',
+    name: 'Diwa Industries',
+    locales: ['fr', 'en', 'pt'],
+    routeBase: '/bons-plans',
+    sections: [BONS_PLANS],
+  },
+  { slug: 'zener', name: 'Zener', locales: ['fr'], routeBase: '/bons-plans', sections: [BONS_PLANS] },
+  {
+    slug: 'daba',
+    name: 'Daba',
+    locales: ['fr'],
+    routeBase: '/',
+    sections: [BONS_PLANS, ACTUALITES, APPELS('appels-offres')],
+  },
+  {
+    slug: 'bonici',
+    name: 'Bonici',
+    locales: ['fr'],
+    routeBase: '/bon-plan',
+    sections: [ACTUALITES, APPELS('appels-offre')],
+  },
+  {
+    slug: 'atogo',
+    name: 'atogo',
+    locales: ['fr', 'en'],
+    routeBase: '/',
+    sections: [ACTUALITES, APPELS('appels-offres')],
+  },
 ];
 
 for (const s of SITES) {
@@ -30,23 +69,18 @@ for (const s of SITES) {
     .onConflictDoNothing({ target: sites.slug })
     .returning();
   const site = row ?? (await db.select().from(sites).where(eq(sites.slug, s.slug)))[0]!;
-  if (s.promotions) {
+  for (const [i, sec] of s.sections.entries()) {
+    // The module key equals the section type for the v1 modules.
     await db
       .insert(siteModules)
-      .values({ siteId: site.id, moduleKey: 'promotions', enabled: true, enabledAt: new Date() })
+      .values({ siteId: site.id, moduleKey: sec.type, enabled: true, enabledAt: new Date() })
       .onConflictDoNothing();
     await db
       .insert(sections)
-      .values({
-        siteId: site.id,
-        slug: 'bons-plans',
-        type: 'promotions',
-        titles: { fr: 'Bons plans', en: 'Deals', pt: 'Boas ofertas' },
-        position: 0,
-      })
+      .values({ siteId: site.id, slug: sec.slug, type: sec.type, titles: sec.titles, position: i * 10 })
       .onConflictDoNothing();
   }
-  console.log(`site ${s.slug}: ${row ? 'created' : 'exists'}`);
+  console.log(`site ${s.slug}: ${row ? 'created' : 'exists'} (${s.sections.map((x) => x.slug).join(', ')})`);
 }
 
 const [{ n } = { n: 0 }] = await db.select({ n: count() }).from(users);

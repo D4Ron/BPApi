@@ -20,6 +20,7 @@ import { Redis } from 'ioredis';
 import type { Config } from './config.ts';
 import type { AppContext } from './context.ts';
 import { createDb } from './db/client.ts';
+import { ClamAV } from './lib/clamav.ts';
 import { SecretBox } from './lib/crypto.ts';
 import { AppError, pickLocale, toProblem } from './lib/errors.ts';
 import { type Jobs, NoopJobs } from './lib/jobs.ts';
@@ -28,14 +29,15 @@ import { MODULES } from './modules/index.ts';
 import accessPlugin from './plugins/access.ts';
 import adminRoutes from './routes/admin/index.ts';
 import healthRoutes from './routes/health.ts';
+import ingestRoutes from './routes/ingest/index.ts';
 import publicRoutes from './routes/public/index.ts';
 import { ModuleService } from './services/modules.ts';
 import { SiteDirectory } from './services/sites.ts';
 import { ContentEvents } from './services/webhooks.ts';
 
-export type BuildOptions = { config: Config; jobs?: Jobs; logger?: boolean };
+export type BuildOptions = { config: Config; jobs?: Jobs; logger?: boolean; av?: AppContext['av'] };
 
-export async function buildApp({ config, jobs = new NoopJobs(), logger = true }: BuildOptions) {
+export async function buildApp({ config, jobs = new NoopJobs(), logger = true, av }: BuildOptions) {
   const app = Fastify({
     logger: logger
       ? {
@@ -72,6 +74,7 @@ export async function buildApp({ config, jobs = new NoopJobs(), logger = true }:
     sites: new SiteDirectory(db),
     modules: new ModuleService(db, MODULES),
     events: new ContentEvents(db, jobs, box, app.log),
+    av: av !== undefined ? av : config.CLAMAV_HOST ? new ClamAV(config.CLAMAV_HOST, config.CLAMAV_PORT) : null,
     pingValkey: redis ? () => redis.ping() : null,
   };
   app.decorate('ctx', ctx);
@@ -146,12 +149,14 @@ export async function buildApp({ config, jobs = new NoopJobs(), logger = true }:
         securitySchemes: {
           publishableKey: { type: 'apiKey', in: 'header', name: 'X-BonPlan-Key' },
           adminSession: { type: 'apiKey', in: 'cookie', name: '__Host-bp_session' },
+          secretKey: { type: 'http', scheme: 'bearer', description: 'Clé secrète sk_… (serveur à serveur)' },
           csrfToken: { type: 'apiKey', in: 'header', name: 'X-CSRF-Token' },
         },
       },
       tags: [
         { name: 'public', description: 'Lecture publique (clé publiable)' },
         { name: 'admin', description: 'Back-office (session + CSRF)' },
+        { name: 'ingest', description: 'Ingestion (clé secrète, serveur à serveur)' },
         { name: 'health' },
       ],
     },
@@ -184,7 +189,7 @@ export async function buildApp({ config, jobs = new NoopJobs(), logger = true }:
       problem = toProblem(415, 'unsupported_media_type', locale);
     } else if (err.statusCode === 429) {
       problem = toProblem(429, 'rate_limited', locale);
-    } else if ((err as { code?: string }).code === '23505') {
+    } else if (pgCode(err) === '23505') {
       problem = toProblem(409, 'conflict', locale);
     } else if (err.statusCode && err.statusCode >= 400 && err.statusCode < 500) {
       problem = toProblem(400, 'bad_request', locale);
@@ -199,6 +204,7 @@ export async function buildApp({ config, jobs = new NoopJobs(), logger = true }:
   await app.register(healthRoutes);
   await app.register(publicRoutes, { prefix: '/v1/sites/:site' });
   await app.register(adminRoutes, { prefix: '/v1/admin' });
+  await app.register(ingestRoutes, { prefix: '/v1/ingest' });
   for (const m of MODULES) {
     if (m.publicRoutes) await app.register(m.publicRoutes, { prefix: '/v1/sites/:site' });
     if (m.adminRoutes) await app.register(m.adminRoutes, { prefix: '/v1/admin' });
@@ -231,3 +237,15 @@ export async function buildApp({ config, jobs = new NoopJobs(), logger = true }:
 }
 
 export type App = Awaited<ReturnType<typeof buildApp>>;
+
+/** Postgres error code, also when Drizzle wraps the driver error in `cause`. */
+function pgCode(err: unknown): string | undefined {
+  for (
+    let e = err as { code?: unknown; cause?: unknown } | undefined, i = 0;
+    e && i < 5;
+    e = e.cause as typeof e, i++
+  ) {
+    if (typeof e.code === 'string' && /^[0-9A-Z]{5}$/.test(e.code)) return e.code;
+  }
+  return undefined;
+}

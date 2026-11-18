@@ -8,7 +8,7 @@ import Fastify from 'fastify';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { App } from '../src/app.ts';
 import accessPlugin from '../src/plugins/access.ts';
-import { createKey, createSite, createUser, makeApp, resetDb } from './helpers.ts';
+import { addModuleSection, createKey, createSite, createUser, makeApp, resetDb } from './helpers.ts';
 
 let app: App;
 const UUID = '0190a000-0000-7000-8000-000000000000';
@@ -136,6 +136,8 @@ describe('admin routes', () => {
 describe('public routes', () => {
   it('need a publishable key for the same site, from an allowed origin', async () => {
     const { site } = await createSite(app, { allowedOrigins: ['https://diwa.test'] });
+    await addModuleSection(app, site.id, 'articles');
+    await addModuleSection(app, site.id, 'tenders');
     const { site: other } = await createSite(app);
     const { key } = await createKey(app, site.id);
     const { key: otherKey } = await createKey(app, other.id);
@@ -144,7 +146,7 @@ describe('public routes', () => {
     await app.ctx.db.execute(sql`update api_keys set revoked_at = now() where id = ${row.id}`);
 
     for (const r of routes('/v1/sites/')) {
-      const url = r.url.replace(UUID, site.slug).replace(`/promotions/${UUID}`, '/promotions');
+      const url = r.url.replace(UUID, site.slug);
       const call = (headers: Record<string, string>) => app.inject({ method: r.method as 'GET', url, headers });
       const label = `${r.method} ${r.path}`;
       expect((await call({})).statusCode, label).toBe(401);
@@ -155,8 +157,10 @@ describe('public routes', () => {
       const badOrigin = await call({ 'x-bonplan-key': key, origin: 'https://evil.test' });
       expect(badOrigin.statusCode, `${label} origin`).toBe(403);
       expect(badOrigin.json().code).toBe('origin_not_allowed');
-      expect((await call({ 'x-bonplan-key': key, origin: 'https://diwa.test' })).statusCode, label).toBe(200);
-      expect((await call({ 'x-bonplan-key': key })).statusCode, `${label} server-side`).toBe(200);
+      // Past authorization: 200, or 404 for a detail route whose slug/reference does not exist.
+      const passed = [200, 404];
+      expect(passed, label).toContain((await call({ 'x-bonplan-key': key, origin: 'https://diwa.test' })).statusCode);
+      expect(passed, `${label} server-side`).toContain((await call({ 'x-bonplan-key': key })).statusCode);
     }
   });
 
@@ -175,8 +179,10 @@ describe('public routes', () => {
   it('return 404 for a module that is off for the site', async () => {
     const { site } = await createSite(app, { promotions: false });
     const { key } = await createKey(app, site.id);
-    const res = await app.inject({ url: `/v1/sites/${site.slug}/promotions`, headers: { 'x-bonplan-key': key } });
-    expect(res.statusCode).toBe(404);
+    for (const path of ['promotions', 'articles', 'articles/x', 'tenders', 'tenders/AO-1']) {
+      const res = await app.inject({ url: `/v1/sites/${site.slug}/${path}`, headers: { 'x-bonplan-key': key } });
+      expect(res.statusCode, path).toBe(404);
+    }
   });
 
   it('localise problem details', async () => {
@@ -184,5 +190,44 @@ describe('public routes', () => {
     expect(fr.json().detail).toMatch(/Clé API manquante/);
     const en = await app.inject({ url: '/v1/sites/x/promotions?locale=en' });
     expect(en.json().detail).toMatch(/Missing API key/);
+  });
+});
+
+describe('ingest routes', () => {
+  it('need a secret key with the right scope, never a browser, and the module on', async () => {
+    const { site } = await createSite(app);
+    await addModuleSection(app, site.id, 'articles');
+    const { key: pk } = await createKey(app, site.id);
+    const { key: noScope } = await createKey(app, site.id, 'secret', []);
+    const { key: sk } = await createKey(app, site.id, 'secret', ['articles:write', 'assets:write']);
+    const { site: off } = await createSite(app, { promotions: false });
+    const { key: offSk } = await createKey(app, off.id, 'secret', ['articles:write']);
+    const ingest = routes('/v1/ingest');
+    expect(ingest.length).toBe(5);
+    for (const r of ingest) {
+      const url = r.url.replace(UUID, 'ext-1');
+      const call = (headers: Record<string, string>) =>
+        app.inject({
+          method: r.method as 'GET',
+          url,
+          headers,
+          ...(r.method === 'GET' || r.method === 'DELETE' ? {} : { payload: {} }),
+        });
+      const label = `${r.method} ${r.path}`;
+      expect((await call({})).json().code, label).toBe('missing_secret_key');
+      expect((await call({ authorization: 'Bearer sk_live_nope' })).statusCode, label).toBe(401);
+      expect((await call({ authorization: `Bearer ${pk}` })).statusCode, `${label} publishable`).toBe(401);
+      expect((await call({ authorization: `Bearer ${noScope}` })).json().code, label).toBe('insufficient_scope');
+      expect(
+        (await call({ authorization: `Bearer ${sk}`, origin: 'https://any.test' })).statusCode,
+        `${label} browser`,
+      ).toBe(403);
+      expect([400, 404, 415], `${label} passes auth`).toContain(
+        (await call({ authorization: `Bearer ${sk}` })).statusCode,
+      );
+      if (r.path.includes('articles')) {
+        expect((await call({ authorization: `Bearer ${offSk}` })).statusCode, `${label} module off`).toBe(404);
+      }
+    }
   });
 });

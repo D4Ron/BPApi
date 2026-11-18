@@ -53,11 +53,12 @@ export async function processUpload(
   buf: Buffer,
   originalName: string | null,
   limits: { imageBytes: number; documentBytes: number },
+  allow: readonly ('image' | 'document')[] = ['image', 'document'],
 ): Promise<ProcessedUpload> {
   const sniffed = await fileTypeFromBuffer(buf);
   const mime = sniffed?.mime ?? '';
-  const imageExts = IMAGE_MIMES.get(mime);
-  const docExts = DOCUMENT_MIMES.get(mime);
+  const imageExts = allow.includes('image') ? IMAGE_MIMES.get(mime) : undefined;
+  const docExts = allow.includes('document') ? DOCUMENT_MIMES.get(mime) : undefined;
   const allowedExts = imageExts ?? docExts;
   if (!allowedExts) throw new AppError(415, 'unsupported_media_type');
   if (originalName && !allowedExts.includes(extOf(originalName))) {

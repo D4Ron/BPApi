@@ -10,6 +10,7 @@ import type { Access, AdminUser } from '../context.ts';
 import { apiKeys, sessions, userSites, users } from '../db/schema/core.ts';
 import { hashIp, safeEqual, sha256 } from '../lib/crypto.ts';
 import { AppError } from '../lib/errors.ts';
+import type { ApiKeyRow } from '../services/sites.ts';
 
 export const sessionCookieName = (secure: boolean) => (secure ? '__Host-bp_session' : 'bp_session');
 
@@ -64,6 +65,7 @@ export default fp(async (app: FastifyInstance) => {
     const access = req.routeOptions.config?.access as Access | undefined;
     if (!access || access.kind === 'none' || access.kind === 'login') return;
     if (access.kind === 'public') return publicAuth(app, req, access);
+    if (access.kind === 'ingest') return ingestAuth(app, req, access);
     return adminAuth(app, req, access);
   });
 });
@@ -88,14 +90,40 @@ async function publicAuth(app: FastifyInstance, req: FastifyRequest, access: Ext
   }
   req.publicSite = site;
   req.actor = { kind: 'key', key: row };
-  if (!row.lastUsedAt || now.getTime() - row.lastUsedAt.getTime() > 60_000) {
-    row.lastUsedAt = now; // the cached row too, so we write at most once a minute per instance
-    app.ctx.db
-      .update(apiKeys)
-      .set({ lastUsedAt: now })
-      .where(eq(apiKeys.id, row.id))
-      .catch((err) => req.log.warn({ err }, 'could not update key lastUsedAt'));
+  touchKey(app, req, row, now);
+}
+
+/** Records lastUsedAt at most once a minute per instance (the cached row is updated too). */
+function touchKey(app: FastifyInstance, req: FastifyRequest, row: ApiKeyRow, now: Date) {
+  if (row.lastUsedAt && now.getTime() - row.lastUsedAt.getTime() <= 60_000) return;
+  row.lastUsedAt = now;
+  app.ctx.db
+    .update(apiKeys)
+    .set({ lastUsedAt: now })
+    .where(eq(apiKeys.id, row.id))
+    .catch((err) => req.log.warn({ err }, 'could not update key lastUsedAt'));
+}
+
+/** Ingestion: secret key, server to server only (a browser Origin is refused), scoped. */
+async function ingestAuth(app: FastifyInstance, req: FastifyRequest, access: Extract<Access, { kind: 'ingest' }>) {
+  const m = /^Bearer\s+(\S+)$/i.exec(req.headers.authorization ?? '');
+  if (!m?.[1]) throw new AppError(401, 'missing_secret_key');
+  const key = m[1];
+  const row = key.startsWith('sk_') ? await app.ctx.sites.keyByHash(sha256(key)) : null;
+  const now = new Date();
+  if (row?.type !== 'secret' || row.revokedAt || (row.expiresAt && row.expiresAt <= now)) {
+    throw new AppError(401, 'invalid_key');
   }
+  if (req.headers.origin) throw new AppError(403, 'origin_not_allowed');
+  if (!row.scopes.includes(access.scope)) throw new AppError(403, 'insufficient_scope');
+  const site = await app.ctx.sites.byId(row.siteId);
+  if (!site) throw new AppError(401, 'invalid_key');
+  if (access.module && !(await app.ctx.modules.isEnabled(site.id, access.module))) {
+    throw new AppError(404, 'not_found');
+  }
+  req.publicSite = site;
+  req.actor = { kind: 'key', key: row };
+  touchKey(app, req, row, now);
 }
 
 async function adminAuth(app: FastifyInstance, req: FastifyRequest, access: Extract<Access, { kind: 'admin' }>) {

@@ -61,6 +61,7 @@ services:
       VALKEY_URL: redis://valkey:6379
       S3_ENDPOINT: http://minio:9000
       MIGRATE_ON_START: "true"
+      # Set CLAMAV_HOST: clamav and start the av profile to scan ingested uploads.
     ports: ["4100:4100"]
     depends_on:
       postgres: { condition: service_healthy }

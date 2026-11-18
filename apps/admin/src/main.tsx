@@ -4,10 +4,15 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { AuthGate, LogoutButton, useMe } from './auth.tsx';
 import './index.css';
+import { ArticleEditPage } from './modules/articles/ArticleEdit.tsx';
+import { ArticlesPage } from './modules/articles/ArticleList.tsx';
 import { PromotionEditPage } from './modules/promotions/PromotionEdit.tsx';
 import { PromotionsPage } from './modules/promotions/PromotionList.tsx';
+import { TenderEditPage } from './modules/tenders/TenderEdit.tsx';
+import { TendersPage } from './modules/tenders/TenderList.tsx';
 import { AuditPage } from './pages/Audit.tsx';
 import { DashboardPage } from './pages/Dashboard.tsx';
+import { ModerationPage } from './pages/Moderation.tsx';
 import { ModulesPage } from './pages/Modules.tsx';
 import { SecurityPage } from './pages/Security.tsx';
 import { SiteDetailPage } from './pages/SiteDetail.tsx';
@@ -19,6 +24,9 @@ function Layout() {
   const nav: [string, string, boolean][] = [
     ['/', 'Tableau de bord', true],
     ['/promotions', 'Promotions', true],
+    ['/articles', 'Actualités', true],
+    ['/tenders', "Appels d'offres", true],
+    ['/moderation', 'Modération', true],
     ['/sites', 'Sites & sections', true],
     ['/modules', 'Modules', true],
     ['/users', 'Utilisateurs', me.role === 'super_admin'],
@@ -67,6 +75,11 @@ export const routeTree = root.addChildren([
   createRoute({ getParentRoute: () => root, path: '/', component: DashboardPage }),
   createRoute({ getParentRoute: () => root, path: '/promotions', component: PromotionsPage }),
   createRoute({ getParentRoute: () => root, path: '/promotions/$id', component: PromotionEditPage }),
+  createRoute({ getParentRoute: () => root, path: '/articles', component: ArticlesPage }),
+  createRoute({ getParentRoute: () => root, path: '/articles/$id', component: ArticleEditPage }),
+  createRoute({ getParentRoute: () => root, path: '/tenders', component: TendersPage }),
+  createRoute({ getParentRoute: () => root, path: '/tenders/$id', component: TenderEditPage }),
+  createRoute({ getParentRoute: () => root, path: '/moderation', component: ModerationPage }),
   createRoute({ getParentRoute: () => root, path: '/sites', component: SitesPage }),
   createRoute({ getParentRoute: () => root, path: '/sites/$id', component: SiteDetailPage }),
   createRoute({ getParentRoute: () => root, path: '/modules', component: ModulesPage }),

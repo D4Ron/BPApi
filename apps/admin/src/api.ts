@@ -48,12 +48,22 @@ export type User = Admin.AdminUser;
 export type ApiKey = Admin.AdminApiKey;
 export type Promotion = Admin.AdminPromotion;
 export type Asset = Admin.AdminAsset;
+export type Article = Admin.AdminArticle;
+export type Tender = Admin.AdminTender;
 
 export const statusLabels: Record<string, string> = {
   draft: 'Brouillon',
   in_review: 'En relecture',
   published: 'Publiée',
   archived: 'Archivée',
+};
+
+export const phaseLabels: Record<string, string> = {
+  open: 'Ouvert',
+  evaluating: 'En évaluation',
+  closed: 'Clôturé',
+  awarded: 'Attribué',
+  cancelled: 'Annulé',
 };
 
 /** ISO → value for <input type="datetime-local"> (local time). */

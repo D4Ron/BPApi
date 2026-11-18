@@ -9,6 +9,7 @@ COPY apps/api/package.json apps/api/
 COPY apps/admin/package.json apps/admin/
 COPY packages/contracts/package.json packages/contracts/
 COPY packages/sdk/package.json packages/sdk/
+COPY tools/importers/package.json tools/importers/
 
 FROM base AS admin
 RUN pnpm install --frozen-lockfile --filter "@kapi/bonplan-admin..."

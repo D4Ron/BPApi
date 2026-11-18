@@ -2,7 +2,7 @@
 
 A central API that serves the "Bon Plan" section of every Kapi Consult / OSEOR group website. Today each site has its own copy of that section, and its own safety rules, which are duplicated and inconsistent. This service becomes the single source, and the sites only read from it. Extra features are **modules** that a super admin switches on per site from the admin dashboard (§4.4).
 
-This file is the handover from the design conversation (2026-11-16/17). **Rollout phase 1 (foundation) was built on 2026-11-17**: see `README.md` for what exists and how to run it, and §9 for choices made while building that differ from this brief.
+This file is the handover from the design conversation (2026-11-16/17). **The API side of rollout phases 1–4 was built on 2026-11-17/18** (foundation, promotions, articles, tenders, ingestion, importers). The consumer sites have not been switched yet. See `README.md` for what exists and how to run it, and §9 for choices made while building that differ from this brief.
 
 ---
 
@@ -401,11 +401,11 @@ Switch each site behind a flag with a **fallback to its current local data**. A 
 
 ---
 
-## 9. Build notes (phase 1, 2026-11-17)
+## 9. Build notes (2026-11-17/18)
 
 Choices made while building that this brief did not settle, or that differ from it:
 
-- **Module status.** `articles` and `tenders` are registered as `planned`, not `available`, because their routes and admin pages don't exist yet. Their tables are already in the first migration. Flip each manifest to `available` when phase 3 ships its routes.
+- **Module status.** `promotions`, `articles` and `tenders` are `available`; `tender-responses` is `planned`.
 - **No build step for the API.** It runs TypeScript directly with Node 24 type stripping (`node src/server.ts`). That requires erasable syntax only: no enums, no constructor parameter properties, explicit `.ts` import extensions. The Dockerfile keeps workspace packages symlinked (filtered `pnpm install`, not `pnpm deploy`), because Node refuses to strip types under `node_modules`.
 - **TypeScript 7** (the native compiler) is the workspace default. `packages/sdk` pins TypeScript 5 for itself, because `openapi-typescript` needs the TS 5 JS API.
 - **MinIO.** Official MinIO images are gone from Docker Hub and quay.io. Compose and the tests use the community fork `pgsty/minio` (same S3 API). Production can use any S3-compatible store.
@@ -414,6 +414,12 @@ Choices made while building that this brief did not settle, or that differ from 
 - **Origin check.** Public routes reject a request whose `Origin` header isn't in the site's allowlist. Requests with no `Origin` (server-side rendering, PHP) are accepted, since a publishable key is public anyway.
 - **Cursor pagination** on public lists is an opaque base64 offset for now; the format can change without breaking clients.
 - **Editors** manage a promotion that is placed on one of their sites (or one they created and haven't placed yet). They can add or remove placements only on their own sites; placements on other sites are kept as they are.
-- **Central-team uploads** are not AV-scanned (`scanStatus = skipped`), per §3. ClamAV is in compose under the `av` profile, for phase 4.
+- **Central-team uploads** are not AV-scanned (`scanStatus = skipped`), per §3. **Ingested uploads** are scanned synchronously over clamd INSTREAM before anything decodes them; infected files are refused (422) and audited. `CLAMAV_HOST` is required in production (boot fails without it); in dev it may be unset and the upload is stored as `skipped` with a warning. ClamAV is in compose under the `av` profile.
+- **Ingestion.** `PUT /v1/ingest/articles/{externalId}` sends the article back to `in_review` (unless the site auto-publishes), so edited text is moderated again; this unpublishes it until approved. Ingested articles go into the site's first visible `articles` section. A cover must be an image uploaded by a key of the same site. No moderator email yet (email is not built).
+- **Tender phase.** Reads compute `open` → `evaluating` once the deadline passes; a pg-boss job at the deadline persists it and fires `content.updated`. Editors can manage tenders their sites issue (`ownerSiteId`), as well as those placed on their sites, and can only issue tenders for their own sites.
+- **Offline reply email.** A tender's `submissionEmail`, else the reading site's `tenders` module setting `defaultSubmissionEmail`. This is a stopgap for the open question in §8.
+- **Article slugs** are unique per language. A slug derived from the title gets `-2`, `-3`… when taken; an explicit slug that is taken is a 409. Imported Bonici/atogo articles keep their old id in the slug (`…-42`), so redirects can map them.
+- **Importers** (`tools/importers`) reuse the API's upload pipeline and record every row in `legacy_ids`, so they are idempotent. Our own sites' files are trusted on their sniffed content: Zener has a JPEG named `.png`. The Diwa tip card is imported without a link (Diwa has none), so set it in the admin. The Bonici and atogo importers were not run: their databases weren't available locally.
+- **Seed sections** match each site's current URLs: Bonici `/bon-plan/{actualites,appels-offre}`; Daba and atogo use `routeBase: /` with `/actualites` and `/appels-offres`.
 - **TOTP enrolment** shows the secret and `otpauth://` URL for manual entry; there is no QR code yet.
 - **Webhook secrets** are generated on demand from the admin (Sites → Régénérer le secret), shown once, and stored AES-256-GCM-encrypted. Deliveries for a site without a secret are recorded as failed.

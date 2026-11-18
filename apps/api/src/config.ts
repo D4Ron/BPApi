@@ -42,6 +42,10 @@ const ConfigSchema = z
 
     UPLOAD_MAX_IMAGE_MB: z.coerce.number().default(5),
     UPLOAD_MAX_DOCUMENT_MB: z.coerce.number().default(10),
+
+    /** clamd over TCP. Required in production: ingested files are scanned before they are stored. */
+    CLAMAV_HOST: z.string().optional(),
+    CLAMAV_PORT: z.coerce.number().int().default(3310),
   })
   .superRefine((c, ctx) => {
     if (c.NODE_ENV === 'production' && !c.VALKEY_URL) {
@@ -49,6 +53,13 @@ const ConfigSchema = z
         code: 'custom',
         path: ['VALKEY_URL'],
         message: 'required in production (rate limits must survive restarts and replicas)',
+      });
+    }
+    if (c.NODE_ENV === 'production' && !c.CLAMAV_HOST) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['CLAMAV_HOST'],
+        message: 'required in production (uploads from outside the central team must be scanned)',
       });
     }
   });

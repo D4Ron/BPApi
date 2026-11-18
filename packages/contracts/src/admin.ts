@@ -11,6 +11,7 @@ import {
   PromotionKind,
   ScanStatus,
   SectionType,
+  TenderPhase,
   UserRole,
 } from './enums.ts';
 import { ImageVariant } from './public.ts';
@@ -356,3 +357,125 @@ export const AuditQuery = z.object({
 });
 
 export const AuditList = z.object({ items: z.array(AuditEntry), nextBefore: z.string().nullable() });
+
+/* ---------- Shared content rules ---------- */
+
+const windowOk = (p: { publishAt: string | null; unpublishAt: string | null }) =>
+  !p.publishAt || !p.unpublishAt || p.unpublishAt > p.publishAt;
+const oneLocaleEach = (p: { translations: { locale: string }[] }) =>
+  new Set(p.translations.map((t) => t.locale)).size === p.translations.length;
+
+const ContentCore = {
+  status: ContentStatus.default('draft'),
+  publishAt: IsoDateTime.nullable().default(null),
+  unpublishAt: IsoDateTime.nullable().default(null),
+  placements: z.array(Placement).max(50).default([]),
+};
+
+const AdminContentCore = {
+  id: Uuid,
+  status: ContentStatus,
+  publishAt: IsoDateTime.nullable(),
+  unpublishAt: IsoDateTime.nullable(),
+  source: ContentSource,
+  sourceSiteId: Uuid.nullable(),
+  externalId: z.string().nullable(),
+  placements: z.array(Placement),
+  visible: z.boolean(),
+  createdAt: IsoDateTime,
+  updatedAt: IsoDateTime,
+};
+
+export const ContentListQuery = z.object({
+  siteId: Uuid.optional(),
+  status: ContentStatus.optional(),
+  source: ContentSource.optional(),
+  q: z.string().max(100).optional(),
+  limit: z.coerce.number().int().min(1).max(200).default(50),
+  offset: z.coerce.number().int().min(0).default(0),
+});
+
+/** Moderation queue: approve publishes now (or at its date), reject archives. */
+export const ModerateBody = z.object({ decision: z.enum(['approve', 'reject']) });
+
+/* ---------- Articles ---------- */
+
+export const ArticleTranslation = z.object({
+  locale: Locale,
+  title: z.string().min(1).max(200),
+  slug: Slug.optional(),
+  excerpt: z.string().max(1000).nullable().default(null),
+  bodyMd: z.string().max(100_000).nullable().default(null),
+});
+
+export const ArticleBody = z
+  .object({
+    ...ContentCore,
+    author: z.string().max(120).nullable().default(null),
+    coverAssetId: Uuid.nullable().default(null),
+    translations: z.array(ArticleTranslation).min(1).max(10),
+  })
+  .refine(windowOk, { message: 'la date de fin doit suivre la date de publication', path: ['unpublishAt'] })
+  .refine(oneLocaleEach, { message: 'une seule traduction par langue', path: ['translations'] });
+export type ArticleBody = z.infer<typeof ArticleBody>;
+
+export const AdminArticle = z.object({
+  ...AdminContentCore,
+  author: z.string().nullable(),
+  coverAssetId: Uuid.nullable(),
+  cover: AdminAsset.nullable(),
+  translations: z.array(ArticleTranslation.extend({ slug: z.string(), bodyHtml: z.string().nullable() })),
+});
+export type AdminArticle = z.infer<typeof AdminArticle>;
+export const AdminArticleList = z.object({ items: z.array(AdminArticle), total: z.number().int() });
+
+/* ---------- Tenders ---------- */
+
+export const TenderTranslation = z.object({
+  locale: Locale,
+  title: z.string().min(1).max(250),
+  slug: Slug.optional(),
+  excerpt: z.string().max(1000).nullable().default(null),
+  bodyMd: z.string().max(100_000).nullable().default(null),
+  submissionInstructions: z.string().max(5000).nullable().default(null),
+});
+
+export const TenderBody = z
+  .object({
+    ...ContentCore,
+    ownerSiteId: Uuid,
+    reference: z
+      .string()
+      .min(1)
+      .max(120)
+      .regex(/^[A-Za-z0-9][A-Za-z0-9._/-]*$/, 'référence invalide (lettres, chiffres, . _ / -)'),
+    location: z.string().max(200).nullable().default(null),
+    deadline: IsoDateTime.nullable().default(null),
+    phase: TenderPhase.default('open'),
+    documentAssetIds: z.array(Uuid).max(20).default([]),
+    submissionEmail: z.email().nullable().default(null),
+    submissionUrl: HttpUrl.nullable().default(null),
+    translations: z.array(TenderTranslation).min(1).max(10),
+  })
+  .refine(windowOk, { message: 'la date de fin doit suivre la date de publication', path: ['unpublishAt'] })
+  .refine(oneLocaleEach, { message: 'une seule traduction par langue', path: ['translations'] });
+export type TenderBody = z.infer<typeof TenderBody>;
+
+export const AdminTender = z.object({
+  ...AdminContentCore,
+  ownerSiteId: Uuid,
+  reference: z.string(),
+  location: z.string().nullable(),
+  deadline: IsoDateTime.nullable(),
+  phase: TenderPhase,
+  /** `phase`, with `open` read as `evaluating` once the deadline has passed. */
+  effectivePhase: TenderPhase,
+  documentAssetIds: z.array(Uuid),
+  documents: z.array(AdminAsset),
+  submissionEmail: z.string().nullable(),
+  submissionUrl: z.string().nullable(),
+  translations: z.array(TenderTranslation.extend({ slug: z.string(), bodyHtml: z.string().nullable() })),
+});
+export type AdminTender = z.infer<typeof AdminTender>;
+export const AdminTenderList = z.object({ items: z.array(AdminTender), total: z.number().int() });
+export const TenderAdminListQuery = ContentListQuery.extend({ phase: TenderPhase.optional() });
