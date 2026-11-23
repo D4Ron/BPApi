@@ -418,6 +418,9 @@
                     "totpEnabled": {
                       "type": "boolean"
                     },
+                    "totpRequired": {
+                      "type": "boolean"
+                    },
                     "totpSetupRequired": {
                       "type": "boolean"
                     },
@@ -432,6 +435,7 @@
                     "role",
                     "siteIds",
                     "totpEnabled",
+                    "totpRequired",
                     "totpSetupRequired",
                     "csrfToken"
                   ],
@@ -521,6 +525,9 @@
                     "totpEnabled": {
                       "type": "boolean"
                     },
+                    "totpRequired": {
+                      "type": "boolean"
+                    },
                     "totpSetupRequired": {
                       "type": "boolean"
                     },
@@ -535,6 +542,7 @@
                     "role",
                     "siteIds",
                     "totpEnabled",
+                    "totpRequired",
                     "totpSetupRequired",
                     "csrfToken"
                   ],
@@ -599,6 +607,58 @@
                 },
                 "required": [
                   "code"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    }
+                  },
+                  "required": [
+                    "ok"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admin/auth/totp/disable": {
+      "post": {
+        "summary": "Désactiver sa double authentification (mot de passe requis)",
+        "tags": [
+          "admin"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "password": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  }
+                },
+                "required": [
+                  "password"
                 ]
               }
             }
@@ -3568,6 +3628,54 @@
         }
       }
     },
+    "/v1/admin/preview/markdown": {
+      "post": {
+        "summary": "Aperçu du rendu Markdown (identique à l’API publique)",
+        "tags": [
+          "admin"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "markdown": {
+                    "type": "string",
+                    "maxLength": 100000
+                  }
+                },
+                "required": [
+                  "markdown"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "html": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "html"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/ingest/assets": {
       "post": {
         "summary": "Téléverser une image (multipart, champ « file »), analysée par l’antivirus puis réencodée",
@@ -4533,12 +4641,90 @@
                         "string",
                         "null"
                       ]
+                    },
+                    "page": {
+                      "type": "object",
+                      "properties": {
+                        "showCounter": {
+                          "type": "boolean"
+                        },
+                        "showZencardButton": {
+                          "type": "boolean"
+                        },
+                        "showCards": {
+                          "type": "boolean"
+                        },
+                        "columns": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
+                        "texts": {
+                          "type": "object",
+                          "properties": {
+                            "heroEyebrow": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "heroTitle": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "heroText": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "buttonLabel": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "sectionEyebrow": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "sectionTitle": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "heroEyebrow",
+                            "heroTitle",
+                            "heroText",
+                            "buttonLabel",
+                            "sectionEyebrow",
+                            "sectionTitle"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "showCounter",
+                        "showZencardButton",
+                        "showCards",
+                        "columns",
+                        "texts"
+                      ],
+                      "additionalProperties": false
                     }
                   },
                   "required": [
                     "locale",
                     "items",
-                    "nextCursor"
+                    "nextCursor",
+                    "page"
                   ],
                   "additionalProperties": false
                 }

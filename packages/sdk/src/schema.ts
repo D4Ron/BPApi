@@ -247,6 +247,7 @@ export interface paths {
                             role: "super_admin" | "editor";
                             siteIds: string[];
                             totpEnabled: boolean;
+                            totpRequired: boolean;
                             totpSetupRequired: boolean;
                             csrfToken: string;
                         };
@@ -331,6 +332,7 @@ export interface paths {
                             role: "super_admin" | "editor";
                             siteIds: string[];
                             totpEnabled: boolean;
+                            totpRequired: boolean;
                             totpSetupRequired: boolean;
                             csrfToken: string;
                         };
@@ -406,6 +408,51 @@ export interface paths {
                 content: {
                     "application/json": {
                         code: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {boolean} */
+                            ok: true;
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/auth/totp/disable": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Désactiver sa double authentification (mot de passe requis) */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        password: string;
                     };
                 };
             };
@@ -1618,6 +1665,50 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/preview/markdown": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Aperçu du rendu Markdown (identique à l’API publique) */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        markdown: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            html: string;
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/ingest/assets": {
         parameters: {
             query?: never;
@@ -1961,6 +2052,20 @@ export interface paths {
                                 updatedAt: string;
                             }[];
                             nextCursor: string | null;
+                            page: {
+                                showCounter: boolean;
+                                showZencardButton: boolean;
+                                showCards: boolean;
+                                columns: number;
+                                texts: {
+                                    heroEyebrow: string | null;
+                                    heroTitle: string | null;
+                                    heroText: string | null;
+                                    buttonLabel: string | null;
+                                    sectionEyebrow: string | null;
+                                    sectionTitle: string | null;
+                                };
+                            };
                         };
                     };
                 };

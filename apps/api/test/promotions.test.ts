@@ -147,6 +147,67 @@ describe('public visibility', () => {
   });
 });
 
+describe('page layout', () => {
+  it('serves defaults, then the layout set in the admin, with texts per language', async () => {
+    const { site, admin, read } = await setup();
+    const first = await read();
+    expect(first.json().page).toEqual({
+      showCounter: true,
+      showZencardButton: true,
+      showCards: true,
+      columns: 4,
+      texts: {
+        heroEyebrow: null,
+        heroTitle: null,
+        heroText: null,
+        buttonLabel: null,
+        sectionEyebrow: null,
+        sectionTitle: null,
+      },
+    });
+
+    const put = (settings: object) =>
+      app.inject({
+        method: 'PUT',
+        url: `/v1/admin/sites/${site.id}/modules/promotions`,
+        headers: admin.write,
+        payload: { settings },
+      });
+    expect(
+      (
+        await put({
+          page: {
+            showCounter: false,
+            columns: 3,
+            texts: { fr: { heroTitle: '  Nos offres  ' }, en: { heroTitle: 'Deals' } },
+          },
+        })
+      ).statusCode,
+    ).toBe(200);
+    // A form that only edits maxPerPage keeps the layout (settings are merged).
+    expect((await put({ maxPerPage: 12 })).statusCode).toBe(200);
+    expect((await put({ page: { columns: 5 } })).statusCode).toBe(400);
+
+    const fr = (await read('?locale=fr')).json().page;
+    expect(fr).toMatchObject({ showCounter: false, showZencardButton: true, columns: 3 });
+    expect(fr.texts).toMatchObject({ heroTitle: 'Nos offres', heroText: null });
+    expect((await read('?locale=en')).json().page.texts.heroTitle).toBe('Deals');
+  });
+
+  it('previews markdown exactly as the public API renders it', async () => {
+    const { admin } = await setup();
+    const md = '## Titre\n\n<script>x</script> **gras**';
+    const res = await app.inject({
+      method: 'POST',
+      url: '/v1/admin/preview/markdown',
+      headers: admin.write,
+      payload: { markdown: md },
+    });
+    expect(res.statusCode).toBe(200);
+    expect(res.json().html).toBe(renderMarkdown(md));
+  });
+});
+
 describe('admin validation and safety', () => {
   it('sanitises markdown and refuses unsafe links', async () => {
     const { create, promo } = await setup();

@@ -31,6 +31,7 @@ export const DEMO_ME: Me = {
   role: 'super_admin',
   siteIds: [],
   totpEnabled: true,
+  totpRequired: false,
   totpSetupRequired: false,
   csrfToken: 'demo',
 };

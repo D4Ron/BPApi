@@ -4,6 +4,14 @@ import { useState } from 'react';
 import { type Article, type Asset, api, fromLocalInput, toLocalInput } from '../../api.ts';
 import { useMe } from '../../auth.tsx';
 import {
+  ArticleThumb,
+  CharCount,
+  FullView,
+  MarkdownField,
+  PreviewPanel,
+  useMarkdownHtml,
+} from '../../content/preview.tsx';
+import {
   editablePlacements,
   ImageCard,
   LocaleTabs,
@@ -11,9 +19,10 @@ import {
   PlacementPicker,
   PublicationFields,
   SaveBar,
+  Step,
   useSitesAndSections,
 } from '../../content/shared.tsx';
-import { Badge, Button, Card, ErrorBox, Field, Input, Loading, Textarea } from '../../ui.tsx';
+import { Badge, Button, ErrorBox, Field, Input, Loading, Textarea } from '../../ui.tsx';
 
 type Tr = { locale: string; title: string; slug?: string; excerpt: string | null; bodyMd: string | null };
 type Form = {
@@ -64,8 +73,11 @@ function Editor({ id, article }: { id: string | null; article: Article | null })
   const qc = useQueryClient();
   const navigate = useNavigate();
   const [f, setF] = useState<Form>(article ? fromArticle(article) : blank);
+  const [saved, setSaved] = useState<Form>(f);
   const [current, setCurrent] = useState(article);
-  const [tab, setTab] = useState(f.translations[0]?.locale ?? 'fr');
+  const [tab, setTab] = useState(
+    f.translations.find((t) => t.locale === 'fr')?.locale ?? f.translations[0]?.locale ?? 'fr',
+  );
   const { locales } = useSitesAndSections('articles', 'articles');
 
   const body = () => ({
@@ -86,8 +98,10 @@ function Editor({ id, article }: { id: string | null; article: Article | null })
     qc.invalidateQueries({ queryKey: ['articles'] });
     qc.setQueryData(['article', a.id], a);
     setCurrent(a);
+    const next = fromArticle(a);
+    setSaved(next);
     if (!id) navigate({ to: '/articles/$id', params: { id: a.id } });
-    else setF(fromArticle(a));
+    else setF(next);
   };
   const save = useMutation({
     mutationFn: () => (id ? api<Article>('PUT', `/articles/${id}`, body()) : api<Article>('POST', '/articles', body())),
@@ -108,6 +122,10 @@ function Editor({ id, article }: { id: string | null; article: Article | null })
   const tr = f.translations.find((t) => t.locale === tab);
   const setTr = (patch: Partial<Tr>) =>
     setF({ ...f, translations: f.translations.map((t) => (t.locale === tab ? { ...t, ...patch } : t)) });
+  const md = useMarkdownHtml(tr?.bodyMd ?? '');
+  const dirty = JSON.stringify(f) !== JSON.stringify(saved);
+  const date = fromLocalInput(f.publishAt);
+  const words = (tr?.bodyMd ?? '').trim().split(/\s+/).filter(Boolean).length;
 
   return (
     <>
@@ -117,6 +135,7 @@ function Editor({ id, article }: { id: string | null; article: Article | null })
         onDelete={id ? () => remove.mutate() : undefined}
         saving={save.isPending}
         deleting={remove.isPending}
+        dirty={dirty}
         extra={
           current?.status === 'in_review' && (
             <>
@@ -130,7 +149,7 @@ function Editor({ id, article }: { id: string | null; article: Article | null })
           )
         }
       />
-      <div className="space-y-6">
+      <div className="mb-6 space-y-3">
         <ErrorBox error={save.error ?? remove.error ?? moderate.error} />
         {current?.source === 'ingest' && (
           <p className="rounded-md bg-amber-50 p-3 text-sm text-amber-900">
@@ -138,9 +157,12 @@ function Editor({ id, article }: { id: string | null; article: Article | null })
             par le site d'origine, il repasse en relecture.
           </p>
         )}
-        {(save.isSuccess || moderate.isSuccess) && <Badge color="green">Enregistré</Badge>}
-        <div className="grid gap-6 lg:grid-cols-3">
-          <Card title="Contenu" className="lg:col-span-2">
+        {(save.isSuccess || moderate.isSuccess) && !dirty && <Badge color="green">Enregistré</Badge>}
+      </div>
+
+      <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_420px]">
+        <div className="space-y-6">
+          <Step n={1} title="Rédaction" hint="Un onglet par langue ; les sites affichent la langue de leur visiteur.">
             <LocaleTabs
               items={f.translations}
               active={tab}
@@ -150,44 +172,121 @@ function Editor({ id, article }: { id: string | null; article: Article | null })
               onRemove={(l) => setF({ ...f, translations: f.translations.filter((t) => t.locale !== l) })}
             />
             {tr && (
-              <div className="grid gap-4 sm:grid-cols-2">
-                <Field label="Titre">
-                  <Input required value={tr.title} onChange={(e) => setTr({ title: e.target.value })} />
-                </Field>
-                <Field label="Slug" hint="Unique par langue ; généré depuis le titre si vide.">
-                  <Input value={tr.slug ?? ''} onChange={(e) => setTr({ slug: e.target.value })} />
-                </Field>
-                <div className="sm:col-span-2">
-                  <Field label="Chapeau">
-                    <Input value={tr.excerpt ?? ''} onChange={(e) => setTr({ excerpt: e.target.value })} />
-                  </Field>
-                </div>
-                <div className="sm:col-span-2">
-                  <Field label="Article (Markdown)" hint="Le HTML brut est ignoré ; le rendu est nettoyé côté serveur.">
-                    <Textarea
-                      className="min-h-72"
-                      value={tr.bodyMd ?? ''}
-                      onChange={(e) => setTr({ bodyMd: e.target.value })}
+              <div className="space-y-4">
+                <div>
+                  <Field label="Titre">
+                    <Input
+                      required
+                      maxLength={200}
+                      placeholder="ex. Nouvelle agence à Kara"
+                      className="text-base font-semibold"
+                      value={tr.title}
+                      onChange={(e) => setTr({ title: e.target.value })}
                     />
                   </Field>
+                  <div className="mt-1 text-right">
+                    <CharCount value={tr.title} max={90} />
+                  </div>
                 </div>
+                <div>
+                  <Field label="Chapeau" hint="Le résumé affiché sur la vignette, et en tête de l’article.">
+                    <Textarea
+                      rows={2}
+                      className="min-h-0 font-sans"
+                      value={tr.excerpt ?? ''}
+                      onChange={(e) => setTr({ excerpt: e.target.value })}
+                    />
+                  </Field>
+                  <div className="mt-1 text-right">
+                    <CharCount value={tr.excerpt ?? ''} max={220} />
+                  </div>
+                </div>
+                <MarkdownField
+                  label="Article"
+                  hint={`Utilisez la barre d’outils pour la mise en forme. ${words} mot${words > 1 ? 's' : ''}, environ ${Math.max(1, Math.round(words / 200))} min de lecture.`}
+                  value={tr.bodyMd ?? ''}
+                  onChange={(bodyMd) => setTr({ bodyMd })}
+                  rows={16}
+                />
+                <details>
+                  <summary className="cursor-pointer text-sm font-medium text-slate-500 hover:text-slate-800">
+                    Options avancées
+                  </summary>
+                  <div className="mt-3">
+                    <Field label="Adresse (slug)" hint="Unique par langue ; générée depuis le titre si vide.">
+                      <Input value={tr.slug ?? ''} onChange={(e) => setTr({ slug: e.target.value })} />
+                    </Field>
+                  </div>
+                </details>
               </div>
             )}
-          </Card>
-          <PublicationFields value={f} onChange={(p) => setF({ ...f, ...p })}>
-            <Field label="Auteur">
+          </Step>
+
+          <ImageCard
+            title="2. Image de couverture (paysage conseillé)"
+            image={f.cover}
+            onChange={(cover) => setF({ ...f, cover })}
+          />
+
+          <PublicationFields title="3. Publication" value={f} onChange={(p) => setF({ ...f, ...p })}>
+            <Field label="Auteur" hint="Affiché sous le titre (facultatif).">
               <Input value={f.author} onChange={(e) => setF({ ...f, author: e.target.value })} />
             </Field>
           </PublicationFields>
+
+          <PlacementPicker
+            title="4. Sites où le publier"
+            value={f.placements}
+            onChange={(placements) => setF({ ...f, placements })}
+            sectionType="articles"
+            moduleKey="articles"
+            intro="Un article s'édite une fois et s'affiche dans chaque section cochée."
+          />
         </div>
-        <ImageCard title="Image de couverture" image={f.cover} onChange={(cover) => setF({ ...f, cover })} />
-        <PlacementPicker
-          value={f.placements}
-          onChange={(placements) => setF({ ...f, placements })}
-          sectionType="articles"
-          moduleKey="articles"
-          intro="Un article s'édite une fois et s'affiche dans chaque section cochée."
-        />
+
+        <div className="xl:sticky xl:top-36 xl:self-start">
+          <PreviewPanel
+            siteIds={f.placements.map((p) => p.siteId)}
+            note="Aperçu indicatif : chaque site garde ses polices et sa mise en page."
+            tabs={[
+              {
+                key: 'thumb',
+                label: 'Vignette',
+                render: () => (
+                  <ArticleThumb
+                    title={tr?.title ?? ''}
+                    excerpt={tr?.excerpt ?? ''}
+                    coverUrl={f.cover?.url ?? null}
+                    date={date}
+                  />
+                ),
+              },
+              {
+                key: 'full',
+                label: 'Article',
+                render: () => (
+                  <FullView
+                    title={tr?.title ?? ''}
+                    lead={tr?.excerpt ?? ''}
+                    imageUrl={f.cover?.url ?? null}
+                    meta={[
+                      new Date(date ?? Date.now()).toLocaleDateString('fr-FR', {
+                        day: 'numeric',
+                        month: 'long',
+                        year: 'numeric',
+                      }),
+                      f.author,
+                    ]
+                      .filter(Boolean)
+                      .join(' · ')}
+                    html={md.html}
+                    loading={md.loading}
+                  />
+                ),
+              },
+            ]}
+          />
+        </div>
       </div>
     </>
   );

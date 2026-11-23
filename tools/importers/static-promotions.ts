@@ -5,7 +5,7 @@
  * listed site. Re-running with more sites places the existing set on the new ones.
  *
  *   node --env-file=.env tools/importers/static-promotions.ts --diwa "../Diwa Industries/web" [--dry-run]
- *     [--sites diwa,zener,daba,kapi,oseor,pgs,pls,trfs,jcem]
+ *     [--sites diwa,zener,daba,kapi,oseor,pgs,pls,trfs,jcem,bonici,atogo,diwa-intl]
  */
 import { readFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
@@ -37,7 +37,7 @@ type Messages = {
 };
 
 const diwaDir = resolve(arg('diwa') ?? '../Diwa Industries/web');
-const siteSlugs = (arg('sites') ?? 'diwa,zener,daba,kapi,oseor,pgs,pls,trfs,jcem').split(',');
+const siteSlugs = (arg('sites') ?? 'diwa,zener,daba,kapi,oseor,pgs,pls,trfs,jcem,bonici,atogo,diwa-intl').split(',');
 const imp = await openImport('diwa-static');
 
 const locales = ['fr', 'en', 'pt'] as const;

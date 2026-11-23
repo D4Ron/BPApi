@@ -27,6 +27,7 @@ const BRANDING: Record<string, { color: string; accent: string; source: string }
   pls: { color: '#0000f7', accent: '#0b1020', source: 'PLS styles (electric blue, navy)' },
   trfs: { color: '#008000', accent: '#ff8c00', source: 'TRFS styles (green, orange)' },
   jcem: { color: '#6b1214', accent: '#1f1f1f', source: 'JCEM logo (maroon, black)' },
+  'diwa-intl': { color: '#73020d', accent: '#116bab', source: 'Diwa International tokens (logo red, logo blue)' },
 };
 
 const imp = await openImport('site-branding');

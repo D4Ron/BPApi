@@ -48,7 +48,8 @@ pnpm db:migrate && pnpm db:seed
 pnpm --filter @kapi/bonplan-admin build && pnpm dev:api
 ```
 
-- Admin: http://localhost:4100/admin/ (first login asks the super admin to enrol TOTP)
+- Admin: http://localhost:4100/admin/ (2FA is optional, turned on per user in Mon compte; set
+  `ADMIN_TOTP_REQUIRED=true` to make it mandatory for super admins)
 - API docs: http://localhost:4100/docs, spec at `/v1/openapi.json`
 - Health: `/healthz` (liveness), `/readyz` (DB, Valkey, S3, ClamAV when configured)
 - MinIO console: http://localhost:9111, Mailpit: http://localhost:8035
@@ -105,24 +106,29 @@ Each site reads its Bon Plan content from the API and keeps its own local conten
 below unset, or the API down, the page shows what it showed before. Vite sites use `VITE_`-prefixed names and read
 from the browser (their origin must be in the site's allowlist); Next.js and Django sites read on the server.
 
-| Site (slug)           | Repo / page                                                      | Reads      | Variables                 |
-| --------------------- | ---------------------------------------------------------------- | ---------- | ------------------------- |
-| Kapi Consult (`kapi`) | `New Website/Kapiconsult/frontend`, `pages/BonsPlansPage.jsx`    | promotions | `VITE_BONPLAN_*`          |
-| OSEOR (`oseor`)       | `OSEOR-SITE-/oseor-react`, `pages/BonPlan.jsx`                   | promotions | `VITE_BONPLAN_*`          |
-| PGS (`pgs`)           | `PGS`, `pages/BonPlan.tsx`                                       | promotions | `VITE_BONPLAN_*`          |
-| PLS (`pls`)           | `PLS`, `main.jsx` → `BonPlanPage`                                | promotions | `VITE_BONPLAN_*`          |
-| TRFS (`trfs`)         | `TRFS`, `pages/BonPlan.jsx`                                      | promotions | `VITE_BONPLAN_*`          |
-| Zener (`zener`)       | `Zener/Reference/Zener/frontend`, `pages/BonPlan.jsx`            | promotions | `VITE_BONPLAN_*`          |
-| Zener (`zener`)       | `Zener/kbs/kbs/frontend`, `nos-solutions/[segment]` (bons-plans) | cards      | `BONPLAN_*`               |
-| Daba (`daba`)         | `daba/Projet-Daba-Frontend-`, `bonPlan/pages/Actualites.tsx`     | posters    | `VITE_BONPLAN_*`          |
-| Diwa (`diwa`)         | `Diwa Industries/web`, `[locale]/bons-plans`                     | promotions | `BONPLAN_*`               |
-| JCEM (`jcem`)         | `JCEMTOGO`, `client/views.py` → `bon_plan`                       | promotions | `BONPLAN_*`               |
-| Bonici (`bonici`)     | `Bonici/web`, `(site)/bon-plan/actualites`                       | news       | `BONPLAN_*`, after import |
-| atogo (`atogo`)       | `atogo-site`, `api/public/news`                                  | news       | `BONPLAN_*`, after import |
+| Site (slug)                      | Repo / page                                                      | Reads      | Variables                 |
+| -------------------------------- | ---------------------------------------------------------------- | ---------- | ------------------------- |
+| Kapi Consult (`kapi`)            | `New Website/Kapiconsult/frontend`, `pages/BonsPlansPage.jsx`    | promotions | `VITE_BONPLAN_*`          |
+| OSEOR (`oseor`)                  | `OSEOR-SITE-/oseor-react`, `pages/BonPlan.jsx`                   | promotions | `VITE_BONPLAN_*`          |
+| PGS (`pgs`)                      | `PGS`, `pages/BonPlan.tsx`                                       | promotions | `VITE_BONPLAN_*`          |
+| PLS (`pls`)                      | `PLS`, `main.jsx` → `BonPlanPage`                                | promotions | `VITE_BONPLAN_*`          |
+| TRFS (`trfs`)                    | `TRFS`, `pages/BonPlan.jsx`                                      | promotions | `VITE_BONPLAN_*`          |
+| Zener (`zener`)                  | `Zener/Reference/Zener/frontend`, `pages/BonPlan.jsx`            | promotions | `VITE_BONPLAN_*`          |
+| Zener (`zener`)                  | `Zener/kbs/kbs/frontend`, `nos-solutions/[segment]` (bons-plans) | cards      | `BONPLAN_*`               |
+| Daba (`daba`)                    | `daba/Projet-Daba-Frontend-`, `bonPlan/pages/Actualites.tsx`     | posters    | `VITE_BONPLAN_*`          |
+| Diwa (`diwa`)                    | `Diwa Industries/web`, `[locale]/bons-plans`                     | promotions | `BONPLAN_*`               |
+| JCEM (`jcem`)                    | `JCEMTOGO`, `client/views.py` → `bon_plan`                       | promotions | `BONPLAN_*`               |
+| Diwa International (`diwa-intl`) | `Diwa International/diwa-frontend`, `pages/BonsPlansPage.tsx`    | promotions | `VITE_BONPLAN_*`          |
+| Bonici (`bonici`)                | `Bonici/web`, `(site)/bon-plan/actualites`                       | news       | `BONPLAN_*`, after import |
+| atogo (`atogo`)                  | `atogo-site`, `api/public/news`                                  | news       | `BONPLAN_*`, after import |
 
-Variables: `BONPLAN_API_URL`, `BONPLAN_KEY` (the site's publishable key from the admin, Sites → Clés) and
-`BONPLAN_SITE` (the slug). Set Bonici's and atogo's only after their news is imported, or their news page will list
-only what the API holds. For local development, this creates a key per site and allows the dev origins:
+**One setting per site:** `BONPLAN_URL` (`VITE_BONPLAN_URL` for Vite sites), the connection link generated in the
+admin (Sites → the site → Connexion du site; the old `BONPLAN_API_URL`/`KEY`/`SITE` trio still works). Entering the
+website's address there authorises it. The page layout (texts per language, ZenCard button, counter, tip cards,
+3 or 4 columns) is set in Sites → the site → Page Bons Plans, with a live preview, and comes with the promotions
+(`page` in the list response). Bonici and atogo also have a "Bons plans" page now (their Appels d'offre were
+removed); their news keep reading their own database while their Articles module is off in the admin; switch it on
+after importing their news. For local development, this creates a key per site and allows the dev origins:
 
 ```bash
 cd apps/api && node --env-file=../../.env src/scripts/dev-site-keys.ts --out keys.json kapi=http://localhost:5175 diwa=

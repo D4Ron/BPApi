@@ -191,3 +191,49 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Article text in the editors' preview (HTML from the API's Markdown renderer). */
+.pv-prose {
+  color: #334155;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+.pv-prose > div > * + * {
+  margin-top: 0.85em;
+}
+.pv-prose h2 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-top: 1.4em;
+}
+.pv-prose h3 {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-top: 1.2em;
+}
+.pv-prose a {
+  color: var(--pv, #036eb1);
+  font-weight: 600;
+  text-decoration: underline;
+}
+.pv-prose ul {
+  list-style: disc;
+  padding-left: 1.3em;
+}
+.pv-prose ol {
+  list-style: decimal;
+  padding-left: 1.3em;
+}
+.pv-prose blockquote {
+  border-left: 3px solid var(--pv-accent, #d4a94a);
+  padding-left: 0.9em;
+  color: #475569;
+  font-style: italic;
+}
+.pv-prose strong {
+  color: #0f172a;
+}

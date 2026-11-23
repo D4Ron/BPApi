@@ -3,10 +3,10 @@
  * publication window, file upload, and the multi-site placement picker.
  */
 import { useMutation, useQueries, useQuery } from '@tanstack/react-query';
-import type { ReactNode } from 'react';
+import { type ReactNode, useEffect } from 'react';
 import { type Asset, api, type Me, type ModuleInfo, type Section, type Site, statusLabels } from '../api.ts';
 import { useMe } from '../auth.tsx';
-import { Badge, Button, Card, Checkbox, ErrorBox, Field, Input, Loading, Select } from '../ui.tsx';
+import { Badge, Button, Card, Checkbox, cx, ErrorBox, Field, Input, Loading, Select } from '../ui.tsx';
 
 export type Placement = { siteId: string; sectionId: string; position: number; pinned: boolean };
 
@@ -101,25 +101,19 @@ export function PublicationFields({
   value,
   onChange,
   unpublishHint = 'Le contenu disparaît seul à cette date.',
+  title = 'Publication',
   children,
 }: {
+  title?: string;
   value: { status: string; publishAt: string; unpublishAt: string };
   onChange: (patch: Partial<{ status: string; publishAt: string; unpublishAt: string }>) => void;
   unpublishHint?: string;
   children?: ReactNode;
 }) {
   return (
-    <Card title="Publication">
+    <Card title={title}>
       <div className="space-y-4">
-        <Field label="Statut">
-          <Select value={value.status} onChange={(e) => onChange({ status: e.target.value })}>
-            {Object.entries(statusLabels).map(([k, v]) => (
-              <option key={k} value={k}>
-                {v}
-              </option>
-            ))}
-          </Select>
-        </Field>
+        <StatusPicker value={value.status} onChange={(status) => onChange({ status })} />
         <Field label="Publier à partir de" hint="Vide + « Publiée » = maintenant.">
           <Input
             type="datetime-local"
@@ -137,6 +131,48 @@ export function PublicationFields({
         {children}
       </div>
     </Card>
+  );
+}
+
+const STATUS_HELP: Record<string, string> = {
+  draft: 'Visible seulement ici, dans l’administration.',
+  in_review: 'En attente de relecture avant publication.',
+  published: 'En ligne sur les sites cochés (dans la période choisie).',
+  archived: 'Retiré des sites, conservé ici.',
+};
+const STATUS_DOT: Record<string, string> = {
+  draft: 'bg-slate-400',
+  in_review: 'bg-amber-500',
+  published: 'bg-emerald-500',
+  archived: 'bg-red-400',
+};
+
+/** Status as four clear choices, with what each one means. */
+export function StatusPicker({ value, onChange }: { value: string; onChange: (s: string) => void }) {
+  return (
+    <fieldset className="space-y-2">
+      <legend className="mb-1.5 text-sm font-medium text-slate-700">Statut</legend>
+      <div className="grid grid-cols-2 gap-1.5">
+        {Object.entries(statusLabels).map(([k, v]) => (
+          <button
+            key={k}
+            type="button"
+            aria-pressed={value === k}
+            onClick={() => onChange(k)}
+            className={cx(
+              'flex items-center gap-2 rounded-lg border px-3 py-2 text-left text-sm transition-colors',
+              value === k
+                ? 'border-brand-400 bg-brand-50 font-semibold text-brand-800 ring-2 ring-brand-100'
+                : 'border-slate-200 text-slate-600 hover:border-slate-300 hover:bg-slate-50',
+            )}
+          >
+            <span className={cx('size-2 shrink-0 rounded-full', STATUS_DOT[k] ?? 'bg-slate-400')} />
+            {v}
+          </button>
+        ))}
+      </div>
+      <p className="text-xs text-slate-500">{STATUS_HELP[value]}</p>
+    </fieldset>
   );
 }
 
@@ -211,7 +247,9 @@ export function PlacementPicker({
   sectionType,
   moduleKey,
   intro,
+  title = 'Sites et sections',
 }: {
+  title?: string;
   value: Placement[];
   onChange: (ps: Placement[]) => void;
   sectionType: Section['type'];
@@ -227,7 +265,7 @@ export function PlacementPicker({
     onChange(on ? [...rest, { ...cur, ...patch }] : rest);
   };
   return (
-    <Card title="Sites et sections">
+    <Card title={title}>
       <p className="mb-3 text-sm text-slate-500">{intro}</p>
       <div className="grid gap-4 md:grid-cols-2">
         {sites.map((site) => {
@@ -281,6 +319,25 @@ export function PlacementPicker({
   );
 }
 
+/** A numbered editor step, so long forms read as a short sequence. */
+export function Step({ n, title, hint, children }: { n: number; title: string; hint?: string; children: ReactNode }) {
+  return (
+    <Card
+      title={
+        <span className="flex items-center gap-2.5">
+          <span className="flex size-6 items-center justify-center rounded-full bg-brand-50 text-xs font-bold text-brand-700 ring-1 ring-brand-100">
+            {n}
+          </span>
+          {title}
+        </span>
+      }
+      subtitle={hint}
+    >
+      {children}
+    </Card>
+  );
+}
+
 export function SaveBar({
   title,
   onSave,
@@ -288,6 +345,7 @@ export function SaveBar({
   saving,
   deleting,
   extra,
+  dirty = false,
 }: {
   title: string;
   onSave: () => void;
@@ -295,11 +353,35 @@ export function SaveBar({
   saving: boolean;
   deleting?: boolean;
   extra?: ReactNode;
+  /** Unsaved changes: shown in the bar, Ctrl+S saves, and leaving the page asks first. */
+  dirty?: boolean;
 }) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+        e.preventDefault();
+        if (!saving) onSave();
+      }
+    };
+    const onLeave = (e: BeforeUnloadEvent) => {
+      if (dirty) e.preventDefault();
+    };
+    window.addEventListener('keydown', onKey);
+    window.addEventListener('beforeunload', onLeave);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('beforeunload', onLeave);
+    };
+  }, [onSave, saving, dirty]);
+
   return (
     <div className="sticky top-16 z-10 -mx-4 mb-7 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/70 bg-surface/85 px-4 py-4 backdrop-blur-xl sm:-mx-6 sm:px-6 lg:-mx-10 lg:px-10 animate-fade-up">
-      <h1 className="text-2xl font-bold tracking-tight text-slate-900">{title}</h1>
-      <div className="flex gap-2">
+      <div className="flex flex-wrap items-center gap-3">
+        <h1 className="text-2xl font-bold tracking-tight text-slate-900">{title}</h1>
+        {dirty ? <Badge color="amber">Modifications non enregistrées</Badge> : null}
+      </div>
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="hidden text-xs text-slate-400 lg:inline">Ctrl + S pour enregistrer</span>
         {extra}
         {onDelete && (
           <Button variant="danger" onClick={() => confirm('Supprimer ce contenu ?') && onDelete()} disabled={deleting}>

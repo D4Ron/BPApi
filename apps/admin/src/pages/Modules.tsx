@@ -118,7 +118,12 @@ function SettingsForm({
   canEdit: boolean;
 }) {
   const qc = useQueryClient();
-  const props = (m.settingsJsonSchema.properties ?? {}) as Record<string, JsonSchemaProp>;
+  // Nested settings (the promotions page layout) have their own editor on the site page.
+  const props = Object.fromEntries(
+    Object.entries((m.settingsJsonSchema.properties ?? {}) as Record<string, JsonSchemaProp>).filter(
+      ([, p]) => p.type !== 'object',
+    ),
+  );
   const [values, setValues] = useState<Record<string, unknown>>(initial);
   const save = useMutation({
     mutationFn: () => {

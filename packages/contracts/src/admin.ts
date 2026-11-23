@@ -36,7 +36,9 @@ export const Me = z.object({
   role: UserRole,
   siteIds: z.array(Uuid),
   totpEnabled: z.boolean(),
-  /** A super admin without TOTP can only reach the TOTP enrolment routes. */
+  /** Whether 2FA is mandatory for this user (super admins, when ADMIN_TOTP_REQUIRED is on). */
+  totpRequired: z.boolean(),
+  /** 2FA is mandatory but not enrolled yet: only the TOTP enrolment routes are reachable. */
   totpSetupRequired: z.boolean(),
   csrfToken: z.string(),
 });
@@ -44,6 +46,8 @@ export type Me = z.infer<typeof Me>;
 
 export const TotpSetup = z.object({ secret: z.string(), otpauthUrl: z.string() });
 export const TotpEnableBody = z.object({ code: z.string().regex(/^\d{6}$/) });
+/** Turning 2FA off asks for the password again. */
+export const TotpDisableBody = z.object({ password: z.string().min(1).max(200) });
 export const ChangePasswordBody = z.object({
   currentPassword: z.string().min(1).max(200),
   newPassword: z.string().min(12).max(200),
@@ -247,6 +251,9 @@ export const AdminModule = z.object({
 export type AdminModule = z.infer<typeof AdminModule>;
 
 export const ModuleParams = z.object({ siteId: Uuid, key: z.string().max(60) });
+export const MarkdownPreviewBody = z.object({ markdown: z.string().max(100_000) });
+export const MarkdownPreview = z.object({ html: z.string() });
+
 export const ModuleUpdateBody = z.object({
   enabled: z.boolean().optional(),
   settings: z.record(z.string(), z.unknown()).optional(),

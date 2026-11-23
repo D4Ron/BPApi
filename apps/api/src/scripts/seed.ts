@@ -14,7 +14,15 @@ if (!url) throw new Error('DATABASE_URL is required');
 const { db, pool } = createDb(url, 1);
 
 type SectionSeed = { slug: string; type: 'promotions' | 'articles'; titles: Record<string, string> };
-type SeedSite = { slug: string; name: string; locales: string[]; routeBase: string; sections: SectionSeed[] };
+type SeedSite = {
+  slug: string;
+  name: string;
+  locales: string[];
+  routeBase: string;
+  sections: SectionSeed[];
+  /** Modules seeded switched off (a super admin turns them on in Modules). */
+  off?: string[];
+};
 
 const BONS_PLANS: SectionSeed = {
   slug: 'bons-plans',
@@ -46,14 +54,18 @@ const SITES: SeedSite[] = [
     name: 'Bonici',
     locales: ['fr'],
     routeBase: '/bon-plan',
-    sections: [ACTUALITES],
+    sections: [BONS_PLANS, ACTUALITES],
+    // News stay in Bonici's own database until imported (tools/importers/bonici.ts).
+    off: ['articles'],
   },
   {
     slug: 'atogo',
     name: 'atogo',
     locales: ['fr', 'en'],
     routeBase: '/',
-    sections: [ACTUALITES],
+    sections: [BONS_PLANS, ACTUALITES],
+    // News stay in atogo's own database until imported (tools/importers/atogo.ts).
+    off: ['articles'],
   },
   // Group sites added on 2026-11-23; each has a "Bons Plans & ZenCard" page modelled on Kapi's.
   { slug: 'oseor', name: 'OSEOR', locales: ['fr', 'en', 'pt'], routeBase: '/bon-plan', sections: [BONS_PLANS] },
@@ -61,6 +73,7 @@ const SITES: SeedSite[] = [
   { slug: 'pls', name: 'PLS', locales: ['fr'], routeBase: '/#/bon-plan', sections: [BONS_PLANS] },
   { slug: 'trfs', name: 'TRFS', locales: ['fr'], routeBase: '/bon-plan', sections: [BONS_PLANS] },
   { slug: 'jcem', name: 'JCEM Groupe Togo', locales: ['fr'], routeBase: '/bons-plans', sections: [BONS_PLANS] },
+  { slug: 'diwa-intl', name: 'Diwa International', locales: ['fr'], routeBase: '/bons-plans', sections: [BONS_PLANS] },
 ];
 
 for (const s of SITES) {
@@ -74,7 +87,12 @@ for (const s of SITES) {
     // The module key equals the section type for the v1 modules.
     await db
       .insert(siteModules)
-      .values({ siteId: site.id, moduleKey: sec.type, enabled: true, enabledAt: new Date() })
+      .values({
+        siteId: site.id,
+        moduleKey: sec.type,
+        enabled: !s.off?.includes(sec.type),
+        enabledAt: s.off?.includes(sec.type) ? null : new Date(),
+      })
       .onConflictDoNothing();
     await db
       .insert(sections)

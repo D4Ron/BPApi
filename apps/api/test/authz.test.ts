@@ -116,14 +116,29 @@ describe('admin routes', () => {
     expect(create.statusCode).toBe(403);
   });
 
-  it('block a super admin without TOTP until enrolment', async () => {
+  it('let a super admin without TOTP in, as 2FA is optional by default', async () => {
     const admin = await createUser(app, 'super_admin', { totp: false });
-    const blocked = await app.inject({ url: '/v1/admin/sites', headers: admin.get });
-    expect(blocked.statusCode).toBe(403);
-    expect(blocked.json().code).toBe('totp_setup_required');
+    expect((await app.inject({ url: '/v1/admin/sites', headers: admin.get })).statusCode).toBe(200);
     const me = await app.inject({ url: '/v1/admin/auth/me', headers: admin.get });
-    expect(me.statusCode).toBe(200);
-    expect(me.json().totpSetupRequired).toBe(true);
+    expect(me.json()).toMatchObject({ totpEnabled: false, totpRequired: false, totpSetupRequired: false });
+  });
+
+  it('block a super admin without TOTP until enrolment when ADMIN_TOTP_REQUIRED is on', async () => {
+    app.ctx.config.ADMIN_TOTP_REQUIRED = true;
+    try {
+      const admin = await createUser(app, 'super_admin', { totp: false });
+      const blocked = await app.inject({ url: '/v1/admin/sites', headers: admin.get });
+      expect(blocked.statusCode).toBe(403);
+      expect(blocked.json().code).toBe('totp_setup_required');
+      const me = await app.inject({ url: '/v1/admin/auth/me', headers: admin.get });
+      expect(me.statusCode).toBe(200);
+      expect(me.json()).toMatchObject({ totpRequired: true, totpSetupRequired: true });
+      // Editors are never forced.
+      const editor = await createUser(app, 'editor', { totp: false });
+      expect((await app.inject({ url: '/v1/admin/auth/me', headers: editor.get })).json().totpRequired).toBe(false);
+    } finally {
+      app.ctx.config.ADMIN_TOTP_REQUIRED = false;
+    }
   });
 
   it('reject disabled users and expired sessions', async () => {

@@ -72,6 +72,31 @@ describe('login', () => {
     const [u] = await app.ctx.db.select().from(users).where(eq(users.id, admin.user.id));
     expect(u!.totpSecretEnc).not.toContain(setup.json().secret); // sealed at rest
   });
+
+  it('signs in without a code when 2FA is off, and lets users turn it off with their password', async () => {
+    await createUser(app, 'super_admin', { email: 'plain@example.test', totp: false });
+    expect((await login({ email: 'plain@example.test', password: PASSWORD })).statusCode).toBe(200);
+
+    const admin = await createUser(app, 'super_admin', { email: 'twofa@example.test' });
+    const disable = (password: string) =>
+      app.inject({ method: 'POST', url: '/v1/admin/auth/totp/disable', headers: admin.write, payload: { password } });
+    expect((await disable('wrong-password')).statusCode).toBe(401);
+
+    app.ctx.config.ADMIN_TOTP_REQUIRED = true;
+    try {
+      expect((await disable(PASSWORD)).statusCode).toBe(409); // mandatory for super admins then
+    } finally {
+      app.ctx.config.ADMIN_TOTP_REQUIRED = false;
+    }
+
+    expect((await disable(PASSWORD)).statusCode).toBe(200);
+    expect((await disable(PASSWORD)).statusCode).toBe(409); // already off
+    const [u] = await app.ctx.db.select().from(users).where(eq(users.id, admin.user.id));
+    expect(u).toMatchObject({ totpSecretEnc: null, totpEnabledAt: null });
+    expect((await login({ email: 'twofa@example.test', password: PASSWORD })).statusCode).toBe(200);
+    const [entry] = await app.ctx.db.select().from(auditLog).where(eq(auditLog.action, 'auth.totp_disabled'));
+    expect(entry?.targetId).toBe(admin.user.id);
+  });
 });
 
 describe('modules', () => {

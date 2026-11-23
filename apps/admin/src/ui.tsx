@@ -2,10 +2,10 @@
 import { Check, CircleAlert, Copy, Inbox, type LucideIcon } from 'lucide-react';
 import {
   type ButtonHTMLAttributes,
+  type ComponentProps,
   type InputHTMLAttributes,
   type ReactNode,
   type SelectHTMLAttributes,
-  type TextareaHTMLAttributes,
   useEffect,
   useRef,
   useState,
@@ -60,7 +60,7 @@ export function Input({ className, icon: Icon, ...p }: InputHTMLAttributes<HTMLI
     </div>
   );
 }
-export const Textarea = ({ className, ...p }: TextareaHTMLAttributes<HTMLTextAreaElement>) => (
+export const Textarea = ({ className, ...p }: ComponentProps<'textarea'>) => (
   <textarea {...p} className={cx(fieldCls, 'min-h-28 font-mono leading-relaxed', className)} />
 );
 export const Select = ({ className, ...p }: SelectHTMLAttributes<HTMLSelectElement>) => (

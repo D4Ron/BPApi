@@ -19,6 +19,8 @@ import {
   Table,
   Td,
 } from '../ui.tsx';
+import { ConnectionCard } from './site/Connection.tsx';
+import { PageLayoutCard } from './site/PageLayout.tsx';
 
 const list = (s: string) =>
   s
@@ -39,6 +41,8 @@ export function SiteDetailPage() {
         {site.data.name} <span className="text-base font-normal text-slate-500">({site.data.slug})</span>
       </PageTitle>
       <div className="space-y-6">
+        {isSuper && <ConnectionCard site={site.data} />}
+        {isSuper && <PageLayoutCard site={site.data} />}
         <Sections site={site.data} />
         {isSuper && <Branding site={site.data} />}
         {isSuper && <SiteSettings site={site.data} />}

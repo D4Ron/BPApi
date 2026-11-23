@@ -126,6 +126,11 @@ async function ingestAuth(app: FastifyInstance, req: FastifyRequest, access: Ext
   touchKey(app, req, row, now);
 }
 
+/** 2FA is optional unless ADMIN_TOTP_REQUIRED is set, which makes it mandatory for super admins. */
+export function totpRequiredFor(config: { ADMIN_TOTP_REQUIRED: boolean }, user: { role: string }) {
+  return config.ADMIN_TOTP_REQUIRED && user.role === 'super_admin';
+}
+
 async function adminAuth(app: FastifyInstance, req: FastifyRequest, access: Extract<Access, { kind: 'admin' }>) {
   const { db, config } = app.ctx;
   const token = req.cookies[sessionCookieName(config.COOKIE_SECURE)];
@@ -145,7 +150,7 @@ async function adminAuth(app: FastifyInstance, req: FastifyRequest, access: Extr
   }
   req.actor = { kind: 'user', user, sessionId: sid, csrfToken: s.csrfToken };
 
-  if (user.role === 'super_admin' && !user.totpEnabled && !access.allowWithoutTotp) {
+  if (totpRequiredFor(config, user) && !user.totpEnabled && !access.allowWithoutTotp) {
     throw new AppError(403, 'totp_setup_required');
   }
   if (access.role === 'super_admin' && user.role !== 'super_admin') throw new AppError(403, 'forbidden');

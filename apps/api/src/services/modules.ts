@@ -111,7 +111,8 @@ export class ModuleService {
 
     let settings = cur.settings;
     if (change.settings) {
-      const parsed = m.settingsSchema.safeParse(change.settings);
+      // Merged into the current settings, so a form that edits a few keys keeps the others.
+      const parsed = m.settingsSchema.safeParse({ ...cur.settings, ...change.settings });
       if (!parsed.success) {
         throw new AppError(400, 'validation_failed', {
           errors: parsed.error.issues.map((i) => ({ path: `settings.${i.path.join('.')}`, message: i.message })),

@@ -7,7 +7,7 @@ import { sessions, users } from '../../db/schema/core.ts';
 import { audit } from '../../lib/audit.ts';
 import { randomToken, sha256 } from '../../lib/crypto.ts';
 import { AppError } from '../../lib/errors.ts';
-import { currentUser, loadAdminUser, sessionCookieName } from '../../plugins/access.ts';
+import { currentUser, loadAdminUser, sessionCookieName, totpRequiredFor } from '../../plugins/access.ts';
 
 export const ARGON2_OPTS = { type: argon2.argon2id, memoryCost: 19_456, timeCost: 2, parallelism: 1 } as const;
 // Verified against when the email is unknown, so timing does not reveal which accounts exist.
@@ -65,7 +65,7 @@ const auth: FastifyPluginAsyncZod = async (app) => {
       const me = await loadAdminUser(app, u.id);
       req.actor = { kind: 'user', user: me!, sessionId: sha256(token), csrfToken };
       await audit(db, req, { action: 'auth.login', targetType: 'user', targetId: u.id });
-      return toMe(me!, csrfToken);
+      return toMe(me!, csrfToken, config);
     },
   );
 
@@ -91,7 +91,7 @@ const auth: FastifyPluginAsyncZod = async (app) => {
     async (req) => {
       const a = req.actor;
       if (a?.kind !== 'user') throw new AppError(401, 'unauthenticated');
-      return toMe(a.user, a.csrfToken);
+      return toMe(a.user, a.csrfToken, config);
     },
   );
 
@@ -138,6 +138,38 @@ const auth: FastifyPluginAsyncZod = async (app) => {
   );
 
   app.post(
+    '/auth/totp/disable',
+    {
+      config: { access: { kind: 'admin', allowWithoutTotp: true }, rateLimit: { max: 10, timeWindow: '10 minutes' } },
+      schema: {
+        tags,
+        summary: 'Désactiver sa double authentification (mot de passe requis)',
+        body: Admin.TotpDisableBody,
+        response: { 200: Admin.Ok },
+      },
+    },
+    async (req) => {
+      const user = currentUser(req);
+      const [u] = await db.select().from(users).where(eq(users.id, user.id));
+      if (!u || !(await argon2.verify(u.passwordHash, req.body.password))) {
+        throw new AppError(401, 'invalid_credentials');
+      }
+      if (!u.totpEnabledAt) throw new AppError(409, 'conflict', { detail: 'La double authentification est inactive.' });
+      if (totpRequiredFor(config, u)) {
+        throw new AppError(409, 'conflict', {
+          detail: 'La double authentification est obligatoire pour les super administrateurs.',
+        });
+      }
+      await db
+        .update(users)
+        .set({ totpSecretEnc: null, totpEnabledAt: null, updatedAt: new Date() })
+        .where(eq(users.id, u.id));
+      await audit(db, req, { action: 'auth.totp_disabled', targetType: 'user', targetId: u.id });
+      return { ok: true as const };
+    },
+  );
+
+  app.post(
     '/auth/password',
     {
       config: { access: { kind: 'admin', allowWithoutTotp: true }, rateLimit: { max: 10, timeWindow: '10 minutes' } },
@@ -168,7 +200,12 @@ const auth: FastifyPluginAsyncZod = async (app) => {
   );
 };
 
-function toMe(u: NonNullable<Awaited<ReturnType<typeof loadAdminUser>>>, csrfToken: string) {
+function toMe(
+  u: NonNullable<Awaited<ReturnType<typeof loadAdminUser>>>,
+  csrfToken: string,
+  config: { ADMIN_TOTP_REQUIRED: boolean },
+) {
+  const totpRequired = totpRequiredFor(config, u);
   return {
     id: u.id,
     email: u.email,
@@ -176,7 +213,8 @@ function toMe(u: NonNullable<Awaited<ReturnType<typeof loadAdminUser>>>, csrfTok
     role: u.role,
     siteIds: u.siteIds,
     totpEnabled: u.totpEnabled,
-    totpSetupRequired: u.role === 'super_admin' && !u.totpEnabled,
+    totpRequired,
+    totpSetupRequired: totpRequired && !u.totpEnabled,
     csrfToken,
   };
 }

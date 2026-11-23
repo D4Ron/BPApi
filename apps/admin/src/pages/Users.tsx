@@ -152,7 +152,7 @@ function NewUser({ sites }: { sites: Site[] }) {
         <Field label="Rôle">
           <Select value={f.role} onChange={(e) => setF({ ...f, role: e.target.value as 'editor' | 'super_admin' })}>
             <option value="editor">Éditeur</option>
-            <option value="super_admin">Super admin (2FA obligatoire)</option>
+            <option value="super_admin">Super admin</option>
           </Select>
         </Field>
         {f.role === 'editor' && (

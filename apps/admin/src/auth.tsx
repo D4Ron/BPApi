@@ -166,7 +166,23 @@ function LoginPage() {
   );
 }
 
+/** Shown only when the server requires 2FA (ADMIN_TOTP_REQUIRED) and this account has none yet. */
 function TotpSetupPage({ email }: { email: string }) {
+  return (
+    <AuthShell
+      title="Double authentification"
+      subtitle={`Obligatoire pour les super administrateurs. Compte : ${email}`}
+    >
+      <div className="space-y-5 text-sm">
+        <TotpEnrolment />
+        <LogoutButton />
+      </div>
+    </AuthShell>
+  );
+}
+
+/** Generate a key, add it to an authenticator app, confirm with a first code. Refreshes `me` when done. */
+export function TotpEnrolment({ submitLabel = 'Activer et continuer' }: { submitLabel?: string }) {
   const qc = useQueryClient();
   const [code, setCode] = useState('');
   const setup = useMutation({
@@ -177,61 +193,55 @@ function TotpSetupPage({ email }: { email: string }) {
     onSuccess: () => qc.invalidateQueries({ queryKey: ['me'] }),
   });
   return (
-    <AuthShell
-      title="Double authentification"
-      subtitle={`Obligatoire pour les super administrateurs. Compte : ${email}`}
-    >
-      <div className="space-y-5 text-sm">
-        <ol className="space-y-3">
-          {[
-            'Générez une clé et ajoutez-la dans votre application (Google Authenticator, 1Password, Aegis…).',
-            'Saisissez le premier code à 6 chiffres affiché par l’application.',
-          ].map((t, i) => (
-            <li key={t} className="flex gap-3 text-slate-600">
-              <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-brand-50 text-xs font-bold text-brand-700 ring-1 ring-brand-100">
-                {i + 1}
-              </span>
-              {t}
-            </li>
-          ))}
-        </ol>
-        {!setup.data ? (
-          <Button icon={KeyRound} onClick={() => setup.mutate()} disabled={setup.isPending} className="w-full py-3">
-            Générer la clé
-          </Button>
-        ) : (
-          <div className="space-y-4 animate-fade-up">
-            <Secret value={setup.data.secret} note="Clé à saisir manuellement dans votre application." />
-            <p className="text-xs break-all text-slate-400">{setup.data.otpauthUrl}</p>
-            <form
-              className="space-y-4"
-              onSubmit={(e) => {
-                e.preventDefault();
-                enable.mutate();
-              }}
-            >
-              <Field label="Premier code affiché par l'application">
-                <Input
-                  icon={Smartphone}
-                  inputMode="numeric"
-                  pattern="\d{6}"
-                  required
-                  autoFocus
-                  value={code}
-                  onChange={(e) => setCode(e.target.value)}
-                  className="py-3 tracking-[0.4em]"
-                />
-              </Field>
-              <Button type="submit" disabled={enable.isPending} className="w-full py-3">
-                Activer et continuer <ArrowRight className="size-4" aria-hidden />
-              </Button>
-            </form>
-          </div>
-        )}
-        <ErrorBox error={setup.error ?? enable.error} />
-        <LogoutButton />
-      </div>
-    </AuthShell>
+    <div className="space-y-5 text-sm">
+      <ol className="space-y-3">
+        {[
+          'Générez une clé et ajoutez-la dans votre application (Google Authenticator, 1Password, Aegis…).',
+          'Saisissez le premier code à 6 chiffres affiché par l’application.',
+        ].map((t, i) => (
+          <li key={t} className="flex gap-3 text-slate-600">
+            <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-brand-50 text-xs font-bold text-brand-700 ring-1 ring-brand-100">
+              {i + 1}
+            </span>
+            {t}
+          </li>
+        ))}
+      </ol>
+      {!setup.data ? (
+        <Button icon={KeyRound} onClick={() => setup.mutate()} disabled={setup.isPending} className="w-full py-3">
+          Générer la clé
+        </Button>
+      ) : (
+        <div className="space-y-4 animate-fade-up">
+          <Secret value={setup.data.secret} note="Clé à saisir manuellement dans votre application." />
+          <p className="text-xs break-all text-slate-400">{setup.data.otpauthUrl}</p>
+          <form
+            className="space-y-4"
+            onSubmit={(e) => {
+              e.preventDefault();
+              enable.mutate();
+            }}
+          >
+            <Field label="Premier code affiché par l'application">
+              <Input
+                icon={Smartphone}
+                inputMode="numeric"
+                pattern="\d{6}"
+                required
+                autoFocus
+                value={code}
+                onChange={(e) => setCode(e.target.value)}
+                className="py-3 tracking-[0.4em]"
+              />
+            </Field>
+            <Button type="submit" disabled={enable.isPending} className="w-full py-3">
+              {submitLabel} <ArrowRight className="size-4" aria-hidden />
+            </Button>
+          </form>
+        </div>
+      )}
+      <ErrorBox error={setup.error ?? enable.error} />
+    </div>
   );
 }
 

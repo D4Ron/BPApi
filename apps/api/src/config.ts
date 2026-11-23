@@ -36,6 +36,11 @@ const ConfigSchema = z
       .max(24 * 30)
       .default(12),
     COOKIE_SECURE: bool.default(true),
+    /**
+     * When true, super admins must enrol TOTP before using the admin. Off by default: 2FA is
+     * optional, and any user who enables it is asked for a code at every sign-in.
+     */
+    ADMIN_TOTP_REQUIRED: bool.default(false),
 
     JOBS_ENABLED: bool.default(true),
     ADMIN_DIST_DIR: z.string().optional(),

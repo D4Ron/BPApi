@@ -5,6 +5,7 @@ import { iso, isoOrNull } from '../../lib/dates.ts';
 import { applyPublicCache } from '../../lib/http-cache.ts';
 import { resolveLocale } from '../../lib/locale.ts';
 import { listPlaced, loadAssets, pickTranslation, publicImage } from '../../services/public-content.ts';
+import { resolvePage } from './manifest.ts';
 import { promotions, promotionTranslations } from './schema.ts';
 
 const promotionPublicRoutes: FastifyPluginAsyncZod = async (app) => {
@@ -26,7 +27,10 @@ const promotionPublicRoutes: FastifyPluginAsyncZod = async (app) => {
     async (req, reply) => {
       const site = req.publicSite!;
       const locale = resolveLocale(site, req.query.locale);
-      const settings = (await modules.forSite(site.id)).get('promotions')?.settings as { maxPerPage: number };
+      const settings = (await modules.forSite(site.id)).get('promotions')?.settings as {
+        maxPerPage: number;
+        page: Pub.PromotionsPageSettings;
+      };
       const { rows, nextCursor } = await listPlaced(app, {
         type: 'promotion',
         table: promotions,
@@ -90,7 +94,7 @@ const promotionPublicRoutes: FastifyPluginAsyncZod = async (app) => {
         ];
       });
 
-      const payload = { locale, items: out, nextCursor };
+      const payload = { locale, items: out, nextCursor, page: resolvePage(settings.page, locale) };
       if (applyPublicCache(req, reply, payload)) return reply;
       return payload;
     },

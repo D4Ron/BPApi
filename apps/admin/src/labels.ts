@@ -12,6 +12,7 @@ import {
   Newspaper,
   Puzzle,
   ShieldCheck,
+  ShieldOff,
   UserCog,
   Webhook,
 } from 'lucide-react';
@@ -21,6 +22,7 @@ export type Tone = 'brand' | 'green' | 'amber' | 'slate' | 'red' | 'navy';
 export const AUDIT_ACTIONS: Record<string, [string, LucideIcon, Tone]> = {
   'auth.login': ['Connexion', LogIn, 'slate'],
   'auth.totp_enabled': ['Double authentification activée', ShieldCheck, 'green'],
+  'auth.totp_disabled': ['Double authentification désactivée', ShieldOff, 'amber'],
   'auth.password_changed': ['Mot de passe changé', KeyRound, 'slate'],
   'promotion.create': ['Promotion créée', Megaphone, 'brand'],
   'promotion.update': ['Promotion modifiée', Megaphone, 'brand'],
