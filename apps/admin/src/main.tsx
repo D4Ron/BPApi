@@ -9,8 +9,6 @@ import { ArticleEditPage } from './modules/articles/ArticleEdit.tsx';
 import { ArticlesPage } from './modules/articles/ArticleList.tsx';
 import { PromotionEditPage } from './modules/promotions/PromotionEdit.tsx';
 import { PromotionsPage } from './modules/promotions/PromotionList.tsx';
-import { TenderEditPage } from './modules/tenders/TenderEdit.tsx';
-import { TendersPage } from './modules/tenders/TenderList.tsx';
 import { AuditPage } from './pages/Audit.tsx';
 import { DashboardPage } from './pages/Dashboard.tsx';
 import { ModerationPage } from './pages/Moderation.tsx';
@@ -27,8 +25,6 @@ export const routeTree = root.addChildren([
   createRoute({ getParentRoute: () => root, path: '/promotions/$id', component: PromotionEditPage }),
   createRoute({ getParentRoute: () => root, path: '/articles', component: ArticlesPage }),
   createRoute({ getParentRoute: () => root, path: '/articles/$id', component: ArticleEditPage }),
-  createRoute({ getParentRoute: () => root, path: '/tenders', component: TendersPage }),
-  createRoute({ getParentRoute: () => root, path: '/tenders/$id', component: TenderEditPage }),
   createRoute({ getParentRoute: () => root, path: '/moderation', component: ModerationPage }),
   createRoute({ getParentRoute: () => root, path: '/sites', component: SitesPage }),
   createRoute({ getParentRoute: () => root, path: '/sites/$id', component: SiteDetailPage }),
@@ -37,7 +33,8 @@ export const routeTree = root.addChildren([
   createRoute({ getParentRoute: () => root, path: '/audit', component: AuditPage }),
   createRoute({ getParentRoute: () => root, path: '/securite', component: SecurityPage }),
 ]);
-const router = createRouter({ routeTree, basepath: '/admin' });
+// '/admin' when served by the API, '/' in the standalone demo build.
+const router = createRouter({ routeTree, basepath: import.meta.env.BASE_URL.replace(/\/+$/, '') || '/' });
 
 declare module '@tanstack/react-router' {
   interface Register {

@@ -1,4 +1,4 @@
-/** Columns and constraints shared by every content type (promotions, articles, tenders). */
+/** Columns and constraints shared by every content type (promotions, articles). */
 import { type SQL, sql } from 'drizzle-orm';
 import type { PgColumn } from 'drizzle-orm/pg-core';
 import { check, index, text, uniqueIndex, uuid } from 'drizzle-orm/pg-core';

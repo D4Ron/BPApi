@@ -13,7 +13,7 @@ const url = process.env.DATABASE_URL;
 if (!url) throw new Error('DATABASE_URL is required');
 const { db, pool } = createDb(url, 1);
 
-type SectionSeed = { slug: string; type: 'promotions' | 'articles' | 'tenders'; titles: Record<string, string> };
+type SectionSeed = { slug: string; type: 'promotions' | 'articles'; titles: Record<string, string> };
 type SeedSite = { slug: string; name: string; locales: string[]; routeBase: string; sections: SectionSeed[] };
 
 const BONS_PLANS: SectionSeed = {
@@ -22,11 +22,6 @@ const BONS_PLANS: SectionSeed = {
   titles: { fr: 'Bons plans', en: 'Deals', pt: 'Boas ofertas' },
 };
 const ACTUALITES: SectionSeed = { slug: 'actualites', type: 'articles', titles: { fr: 'Actualités', en: 'News' } };
-const APPELS = (slug: string): SectionSeed => ({
-  slug,
-  type: 'tenders',
-  titles: { fr: "Appels d'offres", en: 'Tenders' },
-});
 
 // Section slugs match each site's current URLs (routeBase + slug), so links keep working.
 const SITES: SeedSite[] = [
@@ -44,22 +39,28 @@ const SITES: SeedSite[] = [
     name: 'Daba',
     locales: ['fr'],
     routeBase: '/',
-    sections: [BONS_PLANS, ACTUALITES, APPELS('appels-offres')],
+    sections: [BONS_PLANS, ACTUALITES],
   },
   {
     slug: 'bonici',
     name: 'Bonici',
     locales: ['fr'],
     routeBase: '/bon-plan',
-    sections: [ACTUALITES, APPELS('appels-offre')],
+    sections: [ACTUALITES],
   },
   {
     slug: 'atogo',
     name: 'atogo',
     locales: ['fr', 'en'],
     routeBase: '/',
-    sections: [ACTUALITES, APPELS('appels-offres')],
+    sections: [ACTUALITES],
   },
+  // Group sites added on 2026-11-23; each has a "Bons Plans & ZenCard" page modelled on Kapi's.
+  { slug: 'oseor', name: 'OSEOR', locales: ['fr', 'en', 'pt'], routeBase: '/bon-plan', sections: [BONS_PLANS] },
+  { slug: 'pgs', name: 'PGS', locales: ['fr'], routeBase: '/bon-plan', sections: [BONS_PLANS] },
+  { slug: 'pls', name: 'PLS', locales: ['fr'], routeBase: '/#/bon-plan', sections: [BONS_PLANS] },
+  { slug: 'trfs', name: 'TRFS', locales: ['fr'], routeBase: '/bon-plan', sections: [BONS_PLANS] },
+  { slug: 'jcem', name: 'JCEM Groupe Togo', locales: ['fr'], routeBase: '/bons-plans', sections: [BONS_PLANS] },
 ];
 
 for (const s of SITES) {

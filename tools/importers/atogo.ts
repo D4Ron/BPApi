@@ -1,18 +1,14 @@
 /**
- * Phase 3: atogo's news and tenders (raw pg tables `news`, `tenders`). Files are read from atogo's
+ * Phase 3: atogo's news (raw pg table `news`). Files are read from atogo's
  * STORAGE_DIR (`<bucket>/<name>`, served as `/api/files/<bucket>/<name>`).
  *
- * Mapping (CLAUDE.md §4.4): status published/draft is kept; `deadline` is free text ('Ouvert' by
- * default) and becomes a timestamptz, or null when it is 'Ouvert' or unparseable. Every unparseable
- * value is printed for review. Tender responses stay in atogo until `tender-responses` is built.
+ * Mapping (CLAUDE.md §4.4): status published/draft is kept.
  *
  *   node --env-file=.env tools/importers/atogo.ts --db postgres://… --storage /path/to/storage [--dry-run]
  */
 import { join, resolve } from 'node:path';
 import pg from 'pg';
 import { articles, articleTranslations } from '../../apps/api/src/modules/articles/schema.ts';
-import { tenders, tenderTranslations } from '../../apps/api/src/modules/tenders/schema.ts';
-import { parseDeadline } from './deadline.ts';
 import { arg, dryRun, excerptOf, openImport, renderMarkdown, slugify, toMarkdown } from './lib.ts';
 
 const dbUrl = arg('db') ?? process.env.ATOGO_DATABASE_URL;
@@ -25,7 +21,6 @@ await src.connect();
 
 const atogo = await imp.site('atogo');
 const newsSection = await imp.section(atogo.id, 'articles');
-const tenderSection = await imp.section(atogo.id, 'tenders');
 
 /** `/api/files/<bucket>/<name>` (or a bare `<bucket>/<name>`) → a path under STORAGE_DIR. */
 function localFile(url: string | null): string | null {
@@ -80,61 +75,6 @@ for (const n of news.rows) {
     });
     await imp.place(tx, 'article', a!.id, [{ siteId: atogo.id, sectionId: newsSection.id, position: 0 }]);
     await imp.remember(tx, 'article', n.id, a!.id);
-  });
-  imp.stats.created++;
-}
-
-/* ---------- Tenders ---------- */
-const rows = await src.query<{
-  id: string;
-  ref: string;
-  title: string;
-  description: string;
-  deadline: string;
-  document_url: string | null;
-  status: 'draft' | 'published';
-  created_at: Date;
-}>('select id, ref, title, description, deadline, document_url, status, created_at from tenders order by created_at');
-imp.log(`${rows.rowCount} tenders`);
-
-for (const t of rows.rows) {
-  if (await imp.legacy('tender', t.id)) {
-    imp.stats.skipped++;
-    continue;
-  }
-  const deadline = parseDeadline(t.deadline, (m) => imp.warn(`tender ${t.ref}: ${m}`));
-  const docId = t.document_url ? await imp.file(localFile(t.document_url) ?? '', 'document') : null;
-  const bodyMd = toMarkdown(t.description);
-  if (dryRun) {
-    imp.stats.created++;
-    continue;
-  }
-  await imp.db.transaction(async (tx) => {
-    const [row] = await tx
-      .insert(tenders)
-      .values({
-        status: t.status,
-        publishAt: t.status === 'published' ? t.created_at : null,
-        ownerSiteId: atogo.id,
-        reference: t.ref,
-        deadline,
-        phase: 'open', // reads show it as evaluating once a parsed deadline has passed
-        documentAssetIds: docId ? [docId] : [],
-        source: 'admin',
-        createdAt: t.created_at,
-      })
-      .returning();
-    await tx.insert(tenderTranslations).values({
-      tenderId: row!.id,
-      locale: 'fr',
-      title: t.title,
-      slug: slugify(t.title),
-      excerpt: excerptOf(bodyMd),
-      bodyMd,
-      bodyHtml: renderMarkdown(bodyMd),
-    });
-    await imp.place(tx, 'tender', row!.id, [{ siteId: atogo.id, sectionId: tenderSection.id, position: 0 }]);
-    await imp.remember(tx, 'tender', t.id, row!.id);
   });
   imp.stats.created++;
 }

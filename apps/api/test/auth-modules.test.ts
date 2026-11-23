@@ -1,9 +1,11 @@
 import { eq } from 'drizzle-orm';
 import { generate } from 'otplib';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { z } from 'zod';
 import type { App } from '../src/app.ts';
 import { auditLog, users } from '../src/db/schema/core.ts';
-import { createKey, createSite, createUser, makeApp, PASSWORD, resetDb } from './helpers.ts';
+import { ModuleService } from '../src/services/modules.ts';
+import { createKey, createSite, createUser, makeApp, multipart, PASSWORD, resetDb, tinyPng } from './helpers.ts';
 
 let app: App;
 beforeAll(async () => {
@@ -73,28 +75,57 @@ describe('login', () => {
 });
 
 describe('modules', () => {
-  it('lists the registry, with tender-responses planned', async () => {
+  it('lists the registry', async () => {
     const admin = await createUser(app, 'super_admin');
     await createSite(app);
     const res = await app.inject({ url: '/v1/admin/modules', headers: admin.get });
     expect(res.statusCode).toBe(200);
     const byKey = Object.fromEntries(res.json().map((m: { key: string }) => [m.key, m]));
-    expect(Object.keys(byKey)).toEqual(['promotions', 'articles', 'tenders', 'tender-responses']);
-    expect(byKey['tender-responses']).toMatchObject({ status: 'planned', dependsOn: ['tenders'] });
+    expect(Object.keys(byKey)).toEqual(['promotions', 'articles']);
     expect(byKey.promotions.status).toBe('available');
     expect(byKey.promotions.settingsJsonSchema.properties.maxPerPage).toMatchObject({ default: 24 });
   });
 
-  it('refuses to enable a planned module, validates settings, and gates the public API', async () => {
+  it('refuses to enable a planned module or one whose dependency is off', async () => {
+    // No real module is planned today, so check the rules on stand-ins.
+    const stub = (key: string, status: 'available' | 'planned', dependsOn: string[] = []) => ({
+      key,
+      name: key,
+      description: '',
+      status,
+      dependsOn,
+      sectionTypes: [],
+      settingsSchema: z.object({}),
+      publicSettings: () => ({}),
+    });
+    const svc = new ModuleService(app.ctx.db, [
+      stub('base', 'available'),
+      stub('later', 'planned'),
+      stub('addon', 'available', ['base']),
+    ]);
+    const admin = await createUser(app, 'super_admin');
+    const { site } = await createSite(app);
+    await expect(svc.update(site.id, 'later', { enabled: true }, admin.user.id)).rejects.toMatchObject({
+      code: 'module_unavailable',
+    });
+    await expect(svc.update(site.id, 'addon', { enabled: true }, admin.user.id)).rejects.toMatchObject({
+      code: 'module_dependency',
+    });
+    await svc.update(site.id, 'base', { enabled: true }, admin.user.id);
+    await svc.update(site.id, 'addon', { enabled: true }, admin.user.id);
+    await expect(svc.update(site.id, 'base', { enabled: false }, admin.user.id)).rejects.toMatchObject({
+      code: 'module_dependency',
+    });
+    expect((await svc.forSite(site.id)).get('later')?.enabled).toBe(false);
+  });
+
+  it('validates settings and gates the public API', async () => {
     const admin = await createUser(app, 'super_admin');
     const { site } = await createSite(app);
     const { key } = await createKey(app, site.id);
     const put = (k: string, payload: object) =>
       app.inject({ method: 'PUT', url: `/v1/admin/sites/${site.id}/modules/${k}`, headers: admin.write, payload });
 
-    const planned = await put('tender-responses', { enabled: true });
-    expect(planned.statusCode).toBe(422);
-    expect(planned.json().code).toBe('module_unavailable');
     expect((await put('promotions', { settings: { maxPerPage: 0 } })).statusCode).toBe(400);
     expect((await put('nope', { enabled: true })).statusCode).toBe(404);
 
@@ -102,7 +133,7 @@ describe('modules', () => {
     expect(settings.json()).toMatchObject({ enabled: true, settings: { maxPerPage: 2 } });
     const pub = await app.inject({ url: `/v1/sites/${site.slug}`, headers: { 'x-bonplan-key': key } });
     expect(pub.json().modules.promotions).toEqual({ enabled: true, publicSettings: { maxPerPage: 2 } });
-    expect(pub.json().modules['tender-responses'].enabled).toBe(false);
+    expect(pub.json().modules.articles.enabled).toBe(false);
 
     expect((await put('promotions', { enabled: false })).statusCode).toBe(200);
     expect(
@@ -201,5 +232,35 @@ describe('api keys', () => {
     expect((await app.inject({ url: `/v1/sites/${site.slug}`, headers: { 'x-bonplan-key': secret } })).statusCode).toBe(
       401,
     );
+  });
+});
+
+describe('site branding', () => {
+  it('stores colours lower-case, validates them, and only accepts an uploaded image as logo', async () => {
+    const admin = await createUser(app, 'super_admin');
+    const { site } = await createSite(app);
+    const patch = (payload: object) =>
+      app.inject({ method: 'PATCH', url: `/v1/admin/sites/${site.id}`, headers: admin.write, payload });
+
+    expect((await patch({ brandColor: 'blue' })).statusCode).toBe(400);
+    expect((await patch({ logoAssetId: '0190a000-0000-7000-8000-000000000000' })).statusCode).toBe(422);
+
+    const form = multipart('file', 'logo.png', 'image/png', await tinyPng());
+    const logo = await app.inject({
+      method: 'POST',
+      url: '/v1/admin/assets',
+      headers: { ...admin.write, 'content-type': form.contentType },
+      payload: form.payload,
+    });
+    const res = await patch({ brandColor: '#C3102F', brandAccent: '#1a1a1a', logoAssetId: logo.json().id });
+    expect(res.statusCode).toBe(200);
+    expect(res.json().branding).toMatchObject({
+      color: '#c3102f',
+      accent: '#1a1a1a',
+      logoAssetId: logo.json().id,
+      logoUrl: expect.stringContaining('.webp'),
+    });
+    const cleared = await patch({ brandColor: null, logoAssetId: null });
+    expect(cleared.json().branding).toMatchObject({ color: null, accent: '#1a1a1a', logoUrl: null });
   });
 });

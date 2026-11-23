@@ -1,5 +1,5 @@
 /**
- * Building blocks shared by the content editors (promotions, articles, tenders): language tabs,
+ * Building blocks shared by the content editors (promotions, articles): language tabs,
  * publication window, file upload, and the multi-site placement picker.
  */
 import { useMutation, useQueries, useQuery } from '@tanstack/react-query';

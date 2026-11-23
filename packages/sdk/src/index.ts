@@ -23,10 +23,6 @@ export type BonPlanPromotion = BonPlanPromotionList['items'][number];
 export type BonPlanArticleList = Awaited<ReturnType<BonPlanClient['listArticles']>>;
 export type BonPlanArticleSummary = BonPlanArticleList['items'][number];
 export type BonPlanArticle = Awaited<ReturnType<BonPlanClient['getArticle']>>;
-export type BonPlanTenderList = Awaited<ReturnType<BonPlanClient['listTenders']>>;
-export type BonPlanTenderSummary = BonPlanTenderList['items'][number];
-export type BonPlanTender = Awaited<ReturnType<BonPlanClient['getTender']>>;
-export type BonPlanTenderPhase = BonPlanTender['phase'];
 
 type ListQuery = { section?: string; locale?: string; cursor?: string; limit?: number };
 
@@ -57,7 +53,7 @@ export class BonPlanError extends Error {
 }
 
 /** Cache tags used by the API's revalidation webhooks (`payload.tags`). */
-export function bonPlanTags(site: string, type?: 'promotion' | 'article' | 'tender', id?: string): string[] {
+export function bonPlanTags(site: string, type?: 'promotion' | 'article', id?: string): string[] {
   return [
     `bonplan:${site}`,
     ...(type ? [`bonplan:${site}:${type}s`] : []),
@@ -134,25 +130,6 @@ export function createBonPlanClient(opts: BonPlanClientOptions) {
         await client.GET('/v1/sites/{site}/articles/{slug}', {
           params: { path: { site, slug }, query: query({ locale: q.locale ?? opts.locale }) },
           fetch: fetchWith(bonPlanTags(site, 'article')),
-        }),
-      );
-    },
-
-    async listTenders(q: ListQuery & { phase?: 'open' | 'evaluating' | 'closed' | 'awarded' | 'cancelled' } = {}) {
-      return unwrap(
-        await client.GET('/v1/sites/{site}/tenders', {
-          params: { path: { site }, query: query({ ...q, locale: q.locale ?? opts.locale }) },
-          fetch: fetchWith(bonPlanTags(site, 'tender')),
-        }),
-      );
-    },
-
-    /** One tender by reference, with documents and offline reply details. */
-    async getTender(reference: string, q: { locale?: string } = {}) {
-      return unwrap(
-        await client.GET('/v1/sites/{site}/tenders/{reference}', {
-          params: { path: { site, reference }, query: query({ locale: q.locale ?? opts.locale }) },
-          fetch: fetchWith(bonPlanTags(site, 'tender')),
         }),
       );
     },

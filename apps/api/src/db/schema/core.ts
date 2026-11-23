@@ -40,12 +40,19 @@ export const sites = pgTable(
     notificationEmails: textArray('notification_emails'),
     autoPublishIngested: boolean('auto_publish_ingested').notNull().default(false),
     captchaRequired: boolean('captcha_required').notNull().default(false),
+    /** Admin-only branding, shown on the site cards and in the preview. Colours are #rrggbb. */
+    brandColor: text('brand_color'),
+    brandAccent: text('brand_accent'),
+    // biome-ignore lint/suspicious/noExplicitAny: assets is declared below; the FK is resolved lazily
+    logoAssetId: uuid('logo_asset_id').references((): any => assets.id, { onDelete: 'set null' }),
     createdAt: createdAt(),
     updatedAt: updatedAt(),
   },
   (t) => [
     uniqueIndex('sites_slug_key').on(t.slug),
     check('sites_default_locale_in_locales', sql`${t.defaultLocale} = ANY(${t.locales})`),
+    check('sites_brand_color_check', sql`${t.brandColor} IS NULL OR ${t.brandColor} ~ '^#[0-9a-f]{6}$'`),
+    check('sites_brand_accent_check', sql`${t.brandAccent} IS NULL OR ${t.brandAccent} ~ '^#[0-9a-f]{6}$'`),
   ],
 );
 
@@ -154,7 +161,7 @@ export const sections = pgTable(
       .notNull()
       .references(() => sites.id, { onDelete: 'cascade' }),
     slug: text('slug').notNull(),
-    type: text('type', { enum: ['promotions', 'articles', 'tenders', 'link'] }).notNull(),
+    type: text('type', { enum: ['promotions', 'articles', 'link'] }).notNull(),
     titles: jsonb('titles').$type<Record<string, string>>().notNull(),
     position: integer('position').notNull().default(0),
     visible: boolean('visible').notNull().default(true),
@@ -165,7 +172,7 @@ export const sections = pgTable(
   (t) => [
     unique('sections_site_slug_key').on(t.siteId, t.slug),
     index('sections_site_position_idx').on(t.siteId, t.position),
-    check('sections_type_check', sql`${t.type} IN ('promotions', 'articles', 'tenders', 'link')`),
+    check('sections_type_check', sql`${t.type} IN ('promotions', 'articles', 'link')`),
     check('sections_link_check', sql`(${t.type} = 'link') = (${t.linkUrl} IS NOT NULL)`),
   ],
 );
@@ -216,7 +223,7 @@ export const contentPlacements = pgTable(
   'content_placements',
   {
     id: id(),
-    contentType: text('content_type', { enum: ['promotion', 'article', 'tender'] }).notNull(),
+    contentType: text('content_type', { enum: ['promotion', 'article'] }).notNull(),
     contentId: uuid('content_id').notNull(),
     siteId: uuid('site_id')
       .notNull()
@@ -232,7 +239,7 @@ export const contentPlacements = pgTable(
     unique('content_placements_unique').on(t.contentType, t.contentId, t.sectionId),
     index('content_placements_site_idx').on(t.siteId, t.contentType, t.sectionId),
     index('content_placements_content_idx').on(t.contentType, t.contentId),
-    check('content_placements_type_check', sql`${t.contentType} IN ('promotion', 'article', 'tender')`),
+    check('content_placements_type_check', sql`${t.contentType} IN ('promotion', 'article')`),
   ],
 );
 

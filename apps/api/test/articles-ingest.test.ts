@@ -5,7 +5,6 @@ import type { App } from '../src/app.ts';
 import { auditLog } from '../src/db/schema/core.ts';
 import { ClamAV } from '../src/lib/clamav.ts';
 import type { NoopJobs } from '../src/lib/jobs.ts';
-import { tenders } from '../src/modules/tenders/schema.ts';
 import {
   addModuleSection,
   createKey,
@@ -38,17 +37,13 @@ beforeEach(() => {
 });
 afterAll(() => app.close());
 
-const hour = 3600_000;
-const at = (ms: number) => new Date(Date.now() + ms).toISOString();
-
 async function setup() {
   const { site } = await createSite(app, { locales: ['fr', 'en'] });
   const articlesSection = await addModuleSection(app, site.id, 'articles');
-  const tendersSection = await addModuleSection(app, site.id, 'tenders');
   const { key } = await createKey(app, site.id);
   const admin = await createUser(app, 'super_admin');
   const pub = (path: string) => app.inject({ url: `/v1/sites/${site.slug}${path}`, headers: { 'x-bonplan-key': key } });
-  return { site, key, admin, articlesSection, tendersSection, pub };
+  return { site, key, admin, articlesSection, pub };
 }
 
 describe('articles', () => {
@@ -92,101 +87,6 @@ describe('articles', () => {
     expect((await create({ locale: 'fr', title: 'Même titre' })).json().translations[0].slug).toBe('meme-titre');
     expect((await create({ locale: 'fr', title: 'Même titre' })).json().translations[0].slug).toBe('meme-titre-2');
     expect((await create({ locale: 'fr', title: 'Autre', slug: 'meme-titre' })).statusCode).toBe(409);
-  });
-});
-
-describe('tenders', () => {
-  it('shows offline reply details and turns open into evaluating at the deadline', async () => {
-    const { site, admin, tendersSection, pub } = await setup();
-    await app.inject({
-      method: 'PUT',
-      url: `/v1/admin/sites/${site.id}/modules/tenders`,
-      headers: admin.write,
-      payload: { settings: { defaultSubmissionEmail: 'offres@kapi.test', showReference: true } },
-    });
-    const pdf = Buffer.from('%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF');
-    const form = multipart('file', 'cahier.pdf', 'application/pdf', pdf);
-    const doc = await app.inject({
-      method: 'POST',
-      url: '/v1/admin/assets',
-      headers: { ...admin.write, 'content-type': form.contentType },
-      payload: form.payload,
-    });
-    expect(doc.statusCode).toBe(200);
-
-    const create = (body: object) =>
-      app.inject({ method: 'POST', url: '/v1/admin/tenders', headers: admin.write, payload: body });
-    const base = {
-      status: 'published',
-      ownerSiteId: site.id,
-      placements: [{ siteId: site.id, sectionId: tendersSection.id }],
-    };
-    const open = await create({
-      ...base,
-      reference: 'AO-2026-001',
-      location: 'Lomé',
-      deadline: at(48 * hour),
-      documentAssetIds: [doc.json().id],
-      translations: [
-        { locale: 'fr', title: 'Fourniture de matériel', submissionInstructions: 'Dépôt sous pli fermé.' },
-      ],
-    });
-    expect(open.statusCode).toBe(200);
-    expect(
-      jobs.sent.some((j) => j.queue === 'content-transition' && (j.data as { kind: string }).kind === 'deadline'),
-    ).toBe(true);
-    await create({
-      ...base,
-      reference: 'AO-2026-002',
-      deadline: at(-hour),
-      translations: [{ locale: 'fr', title: 'Échue' }],
-    });
-    expect(
-      (await create({ ...base, reference: 'AO-2026-001', translations: [{ locale: 'fr', title: 'Doublon' }] }))
-        .statusCode,
-    ).toBe(409);
-
-    const all = await pub('/tenders');
-    const phases = Object.fromEntries(
-      all.json().items.map((t: { reference: string; phase: string }) => [t.reference, t.phase]),
-    );
-    expect(phases).toEqual({ 'AO-2026-001': 'open', 'AO-2026-002': 'evaluating' });
-    expect((await pub('/tenders?phase=open')).json().items).toHaveLength(1);
-
-    const one = await pub('/tenders/AO-2026-001');
-    expect(one.json()).toMatchObject({
-      issuer: { slug: site.slug },
-      location: 'Lomé',
-      submission: { email: 'offres@kapi.test', url: null, instructions: 'Dépôt sous pli fermé.' },
-      documents: [{ mime: 'application/pdf', name: 'cahier.pdf' }],
-    });
-
-    // The scheduled job persists the phase change once the deadline is reached.
-    const id = open.json().id;
-    const deadline = new Date(Date.now() - 1000);
-    await app.ctx.db.update(tenders).set({ deadline }).where(eq(tenders.id, id));
-    await app.ctx.events.runTransition({ contentType: 'tender', id, kind: 'deadline', at: deadline.toISOString() });
-    const [row] = await app.ctx.db.select().from(tenders).where(eq(tenders.id, id));
-    expect(row!.phase).toBe('evaluating');
-  });
-
-  it('lets an editor manage tenders their site issues, not others', async () => {
-    const { site } = await setup();
-    const { site: other } = await createSite(app);
-    const editor = await createUser(app, 'editor', { siteIds: [site.id] });
-    const body = (ownerSiteId: string, reference: string) => ({
-      ownerSiteId,
-      reference,
-      translations: [{ locale: 'fr', title: reference }],
-    });
-    const post = (b: object) =>
-      app.inject({ method: 'POST', url: '/v1/admin/tenders', headers: editor.write, payload: b });
-    expect((await post(body(other.id, 'X-1'))).statusCode).toBe(403);
-    const mine = await post(body(site.id, 'M-1'));
-    expect(mine.statusCode).toBe(200);
-    expect((await app.inject({ url: `/v1/admin/tenders/${mine.json().id}`, headers: editor.get })).statusCode).toBe(
-      200,
-    );
   });
 });
 

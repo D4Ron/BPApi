@@ -17,12 +17,6 @@ site's default language). Responses carry `ETag` and `Cache-Control: public, max
 | `GET /v1/sites/{site}/promotions?section=&cursor=&limit=` | visible promotions, pinned first; `nextCursor` for the next page                                  |
 | `GET /v1/sites/{site}/articles?section=&cursor=&limit=`   | visible articles (summaries, no body)                                                             |
 | `GET /v1/sites/{site}/articles/{slug}`                    | one article with `bodyMd` and sanitised `bodyHtml`; a slug from any of the site's languages works |
-| `GET /v1/sites/{site}/tenders?phase=&section=&cursor=`    | visible tenders with `issuer`, `deadline` (null = open-ended) and `phase`                         |
-| `GET /v1/sites/{site}/tenders/{reference}`                | one tender with documents and `submission: { email, url, instructions }`                          |
-
-A tender's `phase` reads `evaluating` as soon as its deadline passes, even before the scheduled job
-persists it. Show `submission` (the offline reply channel) while `modules["tender-responses"].enabled`
-is false, which is always the case in v1.
 
 Errors are RFC 9457 `application/problem+json` with a stable `code` and a French `detail`
 (`?locale=en` for English). A module that is off for the site answers 404.

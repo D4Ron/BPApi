@@ -47,7 +47,7 @@ export async function verifyBonPlanSignature(opts: VerifyOptions): Promise<boole
 export type BonPlanWebhookPayload = {
   event: 'content.published' | 'content.updated' | 'content.unpublished';
   site: string;
-  type: 'promotion' | 'article' | 'tender';
+  type: 'promotion' | 'article';
   ids: string[];
   /** Pass each to Next.js `revalidateTag`. */
   tags: string[];

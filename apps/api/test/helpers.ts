@@ -21,7 +21,7 @@ export async function makeApp(opts: { av?: AppContext['av'] } = {}): Promise<{ a
 export async function resetDb(app: App) {
   await app.ctx.db.execute(sql`
     TRUNCATE sites, users, sessions, api_keys, site_modules, sections, assets, content_placements,
-      audit_log, webhook_deliveries, promotions, promotion_translations, articles, tenders, legacy_ids CASCADE`);
+      audit_log, webhook_deliveries, promotions, promotion_translations, articles, legacy_ids CASCADE`);
   app.ctx.sites.invalidate();
 }
 
@@ -51,13 +51,8 @@ export async function createSite(app: App, over: Partial<typeof sites.$inferInse
   return { site: site!, section };
 }
 
-/** Turns a module on for a site and gives it a section of the matching type. */
-export async function addModuleSection(
-  app: App,
-  siteId: string,
-  moduleKey: 'articles' | 'tenders',
-  slug = moduleKey === 'articles' ? 'actualites' : 'appels-offres',
-) {
+/** Turns the articles module on for a site and gives it an articles section. */
+export async function addModuleSection(app: App, siteId: string, moduleKey: 'articles', slug = 'actualites') {
   await app.ctx.db.insert(siteModules).values({ siteId, moduleKey, enabled: true }).onConflictDoNothing();
   const [section] = await app.ctx.db
     .insert(sections)

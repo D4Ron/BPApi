@@ -1,4 +1,4 @@
-/** UI kit for the admin, in the Kapi Consult / KBS look (Tailwind v4 + lucide icons). */
+/** UI kit for the admin, in the Kapi Consult look (Tailwind v4 + lucide icons). */
 import { Check, CircleAlert, Copy, Inbox, type LucideIcon } from 'lucide-react';
 import {
   type ButtonHTMLAttributes,
@@ -160,7 +160,7 @@ export function Card({
   return (
     <section
       className={cx(
-        'rounded-2xl border border-slate-200/80 bg-white shadow-card transition-shadow duration-300 hover:shadow-md',
+        'rounded-3xl border border-slate-200/80 bg-white shadow-card transition-shadow duration-300 hover:shadow-md',
         className,
       )}
     >
@@ -375,7 +375,7 @@ export function StatCard({
 }) {
   const n = useCountUp(value);
   return (
-    <div className="group rounded-2xl border border-slate-200/80 bg-white p-5 shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lift">
+    <div className="group rounded-3xl border border-slate-200/80 bg-white p-5 shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lift">
       <div className="flex items-center gap-3">
         <IconChip icon={icon} color={color} />
         <p className="text-sm font-medium text-slate-500">{label}</p>

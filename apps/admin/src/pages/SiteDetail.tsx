@@ -3,6 +3,7 @@ import { useParams } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
 import { type ApiKey, api, formatDate, type ModuleInfo, type Section, type Site } from '../api.ts';
 import { useMe } from '../auth.tsx';
+import { UploadButton } from '../content/shared.tsx';
 import {
   Badge,
   Button,
@@ -39,10 +40,97 @@ export function SiteDetailPage() {
       </PageTitle>
       <div className="space-y-6">
         <Sections site={site.data} />
+        {isSuper && <Branding site={site.data} />}
         {isSuper && <SiteSettings site={site.data} />}
         {isSuper && <Keys site={site.data} />}
       </div>
     </>
+  );
+}
+
+/** The site's logo and colours, shown on its card (on hover and when selected) and in the preview. */
+function Branding({ site }: { site: Site }) {
+  const qc = useQueryClient();
+  const [color, setColor] = useState(site.branding.color ?? '#036eb1');
+  const [accent, setAccent] = useState(site.branding.accent ?? '#0b2a4a');
+  const [logo, setLogo] = useState<{ id: string; url: string | null } | null>(
+    site.branding.logoAssetId ? { id: site.branding.logoAssetId, url: site.branding.logoUrl } : null,
+  );
+  const save = useMutation({
+    mutationFn: () =>
+      api<Site>('PATCH', `/sites/${site.id}`, {
+        brandColor: color,
+        brandAccent: accent,
+        logoAssetId: logo?.id ?? null,
+      }),
+    onSuccess: (s) => {
+      qc.setQueryData(['site', site.id], s);
+      qc.invalidateQueries({ queryKey: ['sites'] });
+    },
+  });
+  const colors: [string, string, (v: string) => void][] = [
+    ['Couleur principale', color, setColor],
+    ['Couleur secondaire', accent, setAccent],
+  ];
+  return (
+    <Card
+      title="Logo et couleurs"
+      subtitle="Affichés sur la carte du site (au survol et à la sélection) et dans l’aperçu."
+    >
+      <div className="grid gap-6 md:grid-cols-[auto_1fr]">
+        <div
+          className="relative flex h-32 w-56 items-center justify-center overflow-hidden rounded-2xl border bg-white p-4"
+          style={{ borderColor: color }}
+        >
+          <span
+            aria-hidden
+            className="absolute inset-x-0 top-0 h-1"
+            style={{ background: `linear-gradient(90deg, ${color}, ${accent})` }}
+          />
+          {logo?.url ? (
+            <img src={logo.url} alt={site.name} className="max-h-20 max-w-full object-contain" />
+          ) : (
+            <span className="font-display text-lg font-bold" style={{ color }}>
+              {site.name}
+            </span>
+          )}
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {colors.map(([label, value, set]) => (
+            <Field key={label} label={label}>
+              <div className="flex items-center gap-2">
+                <input
+                  type="color"
+                  value={value}
+                  onChange={(e) => set(e.target.value)}
+                  className="h-10 w-12 cursor-pointer rounded-lg border border-slate-200 bg-white p-1"
+                  aria-label={label}
+                />
+                <Input value={value} onChange={(e) => set(e.target.value)} className="font-mono" />
+              </div>
+            </Field>
+          ))}
+          <div className="space-y-2 sm:col-span-2">
+            <span className="text-sm font-medium text-slate-700">Logo</span>
+            <UploadButton kind="image" onUploaded={(a) => setLogo({ id: a.id, url: a.url })} />
+            {logo && (
+              <Button variant="ghost" onClick={() => setLogo(null)}>
+                Retirer le logo
+              </Button>
+            )}
+          </div>
+          <div className="flex items-center gap-2 sm:col-span-2">
+            <Button onClick={() => save.mutate()} disabled={save.isPending}>
+              Enregistrer
+            </Button>
+            {save.isSuccess && <Badge color="green">Enregistré</Badge>}
+          </div>
+          <div className="sm:col-span-2">
+            <ErrorBox error={save.error} />
+          </div>
+        </div>
+      </div>
+    </Card>
   );
 }
 
@@ -230,7 +318,7 @@ function Sections({ site }: { site: Site }) {
           onChange={(e) => setDraft({ ...draft, slug: e.target.value })}
         />
         <Select value={draft.type} onChange={(e) => setDraft({ ...draft, type: e.target.value })}>
-          {['promotions', 'articles', 'tenders'].map((t) => (
+          {['promotions', 'articles'].map((t) => (
             <option key={t} value={t} disabled={!enabledTypes.has(t as never)}>
               {t}
               {!enabledTypes.has(t as never) ? ' (module inactif)' : ''}

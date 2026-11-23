@@ -185,7 +185,7 @@ export interface paths {
                             items: {
                                 slug: string;
                                 /** @enum {string} */
-                                type: "promotions" | "articles" | "tenders" | "link";
+                                type: "promotions" | "articles" | "link";
                                 title: string;
                                 position: number;
                                 href: string;
@@ -517,6 +517,12 @@ export interface paths {
                                 activeKeys: number;
                                 lastApiCallAt: string | null;
                             };
+                            branding: {
+                                color: string | null;
+                                accent: string | null;
+                                logoAssetId: string | null;
+                                logoUrl: string | null;
+                            };
                             /** Format: date-time */
                             createdAt: string;
                             /** Format: date-time */
@@ -587,6 +593,12 @@ export interface paths {
                                 activeKeys: number;
                                 lastApiCallAt: string | null;
                             };
+                            branding: {
+                                color: string | null;
+                                accent: string | null;
+                                logoAssetId: string | null;
+                                logoUrl: string | null;
+                            };
                             /** Format: date-time */
                             createdAt: string;
                             /** Format: date-time */
@@ -644,6 +656,12 @@ export interface paths {
                                 activeKeys: number;
                                 lastApiCallAt: string | null;
                             };
+                            branding: {
+                                color: string | null;
+                                accent: string | null;
+                                logoAssetId: string | null;
+                                logoUrl: string | null;
+                            };
                             /** Format: date-time */
                             createdAt: string;
                             /** Format: date-time */
@@ -679,6 +697,9 @@ export interface paths {
                         notificationEmails?: string[];
                         autoPublishIngested?: boolean;
                         captchaRequired?: boolean;
+                        brandColor?: string | null;
+                        brandAccent?: string | null;
+                        logoAssetId?: string | null;
                     };
                 };
             };
@@ -706,6 +727,12 @@ export interface paths {
                             connection: {
                                 activeKeys: number;
                                 lastApiCallAt: string | null;
+                            };
+                            branding: {
+                                color: string | null;
+                                accent: string | null;
+                                logoAssetId: string | null;
+                                logoUrl: string | null;
                             };
                             /** Format: date-time */
                             createdAt: string;
@@ -1141,7 +1168,7 @@ export interface paths {
                             siteId: string;
                             slug: string;
                             /** @enum {string} */
-                            type: "promotions" | "articles" | "tenders" | "link";
+                            type: "promotions" | "articles" | "link";
                             titles: {
                                 [key: string]: string;
                             };
@@ -1169,7 +1196,7 @@ export interface paths {
                     "application/json": {
                         slug: string;
                         /** @enum {string} */
-                        type: "promotions" | "articles" | "tenders" | "link";
+                        type: "promotions" | "articles" | "link";
                         titles: {
                             [key: string]: string;
                         };
@@ -1196,7 +1223,7 @@ export interface paths {
                             siteId: string;
                             slug: string;
                             /** @enum {string} */
-                            type: "promotions" | "articles" | "tenders" | "link";
+                            type: "promotions" | "articles" | "link";
                             titles: {
                                 [key: string]: string;
                             };
@@ -1288,7 +1315,7 @@ export interface paths {
                             siteId: string;
                             slug: string;
                             /** @enum {string} */
-                            type: "promotions" | "articles" | "tenders" | "link";
+                            type: "promotions" | "articles" | "link";
                             titles: {
                                 [key: string]: string;
                             };
@@ -1332,7 +1359,7 @@ export interface paths {
                             /** @enum {string} */
                             status: "available" | "planned";
                             dependsOn: string[];
-                            sectionTypes: ("promotions" | "articles" | "tenders" | "link")[];
+                            sectionTypes: ("promotions" | "articles" | "link")[];
                             settingsJsonSchema: {
                                 [key: string]: unknown;
                             };
@@ -3180,705 +3207,6 @@ export interface paths {
             };
         };
         delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/sites/{site}/tenders": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Appels d'offres visibles du site */
-        get: {
-            parameters: {
-                query?: {
-                    cursor?: string;
-                    limit?: number;
-                    phase?: "open" | "evaluating" | "closed" | "awarded" | "cancelled";
-                    section?: string;
-                    locale?: string;
-                };
-                header?: never;
-                path: {
-                    site: string;
-                };
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description Default Response */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            locale: string;
-                            items: {
-                                id: string;
-                                reference: string;
-                                locale: string;
-                                title: string;
-                                slug: string;
-                                excerpt: string | null;
-                                location: string | null;
-                                deadline: string | null;
-                                /** @enum {string} */
-                                phase: "open" | "evaluating" | "closed" | "awarded" | "cancelled";
-                                issuer: {
-                                    slug: string;
-                                    name: string;
-                                };
-                                section: string;
-                                pinned: boolean;
-                                position: number;
-                                /** Format: date-time */
-                                publishAt: string;
-                                /** Format: date-time */
-                                updatedAt: string;
-                            }[];
-                            nextCursor: string | null;
-                        };
-                    };
-                };
-            };
-        };
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/sites/{site}/tenders/{reference}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Un appel d'offres, par référence */
-        get: {
-            parameters: {
-                query?: {
-                    locale?: string;
-                };
-                header?: never;
-                path: {
-                    site: string;
-                    reference: string;
-                };
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description Default Response */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            id: string;
-                            reference: string;
-                            locale: string;
-                            title: string;
-                            slug: string;
-                            excerpt: string | null;
-                            location: string | null;
-                            deadline: string | null;
-                            /** @enum {string} */
-                            phase: "open" | "evaluating" | "closed" | "awarded" | "cancelled";
-                            issuer: {
-                                slug: string;
-                                name: string;
-                            };
-                            section: string;
-                            pinned: boolean;
-                            position: number;
-                            /** Format: date-time */
-                            publishAt: string;
-                            /** Format: date-time */
-                            updatedAt: string;
-                            bodyMd: string | null;
-                            bodyHtml: string | null;
-                            documents: {
-                                url: string;
-                                name: string | null;
-                                mime: string;
-                                size: number;
-                            }[];
-                            submission: {
-                                email: string | null;
-                                url: string | null;
-                                instructions: string | null;
-                            };
-                        };
-                    };
-                };
-            };
-        };
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/admin/tenders": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: {
-            parameters: {
-                query?: {
-                    siteId?: string;
-                    status?: "draft" | "in_review" | "published" | "archived";
-                    source?: "admin" | "ingest";
-                    q?: string;
-                    limit?: number;
-                    offset?: number;
-                    phase?: "open" | "evaluating" | "closed" | "awarded" | "cancelled";
-                };
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description Default Response */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            items: {
-                                /** Format: uuid */
-                                id: string;
-                                /** @enum {string} */
-                                status: "draft" | "in_review" | "published" | "archived";
-                                publishAt: string | null;
-                                unpublishAt: string | null;
-                                /** @enum {string} */
-                                source: "admin" | "ingest";
-                                sourceSiteId: string | null;
-                                externalId: string | null;
-                                placements: {
-                                    /** Format: uuid */
-                                    siteId: string;
-                                    /** Format: uuid */
-                                    sectionId: string;
-                                    /** @default 0 */
-                                    position: number;
-                                    /** @default false */
-                                    pinned: boolean;
-                                }[];
-                                visible: boolean;
-                                /** Format: date-time */
-                                createdAt: string;
-                                /** Format: date-time */
-                                updatedAt: string;
-                                /** Format: uuid */
-                                ownerSiteId: string;
-                                reference: string;
-                                location: string | null;
-                                deadline: string | null;
-                                /** @enum {string} */
-                                phase: "open" | "evaluating" | "closed" | "awarded" | "cancelled";
-                                /** @enum {string} */
-                                effectivePhase: "open" | "evaluating" | "closed" | "awarded" | "cancelled";
-                                documentAssetIds: string[];
-                                documents: {
-                                    /** Format: uuid */
-                                    id: string;
-                                    /** @enum {string} */
-                                    bucket: "public" | "private";
-                                    mime: string;
-                                    size: number;
-                                    originalName: string | null;
-                                    width: number | null;
-                                    height: number | null;
-                                    placeholder: string | null;
-                                    variants: {
-                                        /** @enum {string} */
-                                        format: "webp" | "avif";
-                                        width: number;
-                                        height: number;
-                                        url: string;
-                                    }[];
-                                    url: string | null;
-                                    /** @enum {string} */
-                                    scanStatus: "pending" | "clean" | "infected" | "skipped";
-                                    /** Format: date-time */
-                                    createdAt: string;
-                                }[];
-                                submissionEmail: string | null;
-                                submissionUrl: string | null;
-                                translations: {
-                                    locale: string;
-                                    title: string;
-                                    slug: string;
-                                    /** @default null */
-                                    excerpt: string | null;
-                                    /** @default null */
-                                    bodyMd: string | null;
-                                    /** @default null */
-                                    submissionInstructions: string | null;
-                                    bodyHtml: string | null;
-                                }[];
-                            }[];
-                            total: number;
-                        };
-                    };
-                };
-            };
-        };
-        put?: never;
-        post: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": {
-                        /**
-                         * @default draft
-                         * @enum {string}
-                         */
-                        status?: "draft" | "in_review" | "published" | "archived";
-                        /** @default null */
-                        publishAt?: string | null;
-                        /** @default null */
-                        unpublishAt?: string | null;
-                        /** @default [] */
-                        placements?: {
-                            /** Format: uuid */
-                            siteId: string;
-                            /** Format: uuid */
-                            sectionId: string;
-                            /** @default 0 */
-                            position?: number;
-                            /** @default false */
-                            pinned?: boolean;
-                        }[];
-                        /** Format: uuid */
-                        ownerSiteId: string;
-                        reference: string;
-                        /** @default null */
-                        location?: string | null;
-                        /** @default null */
-                        deadline?: string | null;
-                        /**
-                         * @default open
-                         * @enum {string}
-                         */
-                        phase?: "open" | "evaluating" | "closed" | "awarded" | "cancelled";
-                        /** @default [] */
-                        documentAssetIds?: string[];
-                        /** @default null */
-                        submissionEmail?: string | null;
-                        /** @default null */
-                        submissionUrl?: string | null;
-                        translations: {
-                            locale: string;
-                            title: string;
-                            slug?: string;
-                            /** @default null */
-                            excerpt?: string | null;
-                            /** @default null */
-                            bodyMd?: string | null;
-                            /** @default null */
-                            submissionInstructions?: string | null;
-                        }[];
-                    };
-                };
-            };
-            responses: {
-                /** @description Default Response */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** Format: uuid */
-                            id: string;
-                            /** @enum {string} */
-                            status: "draft" | "in_review" | "published" | "archived";
-                            publishAt: string | null;
-                            unpublishAt: string | null;
-                            /** @enum {string} */
-                            source: "admin" | "ingest";
-                            sourceSiteId: string | null;
-                            externalId: string | null;
-                            placements: {
-                                /** Format: uuid */
-                                siteId: string;
-                                /** Format: uuid */
-                                sectionId: string;
-                                /** @default 0 */
-                                position: number;
-                                /** @default false */
-                                pinned: boolean;
-                            }[];
-                            visible: boolean;
-                            /** Format: date-time */
-                            createdAt: string;
-                            /** Format: date-time */
-                            updatedAt: string;
-                            /** Format: uuid */
-                            ownerSiteId: string;
-                            reference: string;
-                            location: string | null;
-                            deadline: string | null;
-                            /** @enum {string} */
-                            phase: "open" | "evaluating" | "closed" | "awarded" | "cancelled";
-                            /** @enum {string} */
-                            effectivePhase: "open" | "evaluating" | "closed" | "awarded" | "cancelled";
-                            documentAssetIds: string[];
-                            documents: {
-                                /** Format: uuid */
-                                id: string;
-                                /** @enum {string} */
-                                bucket: "public" | "private";
-                                mime: string;
-                                size: number;
-                                originalName: string | null;
-                                width: number | null;
-                                height: number | null;
-                                placeholder: string | null;
-                                variants: {
-                                    /** @enum {string} */
-                                    format: "webp" | "avif";
-                                    width: number;
-                                    height: number;
-                                    url: string;
-                                }[];
-                                url: string | null;
-                                /** @enum {string} */
-                                scanStatus: "pending" | "clean" | "infected" | "skipped";
-                                /** Format: date-time */
-                                createdAt: string;
-                            }[];
-                            submissionEmail: string | null;
-                            submissionUrl: string | null;
-                            translations: {
-                                locale: string;
-                                title: string;
-                                slug: string;
-                                /** @default null */
-                                excerpt: string | null;
-                                /** @default null */
-                                bodyMd: string | null;
-                                /** @default null */
-                                submissionInstructions: string | null;
-                                bodyHtml: string | null;
-                            }[];
-                        };
-                    };
-                };
-            };
-        };
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/admin/tenders/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    id: string;
-                };
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description Default Response */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** Format: uuid */
-                            id: string;
-                            /** @enum {string} */
-                            status: "draft" | "in_review" | "published" | "archived";
-                            publishAt: string | null;
-                            unpublishAt: string | null;
-                            /** @enum {string} */
-                            source: "admin" | "ingest";
-                            sourceSiteId: string | null;
-                            externalId: string | null;
-                            placements: {
-                                /** Format: uuid */
-                                siteId: string;
-                                /** Format: uuid */
-                                sectionId: string;
-                                /** @default 0 */
-                                position: number;
-                                /** @default false */
-                                pinned: boolean;
-                            }[];
-                            visible: boolean;
-                            /** Format: date-time */
-                            createdAt: string;
-                            /** Format: date-time */
-                            updatedAt: string;
-                            /** Format: uuid */
-                            ownerSiteId: string;
-                            reference: string;
-                            location: string | null;
-                            deadline: string | null;
-                            /** @enum {string} */
-                            phase: "open" | "evaluating" | "closed" | "awarded" | "cancelled";
-                            /** @enum {string} */
-                            effectivePhase: "open" | "evaluating" | "closed" | "awarded" | "cancelled";
-                            documentAssetIds: string[];
-                            documents: {
-                                /** Format: uuid */
-                                id: string;
-                                /** @enum {string} */
-                                bucket: "public" | "private";
-                                mime: string;
-                                size: number;
-                                originalName: string | null;
-                                width: number | null;
-                                height: number | null;
-                                placeholder: string | null;
-                                variants: {
-                                    /** @enum {string} */
-                                    format: "webp" | "avif";
-                                    width: number;
-                                    height: number;
-                                    url: string;
-                                }[];
-                                url: string | null;
-                                /** @enum {string} */
-                                scanStatus: "pending" | "clean" | "infected" | "skipped";
-                                /** Format: date-time */
-                                createdAt: string;
-                            }[];
-                            submissionEmail: string | null;
-                            submissionUrl: string | null;
-                            translations: {
-                                locale: string;
-                                title: string;
-                                slug: string;
-                                /** @default null */
-                                excerpt: string | null;
-                                /** @default null */
-                                bodyMd: string | null;
-                                /** @default null */
-                                submissionInstructions: string | null;
-                                bodyHtml: string | null;
-                            }[];
-                        };
-                    };
-                };
-            };
-        };
-        /** Remplacer un appel d'offres */
-        put: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    id: string;
-                };
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": {
-                        /**
-                         * @default draft
-                         * @enum {string}
-                         */
-                        status?: "draft" | "in_review" | "published" | "archived";
-                        /** @default null */
-                        publishAt?: string | null;
-                        /** @default null */
-                        unpublishAt?: string | null;
-                        /** @default [] */
-                        placements?: {
-                            /** Format: uuid */
-                            siteId: string;
-                            /** Format: uuid */
-                            sectionId: string;
-                            /** @default 0 */
-                            position?: number;
-                            /** @default false */
-                            pinned?: boolean;
-                        }[];
-                        /** Format: uuid */
-                        ownerSiteId: string;
-                        reference: string;
-                        /** @default null */
-                        location?: string | null;
-                        /** @default null */
-                        deadline?: string | null;
-                        /**
-                         * @default open
-                         * @enum {string}
-                         */
-                        phase?: "open" | "evaluating" | "closed" | "awarded" | "cancelled";
-                        /** @default [] */
-                        documentAssetIds?: string[];
-                        /** @default null */
-                        submissionEmail?: string | null;
-                        /** @default null */
-                        submissionUrl?: string | null;
-                        translations: {
-                            locale: string;
-                            title: string;
-                            slug?: string;
-                            /** @default null */
-                            excerpt?: string | null;
-                            /** @default null */
-                            bodyMd?: string | null;
-                            /** @default null */
-                            submissionInstructions?: string | null;
-                        }[];
-                    };
-                };
-            };
-            responses: {
-                /** @description Default Response */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** Format: uuid */
-                            id: string;
-                            /** @enum {string} */
-                            status: "draft" | "in_review" | "published" | "archived";
-                            publishAt: string | null;
-                            unpublishAt: string | null;
-                            /** @enum {string} */
-                            source: "admin" | "ingest";
-                            sourceSiteId: string | null;
-                            externalId: string | null;
-                            placements: {
-                                /** Format: uuid */
-                                siteId: string;
-                                /** Format: uuid */
-                                sectionId: string;
-                                /** @default 0 */
-                                position: number;
-                                /** @default false */
-                                pinned: boolean;
-                            }[];
-                            visible: boolean;
-                            /** Format: date-time */
-                            createdAt: string;
-                            /** Format: date-time */
-                            updatedAt: string;
-                            /** Format: uuid */
-                            ownerSiteId: string;
-                            reference: string;
-                            location: string | null;
-                            deadline: string | null;
-                            /** @enum {string} */
-                            phase: "open" | "evaluating" | "closed" | "awarded" | "cancelled";
-                            /** @enum {string} */
-                            effectivePhase: "open" | "evaluating" | "closed" | "awarded" | "cancelled";
-                            documentAssetIds: string[];
-                            documents: {
-                                /** Format: uuid */
-                                id: string;
-                                /** @enum {string} */
-                                bucket: "public" | "private";
-                                mime: string;
-                                size: number;
-                                originalName: string | null;
-                                width: number | null;
-                                height: number | null;
-                                placeholder: string | null;
-                                variants: {
-                                    /** @enum {string} */
-                                    format: "webp" | "avif";
-                                    width: number;
-                                    height: number;
-                                    url: string;
-                                }[];
-                                url: string | null;
-                                /** @enum {string} */
-                                scanStatus: "pending" | "clean" | "infected" | "skipped";
-                                /** Format: date-time */
-                                createdAt: string;
-                            }[];
-                            submissionEmail: string | null;
-                            submissionUrl: string | null;
-                            translations: {
-                                locale: string;
-                                title: string;
-                                slug: string;
-                                /** @default null */
-                                excerpt: string | null;
-                                /** @default null */
-                                bodyMd: string | null;
-                                /** @default null */
-                                submissionInstructions: string | null;
-                                bodyHtml: string | null;
-                            }[];
-                        };
-                    };
-                };
-            };
-        };
-        post?: never;
-        /** Supprimer (logiquement) un appel d'offres */
-        delete: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    id: string;
-                };
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description Default Response */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @enum {boolean} */
-                            ok: true;
-                        };
-                    };
-                };
-            };
-        };
         options?: never;
         head?: never;
         patch?: never;

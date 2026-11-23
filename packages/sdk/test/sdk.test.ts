@@ -51,7 +51,7 @@ describe('client', () => {
   });
 });
 
-describe('articles and tenders', () => {
+describe('articles', () => {
   it('builds detail URLs and tags per type', async () => {
     const calls: { url: string; next?: { tags: string[] } }[] = [];
     const fake = async (req: Request, init?: RequestInit & { next?: { tags: string[] } }) => {
@@ -59,16 +59,13 @@ describe('articles and tenders', () => {
       return Response.json({});
     };
     const c = createBonPlanClient({ baseUrl: 'https://api.test', site: 'bonici', key: 'pk', fetch: fake, next: {} });
-    await c.getTender('AO/2026 01');
-    await c.listTenders({ phase: 'open' });
+    await c.listArticles({ section: 'actualites' });
     await c.getArticle('fete-de-fin-d-annee', { locale: 'en' });
     expect(calls.map((x) => x.url)).toEqual([
-      'https://api.test/v1/sites/bonici/tenders/AO%2F2026%2001',
-      'https://api.test/v1/sites/bonici/tenders?phase=open',
+      'https://api.test/v1/sites/bonici/articles?section=actualites',
       'https://api.test/v1/sites/bonici/articles/fete-de-fin-d-annee?locale=en',
     ]);
-    expect(calls[0]!.next?.tags).toEqual(['bonplan:bonici', 'bonplan:bonici:tenders']);
-    expect(calls[2]!.next?.tags).toEqual(['bonplan:bonici', 'bonplan:bonici:articles']);
+    expect(calls[1]!.next?.tags).toEqual(['bonplan:bonici', 'bonplan:bonici:articles']);
   });
 });
 

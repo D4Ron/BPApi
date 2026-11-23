@@ -4,14 +4,13 @@ export const ContentStatus = z.enum(['draft', 'in_review', 'published', 'archive
 export type ContentStatus = z.infer<typeof ContentStatus>;
 
 export const ContentSource = z.enum(['admin', 'ingest']);
-export const ContentType = z.enum(['promotion', 'article', 'tender']);
+export const ContentType = z.enum(['promotion', 'article']);
 export type ContentType = z.infer<typeof ContentType>;
 
-export const SectionType = z.enum(['promotions', 'articles', 'tenders', 'link']);
+export const SectionType = z.enum(['promotions', 'articles', 'link']);
 export type SectionType = z.infer<typeof SectionType>;
 
 export const PromotionKind = z.enum(['poster', 'card']);
-export const TenderPhase = z.enum(['open', 'evaluating', 'closed', 'awarded', 'cancelled']);
 
 export const UserRole = z.enum(['super_admin', 'editor']);
 export type UserRole = z.infer<typeof UserRole>;

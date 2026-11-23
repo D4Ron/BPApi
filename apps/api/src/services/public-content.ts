@@ -112,8 +112,3 @@ export function publicImage(a: typeof assets.$inferSelect | undefined, storage: 
     })),
   };
 }
-
-export function publicDocument(a: typeof assets.$inferSelect | undefined, storage: Storage) {
-  if (!a) return null;
-  return { url: storage.publicUrl(a.key), name: a.originalName, mime: a.mime, size: a.size };
-}

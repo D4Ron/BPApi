@@ -11,7 +11,6 @@ import {
   PromotionKind,
   ScanStatus,
   SectionType,
-  TenderPhase,
   UserRole,
 } from './enums.ts';
 import { ImageVariant } from './public.ts';
@@ -67,10 +66,23 @@ export const AdminSite = z.object({
   captchaRequired: z.boolean(),
   /** Whether the site reads the API: its active publishable keys and their most recent use. */
   connection: z.object({ activeKeys: z.number().int(), lastApiCallAt: IsoDateTime.nullable() }),
+  /** The site's own colours and logo, used by the admin (site cards, preview). */
+  branding: z.object({
+    color: z.string().nullable(),
+    accent: z.string().nullable(),
+    logoAssetId: Uuid.nullable(),
+    logoUrl: z.string().nullable(),
+  }),
   createdAt: IsoDateTime,
   updatedAt: IsoDateTime,
 });
 export type AdminSite = z.infer<typeof AdminSite>;
+
+/** `#rrggbb`, stored lower-case. */
+export const HexColor = z
+  .string()
+  .regex(/^#[0-9a-fA-F]{6}$/, 'couleur invalide (ex. #036eb1)')
+  .transform((v) => v.toLowerCase());
 
 const RouteBase = z
   .string()
@@ -105,6 +117,9 @@ export const SiteUpdateBody = z.object({
   notificationEmails: z.array(z.email()).max(20).optional(),
   autoPublishIngested: z.boolean().optional(),
   captchaRequired: z.boolean().optional(),
+  brandColor: HexColor.nullable().optional(),
+  brandAccent: HexColor.nullable().optional(),
+  logoAssetId: Uuid.nullable().optional(),
 });
 
 /** Shown once, when rotated. */
@@ -430,54 +445,3 @@ export const AdminArticle = z.object({
 });
 export type AdminArticle = z.infer<typeof AdminArticle>;
 export const AdminArticleList = z.object({ items: z.array(AdminArticle), total: z.number().int() });
-
-/* ---------- Tenders ---------- */
-
-export const TenderTranslation = z.object({
-  locale: Locale,
-  title: z.string().min(1).max(250),
-  slug: Slug.optional(),
-  excerpt: z.string().max(1000).nullable().default(null),
-  bodyMd: z.string().max(100_000).nullable().default(null),
-  submissionInstructions: z.string().max(5000).nullable().default(null),
-});
-
-export const TenderBody = z
-  .object({
-    ...ContentCore,
-    ownerSiteId: Uuid,
-    reference: z
-      .string()
-      .min(1)
-      .max(120)
-      .regex(/^[A-Za-z0-9][A-Za-z0-9._/-]*$/, 'référence invalide (lettres, chiffres, . _ / -)'),
-    location: z.string().max(200).nullable().default(null),
-    deadline: IsoDateTime.nullable().default(null),
-    phase: TenderPhase.default('open'),
-    documentAssetIds: z.array(Uuid).max(20).default([]),
-    submissionEmail: z.email().nullable().default(null),
-    submissionUrl: HttpUrl.nullable().default(null),
-    translations: z.array(TenderTranslation).min(1).max(10),
-  })
-  .refine(windowOk, { message: 'la date de fin doit suivre la date de publication', path: ['unpublishAt'] })
-  .refine(oneLocaleEach, { message: 'une seule traduction par langue', path: ['translations'] });
-export type TenderBody = z.infer<typeof TenderBody>;
-
-export const AdminTender = z.object({
-  ...AdminContentCore,
-  ownerSiteId: Uuid,
-  reference: z.string(),
-  location: z.string().nullable(),
-  deadline: IsoDateTime.nullable(),
-  phase: TenderPhase,
-  /** `phase`, with `open` read as `evaluating` once the deadline has passed. */
-  effectivePhase: TenderPhase,
-  documentAssetIds: z.array(Uuid),
-  documents: z.array(AdminAsset),
-  submissionEmail: z.string().nullable(),
-  submissionUrl: z.string().nullable(),
-  translations: z.array(TenderTranslation.extend({ slug: z.string(), bodyHtml: z.string().nullable() })),
-});
-export type AdminTender = z.infer<typeof AdminTender>;
-export const AdminTenderList = z.object({ items: z.array(AdminTender), total: z.number().int() });
-export const TenderAdminListQuery = ContentListQuery.extend({ phase: TenderPhase.optional() });

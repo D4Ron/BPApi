@@ -1,5 +1,5 @@
 /**
- * Shared admin logic for the content types (promotions, articles, tenders): editor scoping,
+ * Shared admin logic for the content types (promotions, articles): editor scoping,
  * placements across sites, asset checks and the publish window. Each module keeps its own
  * fields, routes and translations; this file holds the rules that must stay identical.
  *
@@ -25,7 +25,6 @@ type BaseRow = { id: string; createdByUserId: string | null; deletedAt: Date | n
 export const FRENCH_LABEL: Record<ContentType, string> = {
   promotion: 'promotion',
   article: 'article',
-  tender: "appel d'offres",
 };
 
 export function contentKit<Row extends BaseRow>(

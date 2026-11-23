@@ -1,0 +1,1964 @@
+{
+  "takenAt": "2026-11-20T09:14:53.005Z",
+  "sites": [
+    {
+      "id": "01a1ea93-a5cf-7cfc-a185-046dfa76104f",
+      "slug": "atogo",
+      "name": "atogo",
+      "defaultLocale": "fr",
+      "locales": ["fr", "en"],
+      "allowedOrigins": [],
+      "routeBase": "/",
+      "revalidateWebhookUrl": null,
+      "hasWebhookSecret": false,
+      "notificationEmails": [],
+      "autoPublishIngested": false,
+      "captchaRequired": false,
+      "connection": {
+        "activeKeys": 0,
+        "lastApiCallAt": null
+      },
+      "branding": {
+        "color": "#1e9fe8",
+        "accent": "#1a3a8f",
+        "logoAssetId": "01a1f82c-d048-7e36-bbb5-3d4414e0725e",
+        "logoUrl": "demo-asset:site-atogo.webp"
+      },
+      "createdAt": "2026-11-17T17:35:07.215Z",
+      "updatedAt": "2026-11-20T08:57:28.906Z"
+    },
+    {
+      "id": "01a1ea93-a5ce-7458-9982-95d74baf1f23",
+      "slug": "bonici",
+      "name": "Bonici",
+      "defaultLocale": "fr",
+      "locales": ["fr"],
+      "allowedOrigins": [],
+      "routeBase": "/bon-plan",
+      "revalidateWebhookUrl": null,
+      "hasWebhookSecret": false,
+      "notificationEmails": [],
+      "autoPublishIngested": false,
+      "captchaRequired": false,
+      "connection": {
+        "activeKeys": 0,
+        "lastApiCallAt": null
+      },
+      "branding": {
+        "color": "#c3102f",
+        "accent": "#1a1a1a",
+        "logoAssetId": "01a1f82c-cc0b-71c9-99f4-d15621c646dc",
+        "logoUrl": "demo-asset:site-bonici.webp"
+      },
+      "createdAt": "2026-11-17T17:35:07.214Z",
+      "updatedAt": "2026-11-20T08:57:27.821Z"
+    },
+    {
+      "id": "01a1ea93-a5ca-7a61-9c4e-c35a57bd9281",
+      "slug": "daba",
+      "name": "Daba",
+      "defaultLocale": "fr",
+      "locales": ["fr"],
+      "allowedOrigins": [],
+      "routeBase": "/",
+      "revalidateWebhookUrl": null,
+      "hasWebhookSecret": false,
+      "notificationEmails": [],
+      "autoPublishIngested": false,
+      "captchaRequired": false,
+      "connection": {
+        "activeKeys": 0,
+        "lastApiCallAt": null
+      },
+      "branding": {
+        "color": "#42b649",
+        "accent": "#244a9b",
+        "logoAssetId": "01a1f82c-c96f-77bd-b750-3227bebb9ab2",
+        "logoUrl": "demo-asset:site-daba.webp"
+      },
+      "createdAt": "2026-11-17T17:35:07.210Z",
+      "updatedAt": "2026-11-20T08:57:27.152Z"
+    },
+    {
+      "id": "01a1ea93-a5c2-7ba4-bcd9-df7c02d7f677",
+      "slug": "diwa",
+      "name": "Diwa Industries",
+      "defaultLocale": "fr",
+      "locales": ["fr", "en", "pt"],
+      "allowedOrigins": [],
+      "routeBase": "/bons-plans",
+      "revalidateWebhookUrl": null,
+      "hasWebhookSecret": false,
+      "notificationEmails": [],
+      "autoPublishIngested": false,
+      "captchaRequired": false,
+      "connection": {
+        "activeKeys": 0,
+        "lastApiCallAt": null
+      },
+      "branding": {
+        "color": "#5d5b9d",
+        "accent": "#1a1a3d",
+        "logoAssetId": "01a1f82c-bf04-71bb-a5ea-3af280e8725d",
+        "logoUrl": "demo-asset:site-diwa.webp"
+      },
+      "createdAt": "2026-11-17T17:35:07.202Z",
+      "updatedAt": "2026-11-20T08:57:24.485Z"
+    },
+    {
+      "id": "01a1ea93-a59b-7124-abba-b69d3f0b0a3e",
+      "slug": "kapi",
+      "name": "Kapi Consult",
+      "defaultLocale": "fr",
+      "locales": ["fr"],
+      "allowedOrigins": [],
+      "routeBase": "/bons-plans",
+      "revalidateWebhookUrl": null,
+      "hasWebhookSecret": false,
+      "notificationEmails": [],
+      "autoPublishIngested": false,
+      "captchaRequired": false,
+      "connection": {
+        "activeKeys": 0,
+        "lastApiCallAt": null
+      },
+      "branding": {
+        "color": "#2e3192",
+        "accent": "#f8e05a",
+        "logoAssetId": "01a1f82c-bc95-77ba-a777-2a153f3071b1",
+        "logoUrl": "demo-asset:site-kapi.webp"
+      },
+      "createdAt": "2026-11-17T17:35:07.162Z",
+      "updatedAt": "2026-11-20T08:57:23.864Z"
+    },
+    {
+      "id": "01a1ea93-a5c6-7b61-927c-527ac95517af",
+      "slug": "zener",
+      "name": "Zener",
+      "defaultLocale": "fr",
+      "locales": ["fr"],
+      "allowedOrigins": [],
+      "routeBase": "/bons-plans",
+      "revalidateWebhookUrl": null,
+      "hasWebhookSecret": false,
+      "notificationEmails": [],
+      "autoPublishIngested": false,
+      "captchaRequired": false,
+      "connection": {
+        "activeKeys": 0,
+        "lastApiCallAt": null
+      },
+      "branding": {
+        "color": "#1b60ad",
+        "accent": "#8dc63f",
+        "logoAssetId": "01a1f82c-c1e8-7de4-aefd-2a3043ce00b6",
+        "logoUrl": "demo-asset:site-zener.webp"
+      },
+      "createdAt": "2026-11-17T17:35:07.206Z",
+      "updatedAt": "2026-11-20T08:57:25.226Z"
+    }
+  ],
+  "sections": {
+    "01a1ea93-a5cf-7cfc-a185-046dfa76104f": [
+      {
+        "id": "01a1eddf-a7ce-79e6-82d0-bff303cc8fc6",
+        "siteId": "01a1ea93-a5cf-7cfc-a185-046dfa76104f",
+        "slug": "actualites",
+        "type": "articles",
+        "titles": {
+          "en": "News",
+          "fr": "Actualités"
+        },
+        "position": 0,
+        "visible": true,
+        "linkUrl": null
+      }
+    ],
+    "01a1ea93-a5ce-7458-9982-95d74baf1f23": [
+      {
+        "id": "01a1eddf-a7c6-7f3a-b85f-6cfed5a84276",
+        "siteId": "01a1ea93-a5ce-7458-9982-95d74baf1f23",
+        "slug": "actualites",
+        "type": "articles",
+        "titles": {
+          "en": "News",
+          "fr": "Actualités"
+        },
+        "position": 0,
+        "visible": true,
+        "linkUrl": null
+      }
+    ],
+    "01a1ea93-a5ca-7a61-9c4e-c35a57bd9281": [
+      {
+        "id": "01a1ea93-a5cd-7004-a2a7-44d77dfe357d",
+        "siteId": "01a1ea93-a5ca-7a61-9c4e-c35a57bd9281",
+        "slug": "bons-plans",
+        "type": "promotions",
+        "titles": {
+          "en": "Deals",
+          "fr": "Bons plans",
+          "pt": "Boas ofertas"
+        },
+        "position": 0,
+        "visible": true,
+        "linkUrl": null
+      },
+      {
+        "id": "01a1eddf-a7bd-7008-9c75-99997e713b51",
+        "siteId": "01a1ea93-a5ca-7a61-9c4e-c35a57bd9281",
+        "slug": "actualites",
+        "type": "articles",
+        "titles": {
+          "en": "News",
+          "fr": "Actualités"
+        },
+        "position": 10,
+        "visible": true,
+        "linkUrl": null
+      }
+    ],
+    "01a1ea93-a5c2-7ba4-bcd9-df7c02d7f677": [
+      {
+        "id": "01a1ea93-a5c5-74a9-9c02-b6f77be8e6b8",
+        "siteId": "01a1ea93-a5c2-7ba4-bcd9-df7c02d7f677",
+        "slug": "bons-plans",
+        "type": "promotions",
+        "titles": {
+          "en": "Deals",
+          "fr": "Bons plans",
+          "pt": "Boas ofertas"
+        },
+        "position": 0,
+        "visible": true,
+        "linkUrl": null
+      }
+    ],
+    "01a1ea93-a59b-7124-abba-b69d3f0b0a3e": [
+      {
+        "id": "01a1ea93-a5c0-7904-8c0e-3bad4cd8ddb2",
+        "siteId": "01a1ea93-a59b-7124-abba-b69d3f0b0a3e",
+        "slug": "bons-plans",
+        "type": "promotions",
+        "titles": {
+          "en": "Deals",
+          "fr": "Bons plans",
+          "pt": "Boas ofertas"
+        },
+        "position": 0,
+        "visible": true,
+        "linkUrl": null
+      }
+    ],
+    "01a1ea93-a5c6-7b61-927c-527ac95517af": [
+      {
+        "id": "01a1ea93-a5c9-739f-b1e5-18ba482ecb8b",
+        "siteId": "01a1ea93-a5c6-7b61-927c-527ac95517af",
+        "slug": "bons-plans",
+        "type": "promotions",
+        "titles": {
+          "en": "Deals",
+          "fr": "Bons plans",
+          "pt": "Boas ofertas"
+        },
+        "position": 0,
+        "visible": true,
+        "linkUrl": null
+      }
+    ]
+  },
+  "modules": [
+    {
+      "key": "promotions",
+      "name": "Promotions",
+      "description": "Affiches ZenCard, cartes d’offres (fidélité, parrainage, promos saisonnières) et bons plans, publiés une fois sur plusieurs sites.",
+      "status": "available",
+      "dependsOn": [],
+      "sectionTypes": ["promotions"],
+      "settingsJsonSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "maxPerPage": {
+            "default": 24,
+            "title": "Nombre maximum par page",
+            "description": "Plafond appliqué au paramètre limit.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        }
+      },
+      "sites": [
+        {
+          "siteId": "01a1ea93-a5cf-7cfc-a185-046dfa76104f",
+          "enabled": false,
+          "settings": {
+            "maxPerPage": 24
+          },
+          "enabledAt": null
+        },
+        {
+          "siteId": "01a1ea93-a5ce-7458-9982-95d74baf1f23",
+          "enabled": false,
+          "settings": {
+            "maxPerPage": 24
+          },
+          "enabledAt": null
+        },
+        {
+          "siteId": "01a1ea93-a5ca-7a61-9c4e-c35a57bd9281",
+          "enabled": true,
+          "settings": {
+            "maxPerPage": 24
+          },
+          "enabledAt": "2026-11-17T17:35:07.211Z"
+        },
+        {
+          "siteId": "01a1ea93-a5c2-7ba4-bcd9-df7c02d7f677",
+          "enabled": true,
+          "settings": {
+            "maxPerPage": 24
+          },
+          "enabledAt": "2026-11-17T17:35:07.203Z"
+        },
+        {
+          "siteId": "01a1ea93-a59b-7124-abba-b69d3f0b0a3e",
+          "enabled": true,
+          "settings": {
+            "maxPerPage": 24
+          },
+          "enabledAt": "2026-11-17T17:35:07.196Z"
+        },
+        {
+          "siteId": "01a1ea93-a5c6-7b61-927c-527ac95517af",
+          "enabled": true,
+          "settings": {
+            "maxPerPage": 24
+          },
+          "enabledAt": "2026-11-17T17:35:07.207Z"
+        }
+      ]
+    },
+    {
+      "key": "articles",
+      "name": "Actualités",
+      "description": "Articles d'actualité publiés sur un ou plusieurs sites, avec l'API d'ingestion pour les sites partenaires (relecture avant publication).",
+      "status": "available",
+      "dependsOn": [],
+      "sectionTypes": ["articles"],
+      "settingsJsonSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "showAuthor": {
+            "default": true,
+            "title": "Afficher l'auteur",
+            "type": "boolean"
+          }
+        }
+      },
+      "sites": [
+        {
+          "siteId": "01a1ea93-a5cf-7cfc-a185-046dfa76104f",
+          "enabled": true,
+          "settings": {
+            "showAuthor": true
+          },
+          "enabledAt": "2026-11-18T08:57:00.107Z"
+        },
+        {
+          "siteId": "01a1ea93-a5ce-7458-9982-95d74baf1f23",
+          "enabled": true,
+          "settings": {
+            "showAuthor": true
+          },
+          "enabledAt": "2026-11-18T08:57:00.099Z"
+        },
+        {
+          "siteId": "01a1ea93-a5ca-7a61-9c4e-c35a57bd9281",
+          "enabled": true,
+          "settings": {
+            "showAuthor": true
+          },
+          "enabledAt": "2026-11-18T08:57:00.087Z"
+        },
+        {
+          "siteId": "01a1ea93-a5c2-7ba4-bcd9-df7c02d7f677",
+          "enabled": false,
+          "settings": {
+            "showAuthor": true
+          },
+          "enabledAt": null
+        },
+        {
+          "siteId": "01a1ea93-a59b-7124-abba-b69d3f0b0a3e",
+          "enabled": false,
+          "settings": {
+            "showAuthor": true
+          },
+          "enabledAt": null
+        },
+        {
+          "siteId": "01a1ea93-a5c6-7b61-927c-527ac95517af",
+          "enabled": false,
+          "settings": {
+            "showAuthor": true
+          },
+          "enabledAt": null
+        }
+      ]
+    }
+  ],
+  "promotions": [
+    {
+      "id": "01a1ede0-2391-7fa0-a6f3-c1304928a1ae",
+      "status": "published",
+      "publishAt": "2026-11-18T08:57:31.791Z",
+      "unpublishAt": null,
+      "source": "admin",
+      "kind": "card",
+      "icon": "tag",
+      "featured": false,
+      "ctaUrl": null,
+      "imageAssetId": "01a1ede0-238f-77b9-b0b0-0b98d49c1dcb",
+      "image": {
+        "id": "01a1ede0-238f-77b9-b0b0-0b98d49c1dcb",
+        "bucket": "public",
+        "mime": "image/webp",
+        "size": 10302,
+        "originalName": "particulars-2.png",
+        "width": 201,
+        "height": 251,
+        "placeholder": "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAAAwBACdASoQABQAPu1iqU2ppaOiMAgBMB2JbACdMoAlwBeN0yLhXV+r8oAA/e8BUAM8RmskmebbWvqu3MUYZth6a9vl2uRGdv7bJ1g/K603daEmF6cGCDoWnGjwmYQhQ/+9p9T7ZInjWGoq2dFgSZhXsQ1gufTTMAdhHU/W/Mvxtm5osfPJtOueZXTwBVR5fmhsk1Q1gvmw1U/Kvrhf4yDzjhGR+eEtSgAAAA==",
+        "variants": [
+          {
+            "format": "webp",
+            "width": 201,
+            "height": 251,
+            "url": "demo-asset:01a1ede0-238f-77b9-b0b0-0b98d49c1dcb.webp"
+          },
+          {
+            "format": "avif",
+            "width": 201,
+            "height": 251,
+            "url": "demo-asset:01a1ede0-238f-77b9-b0b0-0b98d49c1dcb.webp"
+          }
+        ],
+        "url": "demo-asset:01a1ede0-238f-77b9-b0b0-0b98d49c1dcb.webp",
+        "scanStatus": "skipped",
+        "createdAt": "2026-11-18T08:57:31.791Z"
+      },
+      "translations": [
+        {
+          "locale": "fr",
+          "title": "Promotions saisonnières",
+          "slug": "promotions-saisonnieres",
+          "excerpt": "Profitez de nos promotions et offres spéciales tout au long de l'année dans les stations Oasis Zener.",
+          "bodyMd": "Profitez de nos promotions et offres spéciales tout au long de l'année dans les stations Oasis Zener.",
+          "ctaLabel": null,
+          "badge": null,
+          "bodyHtml": "<p>Profitez de nos promotions et offres spéciales tout au long de l’année dans les stations Oasis Zener.</p>"
+        }
+      ],
+      "placements": [
+        {
+          "siteId": "01a1ea93-a5c6-7b61-927c-527ac95517af",
+          "sectionId": "01a1ea93-a5c9-739f-b1e5-18ba482ecb8b",
+          "position": 30,
+          "pinned": false
+        }
+      ],
+      "visible": true,
+      "createdAt": "2026-11-18T08:57:31.793Z",
+      "updatedAt": "2026-11-18T08:57:31.793Z"
+    },
+    {
+      "id": "01a1ede0-233d-739a-a6d5-12962549b91b",
+      "status": "published",
+      "publishAt": "2026-11-18T08:57:31.706Z",
+      "unpublishAt": null,
+      "source": "admin",
+      "kind": "card",
+      "icon": "users-plus",
+      "featured": false,
+      "ctaUrl": null,
+      "imageAssetId": "01a1ede0-233b-7128-9e9a-def01199d116",
+      "image": {
+        "id": "01a1ede0-233b-7128-9e9a-def01199d116",
+        "bucket": "public",
+        "mime": "image/webp",
+        "size": 18238,
+        "originalName": "particulars-0.webp",
+        "width": 400,
+        "height": 418,
+        "placeholder": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAACQAwCdASoQABEAPu1iqU2ppaOiMAgBMB2JZwAD46oN8bM6GMAwAP7oobGFiMo0K/3a2bq1T1BLoXkaWc7MPSW9qUUVoO9SGG6ymV7KoiGhSnhudmnHN7OWJpJ7xQehXLILn0gYHnix57AAAAA=",
+        "variants": [
+          {
+            "format": "webp",
+            "width": 400,
+            "height": 418,
+            "url": "demo-asset:01a1ede0-233b-7128-9e9a-def01199d116.webp"
+          },
+          {
+            "format": "avif",
+            "width": 400,
+            "height": 418,
+            "url": "demo-asset:01a1ede0-233b-7128-9e9a-def01199d116.webp"
+          }
+        ],
+        "url": "demo-asset:01a1ede0-233b-7128-9e9a-def01199d116.webp",
+        "scanStatus": "skipped",
+        "createdAt": "2026-11-18T08:57:31.706Z"
+      },
+      "translations": [
+        {
+          "locale": "fr",
+          "title": "Offres parrainage",
+          "slug": "offres-parrainage",
+          "excerpt": "1 parrainage = 1 cadeau offert. Parrainez un proche et bénéficiez tous les deux d'avantages exclusifs.",
+          "bodyMd": "1 parrainage = 1 cadeau offert. Parrainez un proche et bénéficiez tous les deux d'avantages exclusifs.",
+          "ctaLabel": null,
+          "badge": null,
+          "bodyHtml": "<p>1 parrainage = 1 cadeau offert. Parrainez un proche et bénéficiez tous les deux d’avantages exclusifs.</p>"
+        }
+      ],
+      "placements": [
+        {
+          "siteId": "01a1ea93-a5c6-7b61-927c-527ac95517af",
+          "sectionId": "01a1ea93-a5c9-739f-b1e5-18ba482ecb8b",
+          "position": 20,
+          "pinned": false
+        }
+      ],
+      "visible": true,
+      "createdAt": "2026-11-18T08:57:31.708Z",
+      "updatedAt": "2026-11-18T08:57:31.708Z"
+    },
+    {
+      "id": "01a1ede0-2270-79b8-b606-9c55464a43f6",
+      "status": "published",
+      "publishAt": "2026-11-18T08:57:31.501Z",
+      "unpublishAt": null,
+      "source": "admin",
+      "kind": "card",
+      "icon": "gift",
+      "featured": false,
+      "ctaUrl": null,
+      "imageAssetId": "01a1ede0-226d-72a0-974d-6f93ad6a142d",
+      "image": {
+        "id": "01a1ede0-226d-72a0-974d-6f93ad6a142d",
+        "bucket": "public",
+        "mime": "image/webp",
+        "size": 13328,
+        "originalName": "particulars-1.webp",
+        "width": 427,
+        "height": 298,
+        "placeholder": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAABwAgCdASoQAAsAA4BaJZACdAYtVnDoLbHVVkAAAP7x4GLVbmwtodXdXz2/LERYjtJQoR3ffe57pWAUY9ATalo1k34sbjZxo6jqQmnaQ/UFMXvrAJXMBOx0sHENjAAA",
+        "variants": [
+          {
+            "format": "webp",
+            "width": 427,
+            "height": 298,
+            "url": "demo-asset:01a1ede0-226d-72a0-974d-6f93ad6a142d.webp"
+          },
+          {
+            "format": "avif",
+            "width": 427,
+            "height": 298,
+            "url": "demo-asset:01a1ede0-226d-72a0-974d-6f93ad6a142d.webp"
+          }
+        ],
+        "url": "demo-asset:01a1ede0-226d-72a0-974d-6f93ad6a142d.webp",
+        "scanStatus": "skipped",
+        "createdAt": "2026-11-18T08:57:31.500Z"
+      },
+      "translations": [
+        {
+          "locale": "fr",
+          "title": "Programme Zencarte",
+          "slug": "programme-zencarte",
+          "excerpt": "Cumulez des points à chaque plein d'essence et échangez-les contre des récompenses exclusives Oasis Zener.",
+          "bodyMd": "Cumulez des points à chaque plein d'essence et échangez-les contre des récompenses exclusives Oasis Zener.",
+          "ctaLabel": null,
+          "badge": null,
+          "bodyHtml": "<p>Cumulez des points à chaque plein d’essence et échangez-les contre des récompenses exclusives Oasis Zener.</p>"
+        }
+      ],
+      "placements": [
+        {
+          "siteId": "01a1ea93-a5c6-7b61-927c-527ac95517af",
+          "sectionId": "01a1ea93-a5c9-739f-b1e5-18ba482ecb8b",
+          "position": 10,
+          "pinned": false
+        }
+      ],
+      "visible": true,
+      "createdAt": "2026-11-18T08:57:31.503Z",
+      "updatedAt": "2026-11-18T08:57:31.503Z"
+    },
+    {
+      "id": "01a1ede0-1db8-7835-9000-a18361897d02",
+      "status": "published",
+      "publishAt": "2026-11-18T08:57:30.293Z",
+      "unpublishAt": null,
+      "source": "admin",
+      "kind": "card",
+      "icon": "graduation-cap",
+      "featured": false,
+      "ctaUrl": null,
+      "imageAssetId": null,
+      "image": null,
+      "translations": [
+        {
+          "locale": "fr",
+          "title": "Formation Gratuite : Maîtrisez Excel pour les RH",
+          "slug": "formation-gratuite-maitrisez-excel-pour-les-rh",
+          "excerpt": "Diwa Industries vous offre un accès gratuit à sa formation en ligne « Excel pour les professionnels RH » pour tout abonnement...",
+          "bodyMd": "Diwa Industries vous offre un accès gratuit à sa formation en ligne « Excel pour les professionnels RH » pour tout abonnement...",
+          "ctaLabel": "Voir le détail",
+          "badge": "Bon Plan",
+          "bodyHtml": "<p>Diwa Industries vous offre un accès gratuit à sa formation en ligne « Excel pour les professionnels RH » pour tout abonnement…</p>"
+        },
+        {
+          "locale": "en",
+          "title": "Free training: master Excel for HR",
+          "slug": "free-training-master-excel-for-hr",
+          "excerpt": "Diwa Industries is offering free access to its online course “Excel for HR professionals” with any subscription...",
+          "bodyMd": "Diwa Industries is offering free access to its online course “Excel for HR professionals” with any subscription...",
+          "ctaLabel": "See details",
+          "badge": "Good Deal",
+          "bodyHtml": "<p>Diwa Industries is offering free access to its online course “Excel for HR professionals” with any subscription…</p>"
+        },
+        {
+          "locale": "pt",
+          "title": "Formação gratuita: domine o Excel para RH",
+          "slug": "formacao-gratuita-domine-o-excel-para-rh",
+          "excerpt": "A Diwa Industries oferece acesso gratuito à sua formação online «Excel para profissionais de RH» com qualquer subscrição...",
+          "bodyMd": "A Diwa Industries oferece acesso gratuito à sua formação online «Excel para profissionais de RH» com qualquer subscrição...",
+          "ctaLabel": "Ver detalhes",
+          "badge": "Promoção",
+          "bodyHtml": "<p>A Diwa Industries oferece acesso gratuito à sua formação online «Excel para profissionais de RH» com qualquer subscrição…</p>"
+        }
+      ],
+      "placements": [
+        {
+          "siteId": "01a1ea93-a5c2-7ba4-bcd9-df7c02d7f677",
+          "sectionId": "01a1ea93-a5c5-74a9-9c02-b6f77be8e6b8",
+          "position": 0,
+          "pinned": false
+        }
+      ],
+      "visible": true,
+      "createdAt": "2026-11-18T08:57:30.295Z",
+      "updatedAt": "2026-11-18T08:57:30.295Z"
+    },
+    {
+      "id": "01a1ede0-1db0-7b94-8c7e-750d980fa79f",
+      "status": "published",
+      "publishAt": "2026-11-18T08:57:30.285Z",
+      "unpublishAt": null,
+      "source": "admin",
+      "kind": "poster",
+      "icon": null,
+      "featured": false,
+      "ctaUrl": null,
+      "imageAssetId": "01a1ede0-1dac-7c1f-8b8b-3adac2114c4d",
+      "image": {
+        "id": "01a1ede0-1dac-7c1f-8b8b-3adac2114c4d",
+        "bucket": "public",
+        "mime": "image/webp",
+        "size": 55154,
+        "originalName": "zencard_product.jpg",
+        "width": 1024,
+        "height": 896,
+        "placeholder": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAQAgCdASoQAA4AA4BaJQBOgCLLfGy2w9wAAP7myrAqdpnpVgJe50rkIYSUIGpay0c1/w9BIho8KGOL6+Sa3PJbeIzCp9e5AWNpiqT4W2sJHfHtD4V6xcTUmYQkoyqcPyvAAA==",
+        "variants": [
+          {
+            "format": "webp",
+            "width": 480,
+            "height": 420,
+            "url": "demo-asset:01a1ede0-1dac-7c1f-8b8b-3adac2114c4d.webp"
+          },
+          {
+            "format": "avif",
+            "width": 480,
+            "height": 420,
+            "url": "demo-asset:01a1ede0-1dac-7c1f-8b8b-3adac2114c4d.webp"
+          },
+          {
+            "format": "webp",
+            "width": 960,
+            "height": 840,
+            "url": "demo-asset:01a1ede0-1dac-7c1f-8b8b-3adac2114c4d.webp"
+          },
+          {
+            "format": "avif",
+            "width": 960,
+            "height": 840,
+            "url": "demo-asset:01a1ede0-1dac-7c1f-8b8b-3adac2114c4d.webp"
+          },
+          {
+            "format": "webp",
+            "width": 1024,
+            "height": 896,
+            "url": "demo-asset:01a1ede0-1dac-7c1f-8b8b-3adac2114c4d.webp"
+          },
+          {
+            "format": "avif",
+            "width": 1024,
+            "height": 896,
+            "url": "demo-asset:01a1ede0-1dac-7c1f-8b8b-3adac2114c4d.webp"
+          }
+        ],
+        "url": "demo-asset:01a1ede0-1dac-7c1f-8b8b-3adac2114c4d.webp",
+        "scanStatus": "skipped",
+        "createdAt": "2026-11-18T08:57:30.284Z"
+      },
+      "translations": [
+        {
+          "locale": "fr",
+          "title": "ZenCard — Le Produit",
+          "slug": "zencard-le-produit",
+          "excerpt": null,
+          "bodyMd": null,
+          "ctaLabel": null,
+          "badge": "ZenCard",
+          "bodyHtml": null
+        },
+        {
+          "locale": "en",
+          "title": "ZenCard — The Product",
+          "slug": "zencard-the-product",
+          "excerpt": null,
+          "bodyMd": null,
+          "ctaLabel": null,
+          "badge": "ZenCard",
+          "bodyHtml": null
+        },
+        {
+          "locale": "pt",
+          "title": "ZenCard — O Produto",
+          "slug": "zencard-o-produto",
+          "excerpt": null,
+          "bodyMd": null,
+          "ctaLabel": null,
+          "badge": "ZenCard",
+          "bodyHtml": null
+        }
+      ],
+      "placements": [
+        {
+          "siteId": "01a1ea93-a5c2-7ba4-bcd9-df7c02d7f677",
+          "sectionId": "01a1ea93-a5c5-74a9-9c02-b6f77be8e6b8",
+          "position": 80,
+          "pinned": false
+        },
+        {
+          "siteId": "01a1ea93-a5c6-7b61-927c-527ac95517af",
+          "sectionId": "01a1ea93-a5c9-739f-b1e5-18ba482ecb8b",
+          "position": 80,
+          "pinned": false
+        },
+        {
+          "siteId": "01a1ea93-a5ca-7a61-9c4e-c35a57bd9281",
+          "sectionId": "01a1ea93-a5cd-7004-a2a7-44d77dfe357d",
+          "position": 80,
+          "pinned": false
+        },
+        {
+          "siteId": "01a1ea93-a59b-7124-abba-b69d3f0b0a3e",
+          "sectionId": "01a1ea93-a5c0-7904-8c0e-3bad4cd8ddb2",
+          "position": 80,
+          "pinned": false
+        }
+      ],
+      "visible": true,
+      "createdAt": "2026-11-18T08:57:30.287Z",
+      "updatedAt": "2026-11-18T08:57:30.287Z"
+    },
+    {
+      "id": "01a1ede0-1967-7794-94b6-eaf902e7dcf2",
+      "status": "published",
+      "publishAt": "2026-11-18T08:57:29.188Z",
+      "unpublishAt": null,
+      "source": "admin",
+      "kind": "poster",
+      "icon": null,
+      "featured": false,
+      "ctaUrl": null,
+      "imageAssetId": "01a1ede0-1964-79ea-be66-4bb7c9a2b6f2",
+      "image": {
+        "id": "01a1ede0-1964-79ea-be66-4bb7c9a2b6f2",
+        "bucket": "public",
+        "mime": "image/webp",
+        "size": 68602,
+        "originalName": "zencard_pub6b.jpg",
+        "width": 768,
+        "height": 960,
+        "placeholder": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAACQBACdASoQABQAPu1iqU2ppaOiMAgBMB2JaACdAYvM2/hKPI5MZzrao/UXyQAA/rO2qpdi64Oo3UxCXJRLv5mtB//jcSl50YJsjCMo9TPPYxP42lMif4Uo4PIFQPuHXGxF11uYlJgyX4Cb6I0anK/6IPfyn9+D5EoKdmD/sQ5aebbfI2YC0TddKNV3xQw9JHaLJ7AA",
+        "variants": [
+          {
+            "format": "webp",
+            "width": 480,
+            "height": 600,
+            "url": "demo-asset:01a1ede0-1964-79ea-be66-4bb7c9a2b6f2.webp"
+          },
+          {
+            "format": "avif",
+            "width": 480,
+            "height": 600,
+            "url": "demo-asset:01a1ede0-1964-79ea-be66-4bb7c9a2b6f2.webp"
+          },
+          {
+            "format": "webp",
+            "width": 768,
+            "height": 960,
+            "url": "demo-asset:01a1ede0-1964-79ea-be66-4bb7c9a2b6f2.webp"
+          },
+          {
+            "format": "avif",
+            "width": 768,
+            "height": 960,
+            "url": "demo-asset:01a1ede0-1964-79ea-be66-4bb7c9a2b6f2.webp"
+          }
+        ],
+        "url": "demo-asset:01a1ede0-1964-79ea-be66-4bb7c9a2b6f2.webp",
+        "scanStatus": "skipped",
+        "createdAt": "2026-11-18T08:57:29.188Z"
+      },
+      "translations": [
+        {
+          "locale": "fr",
+          "title": "ZenCard — Offre Limitée",
+          "slug": "zencard-offre-limitee",
+          "excerpt": null,
+          "bodyMd": null,
+          "ctaLabel": null,
+          "badge": "ZenCard",
+          "bodyHtml": null
+        },
+        {
+          "locale": "en",
+          "title": "ZenCard — Limited Offer",
+          "slug": "zencard-limited-offer",
+          "excerpt": null,
+          "bodyMd": null,
+          "ctaLabel": null,
+          "badge": "ZenCard",
+          "bodyHtml": null
+        },
+        {
+          "locale": "pt",
+          "title": "ZenCard — Oferta Limitada",
+          "slug": "zencard-oferta-limitada",
+          "excerpt": null,
+          "bodyMd": null,
+          "ctaLabel": null,
+          "badge": "ZenCard",
+          "bodyHtml": null
+        }
+      ],
+      "placements": [
+        {
+          "siteId": "01a1ea93-a5c2-7ba4-bcd9-df7c02d7f677",
+          "sectionId": "01a1ea93-a5c5-74a9-9c02-b6f77be8e6b8",
+          "position": 70,
+          "pinned": false
+        },
+        {
+          "siteId": "01a1ea93-a5c6-7b61-927c-527ac95517af",
+          "sectionId": "01a1ea93-a5c9-739f-b1e5-18ba482ecb8b",
+          "position": 70,
+          "pinned": false
+        },
+        {
+          "siteId": "01a1ea93-a5ca-7a61-9c4e-c35a57bd9281",
+          "sectionId": "01a1ea93-a5cd-7004-a2a7-44d77dfe357d",
+          "position": 70,
+          "pinned": false
+        },
+        {
+          "siteId": "01a1ea93-a59b-7124-abba-b69d3f0b0a3e",
+          "sectionId": "01a1ea93-a5c0-7904-8c0e-3bad4cd8ddb2",
+          "position": 70,
+          "pinned": false
+        }
+      ],
+      "visible": true,
+      "createdAt": "2026-11-18T08:57:29.190Z",
+      "updatedAt": "2026-11-18T08:57:29.190Z"
+    },
+    {
+      "id": "01a1ede0-1615-7e10-bc18-d5b35351aaf1",
+      "status": "published",
+      "publishAt": "2026-11-18T08:57:28.338Z",
+      "unpublishAt": null,
+      "source": "admin",
+      "kind": "poster",
+      "icon": null,
+      "featured": false,
+      "ctaUrl": null,
+      "imageAssetId": "01a1ede0-1613-7115-83e8-14c6363582fb",
+      "image": {
+        "id": "01a1ede0-1613-7115-83e8-14c6363582fb",
+        "bucket": "public",
+        "mime": "image/webp",
+        "size": 97934,
+        "originalName": "zencard_pub5b.jpg",
+        "width": 768,
+        "height": 960,
+        "placeholder": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAACwBACdASoQABQAPu1iqU2ppaOiMAgBMB2JbACdMoBOACZpMh+bz9P/iLQGXzEAAP7R1rIutRQBvCzkkDklkjzF7C79Pv4BOy1RqBR/g7qAxJDOf/EaSdVsJGQ2Ec768820VcdppLw+H0i7YjGGXBPGbP4aOBJ0f/kxRPXD/k7jdH3ajzA8kZpPA3wLkCLQuSBrEK2jUzMjEsgA",
+        "variants": [
+          {
+            "format": "webp",
+            "width": 480,
+            "height": 600,
+            "url": "demo-asset:01a1ede0-1613-7115-83e8-14c6363582fb.webp"
+          },
+          {
+            "format": "avif",
+            "width": 480,
+            "height": 600,
+            "url": "demo-asset:01a1ede0-1613-7115-83e8-14c6363582fb.webp"
+          },
+          {
+            "format": "webp",
+            "width": 768,
+            "height": 960,
+            "url": "demo-asset:01a1ede0-1613-7115-83e8-14c6363582fb.webp"
+          },
+          {
+            "format": "avif",
+            "width": 768,
+            "height": 960,
+            "url": "demo-asset:01a1ede0-1613-7115-83e8-14c6363582fb.webp"
+          }
+        ],
+        "url": "demo-asset:01a1ede0-1613-7115-83e8-14c6363582fb.webp",
+        "scanStatus": "skipped",
+        "createdAt": "2026-11-18T08:57:28.338Z"
+      },
+      "translations": [
+        {
+          "locale": "fr",
+          "title": "ZenCard — Édition Spéciale",
+          "slug": "zencard-edition-speciale",
+          "excerpt": null,
+          "bodyMd": null,
+          "ctaLabel": null,
+          "badge": "ZenCard",
+          "bodyHtml": null
+        },
+        {
+          "locale": "en",
+          "title": "ZenCard — Special Edition",
+          "slug": "zencard-special-edition",
+          "excerpt": null,
+          "bodyMd": null,
+          "ctaLabel": null,
+          "badge": "ZenCard",
+          "bodyHtml": null
+        },
+        {
+          "locale": "pt",
+          "title": "ZenCard — Edição Especial",
+          "slug": "zencard-edicao-especial",
+          "excerpt": null,
+          "bodyMd": null,
+          "ctaLabel": null,
+          "badge": "ZenCard",
+          "bodyHtml": null
+        }
+      ],
+      "placements": [
+        {
+          "siteId": "01a1ea93-a5c2-7ba4-bcd9-df7c02d7f677",
+          "sectionId": "01a1ea93-a5c5-74a9-9c02-b6f77be8e6b8",
+          "position": 60,
+          "pinned": false
+        },
+        {
+          "siteId": "01a1ea93-a5c6-7b61-927c-527ac95517af",
+          "sectionId": "01a1ea93-a5c9-739f-b1e5-18ba482ecb8b",
+          "position": 60,
+          "pinned": false
+        },
+        {
+          "siteId": "01a1ea93-a5ca-7a61-9c4e-c35a57bd9281",
+          "sectionId": "01a1ea93-a5cd-7004-a2a7-44d77dfe357d",
+          "position": 60,
+          "pinned": false
+        },
+        {
+          "siteId": "01a1ea93-a59b-7124-abba-b69d3f0b0a3e",
+          "sectionId": "01a1ea93-a5c0-7904-8c0e-3bad4cd8ddb2",
+          "position": 60,
+          "pinned": false
+        }
+      ],
+      "visible": true,
+      "createdAt": "2026-11-18T08:57:28.340Z",
+      "updatedAt": "2026-11-18T08:57:28.340Z"
+    },
+    {
+      "id": "01a1ede0-1240-7d56-b749-02c90a87af49",
+      "status": "published",
+      "publishAt": "2026-11-18T08:57:27.357Z",
+      "unpublishAt": null,
+      "source": "admin",
+      "kind": "poster",
+      "icon": null,
+      "featured": false,
+      "ctaUrl": null,
+      "imageAssetId": "01a1ede0-123d-775e-a65e-c188f22ed891",
+      "image": {
+        "id": "01a1ede0-123d-775e-a65e-c188f22ed891",
+        "bucket": "public",
+        "mime": "image/webp",
+        "size": 95348,
+        "originalName": "zencard_pub7.jpg",
+        "width": 864,
+        "height": 1080,
+        "placeholder": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAABQBACdASoQABQAPu1iqU2ppaOiMAgBMB2JbACw7CKKZEZGxEUko9VkrxQAAP3inpTArzuwhUgsbvkO3IZKC0HxB3dIZhpQYjM07bkuUy1y4TI0i2iqWzTVwbOrd+6y1faPeMZeFtwEsN1wqA1uyPnlKbcIr+ZaWUGDR38CCL/wH12GO0Ntm2BsBduMhFwA",
+        "variants": [
+          {
+            "format": "webp",
+            "width": 480,
+            "height": 600,
+            "url": "demo-asset:01a1ede0-123d-775e-a65e-c188f22ed891.webp"
+          },
+          {
+            "format": "avif",
+            "width": 480,
+            "height": 600,
+            "url": "demo-asset:01a1ede0-123d-775e-a65e-c188f22ed891.webp"
+          },
+          {
+            "format": "webp",
+            "width": 864,
+            "height": 1080,
+            "url": "demo-asset:01a1ede0-123d-775e-a65e-c188f22ed891.webp"
+          },
+          {
+            "format": "avif",
+            "width": 864,
+            "height": 1080,
+            "url": "demo-asset:01a1ede0-123d-775e-a65e-c188f22ed891.webp"
+          }
+        ],
+        "url": "demo-asset:01a1ede0-123d-775e-a65e-c188f22ed891.webp",
+        "scanStatus": "skipped",
+        "createdAt": "2026-11-18T08:57:27.357Z"
+      },
+      "translations": [
+        {
+          "locale": "fr",
+          "title": "ZenCard — Bon Plan #7",
+          "slug": "zencard-bon-plan-7",
+          "excerpt": null,
+          "bodyMd": null,
+          "ctaLabel": null,
+          "badge": "ZenCard",
+          "bodyHtml": null
+        },
+        {
+          "locale": "en",
+          "title": "ZenCard — Offer #7",
+          "slug": "zencard-offer-7",
+          "excerpt": null,
+          "bodyMd": null,
+          "ctaLabel": null,
+          "badge": "ZenCard",
+          "bodyHtml": null
+        },
+        {
+          "locale": "pt",
+          "title": "ZenCard — Promoção #7",
+          "slug": "zencard-promocao-7",
+          "excerpt": null,
+          "bodyMd": null,
+          "ctaLabel": null,
+          "badge": "ZenCard",
+          "bodyHtml": null
+        }
+      ],
+      "placements": [
+        {
+          "siteId": "01a1ea93-a5c2-7ba4-bcd9-df7c02d7f677",
+          "sectionId": "01a1ea93-a5c5-74a9-9c02-b6f77be8e6b8",
+          "position": 50,
+          "pinned": false
+        },
+        {
+          "siteId": "01a1ea93-a5c6-7b61-927c-527ac95517af",
+          "sectionId": "01a1ea93-a5c9-739f-b1e5-18ba482ecb8b",
+          "position": 50,
+          "pinned": false
+        },
+        {
+          "siteId": "01a1ea93-a5ca-7a61-9c4e-c35a57bd9281",
+          "sectionId": "01a1ea93-a5cd-7004-a2a7-44d77dfe357d",
+          "position": 50,
+          "pinned": false
+        },
+        {
+          "siteId": "01a1ea93-a59b-7124-abba-b69d3f0b0a3e",
+          "sectionId": "01a1ea93-a5c0-7904-8c0e-3bad4cd8ddb2",
+          "position": 50,
+          "pinned": false
+        }
+      ],
+      "visible": true,
+      "createdAt": "2026-11-18T08:57:27.359Z",
+      "updatedAt": "2026-11-18T08:57:27.359Z"
+    },
+    {
+      "id": "01a1ede0-0ee4-7140-8c39-d8346342d390",
+      "status": "published",
+      "publishAt": "2026-11-18T08:57:26.497Z",
+      "unpublishAt": null,
+      "source": "admin",
+      "kind": "poster",
+      "icon": null,
+      "featured": false,
+      "ctaUrl": null,
+      "imageAssetId": "01a1ede0-0ee1-71a8-9409-5f2c75bc0f2d",
+      "image": {
+        "id": "01a1ede0-0ee1-71a8-9409-5f2c75bc0f2d",
+        "bucket": "public",
+        "mime": "image/webp",
+        "size": 73246,
+        "originalName": "zencard_pub6.jpg",
+        "width": 864,
+        "height": 1080,
+        "placeholder": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAABwBACdASoQABQAPu1iqU2ppaOiMAgBMB2JQBdgMYYcJ8CVTtPU+S5CijqWsAD+8dwe7ln0v93WVswYEyvUkFGp5Y4FBXwmqdxnhg1N1jk6FGqeVLhfG3fJJul+69KJeYxq80eqbjs5W0bfG1h9tXlFO2pdrG2ZrwFPSR4CCGSPcVgBXCu7jNxAP+D2RwAA",
+        "variants": [
+          {
+            "format": "webp",
+            "width": 480,
+            "height": 600,
+            "url": "demo-asset:01a1ede0-0ee1-71a8-9409-5f2c75bc0f2d.webp"
+          },
+          {
+            "format": "avif",
+            "width": 480,
+            "height": 600,
+            "url": "demo-asset:01a1ede0-0ee1-71a8-9409-5f2c75bc0f2d.webp"
+          },
+          {
+            "format": "webp",
+            "width": 864,
+            "height": 1080,
+            "url": "demo-asset:01a1ede0-0ee1-71a8-9409-5f2c75bc0f2d.webp"
+          },
+          {
+            "format": "avif",
+            "width": 864,
+            "height": 1080,
+            "url": "demo-asset:01a1ede0-0ee1-71a8-9409-5f2c75bc0f2d.webp"
+          }
+        ],
+        "url": "demo-asset:01a1ede0-0ee1-71a8-9409-5f2c75bc0f2d.webp",
+        "scanStatus": "skipped",
+        "createdAt": "2026-11-18T08:57:26.496Z"
+      },
+      "translations": [
+        {
+          "locale": "fr",
+          "title": "ZenCard — Bon Plan #6",
+          "slug": "zencard-bon-plan-6",
+          "excerpt": null,
+          "bodyMd": null,
+          "ctaLabel": null,
+          "badge": "ZenCard",
+          "bodyHtml": null
+        },
+        {
+          "locale": "en",
+          "title": "ZenCard — Offer #6",
+          "slug": "zencard-offer-6",
+          "excerpt": null,
+          "bodyMd": null,
+          "ctaLabel": null,
+          "badge": "ZenCard",
+          "bodyHtml": null
+        },
+        {
+          "locale": "pt",
+          "title": "ZenCard — Promoção #6",
+          "slug": "zencard-promocao-6",
+          "excerpt": null,
+          "bodyMd": null,
+          "ctaLabel": null,
+          "badge": "ZenCard",
+          "bodyHtml": null
+        }
+      ],
+      "placements": [
+        {
+          "siteId": "01a1ea93-a5c2-7ba4-bcd9-df7c02d7f677",
+          "sectionId": "01a1ea93-a5c5-74a9-9c02-b6f77be8e6b8",
+          "position": 40,
+          "pinned": false
+        },
+        {
+          "siteId": "01a1ea93-a5c6-7b61-927c-527ac95517af",
+          "sectionId": "01a1ea93-a5c9-739f-b1e5-18ba482ecb8b",
+          "position": 40,
+          "pinned": false
+        },
+        {
+          "siteId": "01a1ea93-a5ca-7a61-9c4e-c35a57bd9281",
+          "sectionId": "01a1ea93-a5cd-7004-a2a7-44d77dfe357d",
+          "position": 40,
+          "pinned": false
+        },
+        {
+          "siteId": "01a1ea93-a59b-7124-abba-b69d3f0b0a3e",
+          "sectionId": "01a1ea93-a5c0-7904-8c0e-3bad4cd8ddb2",
+          "position": 40,
+          "pinned": false
+        }
+      ],
+      "visible": true,
+      "createdAt": "2026-11-18T08:57:26.499Z",
+      "updatedAt": "2026-11-18T08:57:26.499Z"
+    },
+    {
+      "id": "01a1ede0-0b8d-72df-9dd6-3b9c1b6556e3",
+      "status": "published",
+      "publishAt": "2026-11-18T08:57:25.642Z",
+      "unpublishAt": null,
+      "source": "admin",
+      "kind": "poster",
+      "icon": null,
+      "featured": false,
+      "ctaUrl": null,
+      "imageAssetId": "01a1ede0-0b89-7ac7-8a75-5440d8d499e2",
+      "image": {
+        "id": "01a1ede0-0b89-7ac7-8a75-5440d8d499e2",
+        "bucket": "public",
+        "mime": "image/webp",
+        "size": 85248,
+        "originalName": "zencard_pub5.jpg",
+        "width": 768,
+        "height": 960,
+        "placeholder": "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAABwBACdASoQABQAPu1iqU2ppaOiMAgBMB2JbACdICbwZgUhCD6lCla25IQUqAD+h6fI8f3rDJayg46ob0X3FetNBwRB4b4B3iRMerwMYDvFd2WpOBWNfkhCOK3EFPAmjX0PCTm3w/VMaQPEfIyVMOPzUBXjMygPeLh71B0eKnxRkH5o/7/4JIHaIt4QumKkk1HVYPW/ifuV/acRTPnsD1+tawMkNBTQ6cjvYaLbPf4MxvAA",
+        "variants": [
+          {
+            "format": "webp",
+            "width": 480,
+            "height": 600,
+            "url": "demo-asset:01a1ede0-0b89-7ac7-8a75-5440d8d499e2.webp"
+          },
+          {
+            "format": "avif",
+            "width": 480,
+            "height": 600,
+            "url": "demo-asset:01a1ede0-0b89-7ac7-8a75-5440d8d499e2.webp"
+          },
+          {
+            "format": "webp",
+            "width": 768,
+            "height": 960,
+            "url": "demo-asset:01a1ede0-0b89-7ac7-8a75-5440d8d499e2.webp"
+          },
+          {
+            "format": "avif",
+            "width": 768,
+            "height": 960,
+            "url": "demo-asset:01a1ede0-0b89-7ac7-8a75-5440d8d499e2.webp"
+          }
+        ],
+        "url": "demo-asset:01a1ede0-0b89-7ac7-8a75-5440d8d499e2.webp",
+        "scanStatus": "skipped",
+        "createdAt": "2026-11-18T08:57:25.641Z"
+      },
+      "translations": [
+        {
+          "locale": "fr",
+          "title": "ZenCard — Bon Plan #5",
+          "slug": "zencard-bon-plan-5",
+          "excerpt": null,
+          "bodyMd": null,
+          "ctaLabel": null,
+          "badge": "ZenCard",
+          "bodyHtml": null
+        },
+        {
+          "locale": "en",
+          "title": "ZenCard — Offer #5",
+          "slug": "zencard-offer-5",
+          "excerpt": null,
+          "bodyMd": null,
+          "ctaLabel": null,
+          "badge": "ZenCard",
+          "bodyHtml": null
+        },
+        {
+          "locale": "pt",
+          "title": "ZenCard — Promoção #5",
+          "slug": "zencard-promocao-5",
+          "excerpt": null,
+          "bodyMd": null,
+          "ctaLabel": null,
+          "badge": "ZenCard",
+          "bodyHtml": null
+        }
+      ],
+      "placements": [
+        {
+          "siteId": "01a1ea93-a5c2-7ba4-bcd9-df7c02d7f677",
+          "sectionId": "01a1ea93-a5c5-74a9-9c02-b6f77be8e6b8",
+          "position": 30,
+          "pinned": false
+        },
+        {
+          "siteId": "01a1ea93-a5c6-7b61-927c-527ac95517af",
+          "sectionId": "01a1ea93-a5c9-739f-b1e5-18ba482ecb8b",
+          "position": 30,
+          "pinned": false
+        },
+        {
+          "siteId": "01a1ea93-a5ca-7a61-9c4e-c35a57bd9281",
+          "sectionId": "01a1ea93-a5cd-7004-a2a7-44d77dfe357d",
+          "position": 30,
+          "pinned": false
+        },
+        {
+          "siteId": "01a1ea93-a59b-7124-abba-b69d3f0b0a3e",
+          "sectionId": "01a1ea93-a5c0-7904-8c0e-3bad4cd8ddb2",
+          "position": 30,
+          "pinned": false
+        }
+      ],
+      "visible": true,
+      "createdAt": "2026-11-18T08:57:25.643Z",
+      "updatedAt": "2026-11-18T08:57:25.643Z"
+    },
+    {
+      "id": "01a1ede0-0847-75be-8a19-86272c412051",
+      "status": "published",
+      "publishAt": "2026-11-18T08:57:24.804Z",
+      "unpublishAt": null,
+      "source": "admin",
+      "kind": "poster",
+      "icon": null,
+      "featured": false,
+      "ctaUrl": null,
+      "imageAssetId": "01a1ede0-0842-7f98-9a72-83c58a26e855",
+      "image": {
+        "id": "01a1ede0-0842-7f98-9a72-83c58a26e855",
+        "bucket": "public",
+        "mime": "image/webp",
+        "size": 117272,
+        "originalName": "zencard_pub3.jpg",
+        "width": 864,
+        "height": 1080,
+        "placeholder": "data:image/webp;base64,UklGRs4AAABXRUJQVlA4IMIAAAAwBQCdASoQABQAPu1iqU2ppaOiMAgBMB2JbACdDiAN5mK8D3SnT1mdN+hR0K1BTBdMAAD+qcjDWTUvnukf92ZrTBudM8k/3LuK+rJXksHnZXRbQ5trN8tiMJVATBJODunrF9LeswH30xB47HNaTRLmhNomQ5kUWWMkaJSXT5Uy6zC4w1wWfKXrvd9bjSp9uJEwW4//xwvbVNXHjlalg64I0ohQijmmufa1It63eWqVQDdZFEmQ9TT3ZjZYpGHhC3UIAA==",
+        "variants": [
+          {
+            "format": "webp",
+            "width": 480,
+            "height": 600,
+            "url": "demo-asset:01a1ede0-0842-7f98-9a72-83c58a26e855.webp"
+          },
+          {
+            "format": "avif",
+            "width": 480,
+            "height": 600,
+            "url": "demo-asset:01a1ede0-0842-7f98-9a72-83c58a26e855.webp"
+          },
+          {
+            "format": "webp",
+            "width": 864,
+            "height": 1080,
+            "url": "demo-asset:01a1ede0-0842-7f98-9a72-83c58a26e855.webp"
+          },
+          {
+            "format": "avif",
+            "width": 864,
+            "height": 1080,
+            "url": "demo-asset:01a1ede0-0842-7f98-9a72-83c58a26e855.webp"
+          }
+        ],
+        "url": "demo-asset:01a1ede0-0842-7f98-9a72-83c58a26e855.webp",
+        "scanStatus": "skipped",
+        "createdAt": "2026-11-18T08:57:24.802Z"
+      },
+      "translations": [
+        {
+          "locale": "fr",
+          "title": "ZenCard — Promotion Exclusive",
+          "slug": "zencard-promotion-exclusive",
+          "excerpt": null,
+          "bodyMd": null,
+          "ctaLabel": null,
+          "badge": "ZenCard",
+          "bodyHtml": null
+        },
+        {
+          "locale": "en",
+          "title": "ZenCard — Exclusive Promotion",
+          "slug": "zencard-exclusive-promotion",
+          "excerpt": null,
+          "bodyMd": null,
+          "ctaLabel": null,
+          "badge": "ZenCard",
+          "bodyHtml": null
+        },
+        {
+          "locale": "pt",
+          "title": "ZenCard — Promoção Exclusiva",
+          "slug": "zencard-promocao-exclusiva",
+          "excerpt": null,
+          "bodyMd": null,
+          "ctaLabel": null,
+          "badge": "ZenCard",
+          "bodyHtml": null
+        }
+      ],
+      "placements": [
+        {
+          "siteId": "01a1ea93-a5c2-7ba4-bcd9-df7c02d7f677",
+          "sectionId": "01a1ea93-a5c5-74a9-9c02-b6f77be8e6b8",
+          "position": 20,
+          "pinned": false
+        },
+        {
+          "siteId": "01a1ea93-a5c6-7b61-927c-527ac95517af",
+          "sectionId": "01a1ea93-a5c9-739f-b1e5-18ba482ecb8b",
+          "position": 20,
+          "pinned": false
+        },
+        {
+          "siteId": "01a1ea93-a5ca-7a61-9c4e-c35a57bd9281",
+          "sectionId": "01a1ea93-a5cd-7004-a2a7-44d77dfe357d",
+          "position": 20,
+          "pinned": false
+        },
+        {
+          "siteId": "01a1ea93-a59b-7124-abba-b69d3f0b0a3e",
+          "sectionId": "01a1ea93-a5c0-7904-8c0e-3bad4cd8ddb2",
+          "position": 20,
+          "pinned": false
+        }
+      ],
+      "visible": true,
+      "createdAt": "2026-11-18T08:57:24.806Z",
+      "updatedAt": "2026-11-18T08:57:24.806Z"
+    },
+    {
+      "id": "01a1ede0-042b-7d79-a64d-f0dfac4ae652",
+      "status": "published",
+      "publishAt": "2026-11-18T08:57:23.753Z",
+      "unpublishAt": null,
+      "source": "admin",
+      "kind": "poster",
+      "icon": null,
+      "featured": false,
+      "ctaUrl": null,
+      "imageAssetId": "01a1ede0-0428-7534-9443-8311a70f5d56",
+      "image": {
+        "id": "01a1ede0-0428-7534-9443-8311a70f5d56",
+        "bucket": "public",
+        "mime": "image/webp",
+        "size": 60708,
+        "originalName": "zencard_pub2.jpg",
+        "width": 1024,
+        "height": 1024,
+        "placeholder": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAAAQAgCdASoQABAAA4BaJaACw7EO0oRimPYAAP72GVM33iYn5ubYt2y3zsobH2OcCklpCEflXewsO/dKxYVywjrgfgk5jefGC0gP/eqmebb8Slofr9Vmkni1sSSzzwAA",
+        "variants": [
+          {
+            "format": "webp",
+            "width": 480,
+            "height": 480,
+            "url": "demo-asset:01a1ede0-0428-7534-9443-8311a70f5d56.webp"
+          },
+          {
+            "format": "avif",
+            "width": 480,
+            "height": 480,
+            "url": "demo-asset:01a1ede0-0428-7534-9443-8311a70f5d56.webp"
+          },
+          {
+            "format": "webp",
+            "width": 960,
+            "height": 960,
+            "url": "demo-asset:01a1ede0-0428-7534-9443-8311a70f5d56.webp"
+          },
+          {
+            "format": "avif",
+            "width": 960,
+            "height": 960,
+            "url": "demo-asset:01a1ede0-0428-7534-9443-8311a70f5d56.webp"
+          },
+          {
+            "format": "webp",
+            "width": 1024,
+            "height": 1024,
+            "url": "demo-asset:01a1ede0-0428-7534-9443-8311a70f5d56.webp"
+          },
+          {
+            "format": "avif",
+            "width": 1024,
+            "height": 1024,
+            "url": "demo-asset:01a1ede0-0428-7534-9443-8311a70f5d56.webp"
+          }
+        ],
+        "url": "demo-asset:01a1ede0-0428-7534-9443-8311a70f5d56.webp",
+        "scanStatus": "skipped",
+        "createdAt": "2026-11-18T08:57:23.751Z"
+      },
+      "translations": [
+        {
+          "locale": "fr",
+          "title": "ZenCard — Offre Spéciale",
+          "slug": "zencard-offre-speciale",
+          "excerpt": null,
+          "bodyMd": null,
+          "ctaLabel": null,
+          "badge": "ZenCard",
+          "bodyHtml": null
+        },
+        {
+          "locale": "en",
+          "title": "ZenCard — Special Offer",
+          "slug": "zencard-special-offer",
+          "excerpt": null,
+          "bodyMd": null,
+          "ctaLabel": null,
+          "badge": "ZenCard",
+          "bodyHtml": null
+        },
+        {
+          "locale": "pt",
+          "title": "ZenCard — Oferta Especial",
+          "slug": "zencard-oferta-especial",
+          "excerpt": null,
+          "bodyMd": null,
+          "ctaLabel": null,
+          "badge": "ZenCard",
+          "bodyHtml": null
+        }
+      ],
+      "placements": [
+        {
+          "siteId": "01a1ea93-a5c2-7ba4-bcd9-df7c02d7f677",
+          "sectionId": "01a1ea93-a5c5-74a9-9c02-b6f77be8e6b8",
+          "position": 10,
+          "pinned": false
+        },
+        {
+          "siteId": "01a1ea93-a5c6-7b61-927c-527ac95517af",
+          "sectionId": "01a1ea93-a5c9-739f-b1e5-18ba482ecb8b",
+          "position": 10,
+          "pinned": false
+        },
+        {
+          "siteId": "01a1ea93-a5ca-7a61-9c4e-c35a57bd9281",
+          "sectionId": "01a1ea93-a5cd-7004-a2a7-44d77dfe357d",
+          "position": 10,
+          "pinned": false
+        },
+        {
+          "siteId": "01a1ea93-a59b-7124-abba-b69d3f0b0a3e",
+          "sectionId": "01a1ea93-a5c0-7904-8c0e-3bad4cd8ddb2",
+          "position": 10,
+          "pinned": false
+        }
+      ],
+      "visible": true,
+      "createdAt": "2026-11-18T08:57:23.754Z",
+      "updatedAt": "2026-11-18T08:57:23.754Z"
+    },
+    {
+      "id": "01a1ea95-24de-7258-afa9-cf150998df01",
+      "status": "published",
+      "publishAt": "2026-11-17T17:36:45.276Z",
+      "unpublishAt": null,
+      "source": "admin",
+      "kind": "poster",
+      "icon": null,
+      "featured": false,
+      "ctaUrl": "https://zencard.example/offres",
+      "imageAssetId": "01a1ea95-1c43-750c-a1cf-a5536db0173c",
+      "image": {
+        "id": "01a1ea95-1c43-750c-a1cf-a5536db0173c",
+        "bucket": "public",
+        "mime": "image/webp",
+        "size": 6902,
+        "originalName": "zencard.jpg",
+        "width": 900,
+        "height": 1200,
+        "placeholder": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAABQAwCdASoQABUAPu1iqU2ppaOiMAgBMB2JQBdgBDv4L+hwAAD+nG1zlLRdq5L5X/8EF+IP1BcoQ+IAAAA=",
+        "variants": [
+          {
+            "format": "webp",
+            "width": 480,
+            "height": 640,
+            "url": "demo-asset:01a1ea95-1c43-750c-a1cf-a5536db0173c.webp"
+          },
+          {
+            "format": "avif",
+            "width": 480,
+            "height": 640,
+            "url": "demo-asset:01a1ea95-1c43-750c-a1cf-a5536db0173c.webp"
+          },
+          {
+            "format": "webp",
+            "width": 900,
+            "height": 1200,
+            "url": "demo-asset:01a1ea95-1c43-750c-a1cf-a5536db0173c.webp"
+          },
+          {
+            "format": "avif",
+            "width": 900,
+            "height": 1200,
+            "url": "demo-asset:01a1ea95-1c43-750c-a1cf-a5536db0173c.webp"
+          }
+        ],
+        "url": "demo-asset:01a1ea95-1c43-750c-a1cf-a5536db0173c.webp",
+        "scanStatus": "skipped",
+        "createdAt": "2026-11-17T17:36:43.074Z"
+      },
+      "translations": [
+        {
+          "locale": "fr",
+          "title": "ZenCard : -20 % chez nos partenaires",
+          "slug": "zencard-20-chez-nos-partenaires",
+          "excerpt": null,
+          "bodyMd": "**Profitez** de -20 %.\n\n<script>alert(1)</script>",
+          "ctaLabel": "Découvrir",
+          "badge": "Offre limitée",
+          "bodyHtml": "<p><strong>Profitez</strong> de -20 %.</p>\n<p>&lt;script&gt;alert(1)&lt;/script&gt;</p>"
+        }
+      ],
+      "placements": [
+        {
+          "siteId": "01a1ea93-a5c2-7ba4-bcd9-df7c02d7f677",
+          "sectionId": "01a1ea93-a5c5-74a9-9c02-b6f77be8e6b8",
+          "position": 0,
+          "pinned": false
+        },
+        {
+          "siteId": "01a1ea93-a5c6-7b61-927c-527ac95517af",
+          "sectionId": "01a1ea93-a5c9-739f-b1e5-18ba482ecb8b",
+          "position": 0,
+          "pinned": false
+        }
+      ],
+      "visible": true,
+      "createdAt": "2026-11-17T17:36:45.276Z",
+      "updatedAt": "2026-11-17T17:36:45.276Z"
+    }
+  ],
+  "articles": [
+    {
+      "id": "01a1ede4-ef6a-717e-b926-2fb3b8faf8ca",
+      "status": "published",
+      "publishAt": "2026-11-18T09:03:10.528Z",
+      "unpublishAt": null,
+      "source": "ingest",
+      "sourceSiteId": "01a1ea93-a5cf-7cfc-a185-046dfa76104f",
+      "externalId": "atogo-news-77",
+      "placements": [
+        {
+          "siteId": "01a1ea93-a5cf-7cfc-a185-046dfa76104f",
+          "sectionId": "01a1eddf-a7ce-79e6-82d0-bff303cc8fc6",
+          "position": 0,
+          "pinned": false
+        }
+      ],
+      "visible": true,
+      "createdAt": "2026-11-18T09:02:46.121Z",
+      "updatedAt": "2026-11-18T09:03:10.528Z",
+      "author": "atogo",
+      "coverAssetId": null,
+      "cover": null,
+      "translations": [
+        {
+          "locale": "fr",
+          "title": "Nouvelle agence à Kara",
+          "slug": "nouvelle-agence-a-kara",
+          "excerpt": null,
+          "bodyMd": "Ouverture **lundi**.",
+          "bodyHtml": "<p>Ouverture <strong>lundi</strong>.</p>"
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "id": "01a1ea93-a5e3-7a03-9628-5813336d045d",
+      "email": "admin@bonplan.local",
+      "name": "Super admin",
+      "role": "super_admin",
+      "siteIds": [],
+      "totpEnabled": true,
+      "disabled": false,
+      "lastLoginAt": "2026-11-20T09:01:50.613Z",
+      "createdAt": "2026-11-17T17:35:07.235Z"
+    }
+  ],
+  "audit": [
+    {
+      "id": "01a1f830-ce9c-77e9-9cb6-458790ac3105",
+      "at": "2026-11-20T09:01:50.620Z",
+      "actorUserId": "01a1ea93-a5e3-7a03-9628-5813336d045d",
+      "actorEmail": "admin@bonplan.local",
+      "actorKeyId": null,
+      "action": "auth.login",
+      "targetType": "user",
+      "targetId": "01a1ea93-a5e3-7a03-9628-5813336d045d",
+      "siteId": null,
+      "details": {}
+    },
+    {
+      "id": "01a1ef77-4301-799c-9592-ea20c1048c72",
+      "at": "2026-11-18T16:22:12.993Z",
+      "actorUserId": "01a1ea93-a5e3-7a03-9628-5813336d045d",
+      "actorEmail": "admin@bonplan.local",
+      "actorKeyId": null,
+      "action": "auth.login",
+      "targetType": "user",
+      "targetId": "01a1ea93-a5e3-7a03-9628-5813336d045d",
+      "siteId": null,
+      "details": {}
+    },
+    {
+      "id": "01a1ef67-fc65-7e6c-8f05-5553143804d1",
+      "at": "2026-11-18T16:05:31.877Z",
+      "actorUserId": "01a1ea93-a5e3-7a03-9628-5813336d045d",
+      "actorEmail": "admin@bonplan.local",
+      "actorKeyId": null,
+      "action": "auth.login",
+      "targetType": "user",
+      "targetId": "01a1ea93-a5e3-7a03-9628-5813336d045d",
+      "siteId": null,
+      "details": {}
+    },
+    {
+      "id": "01a1ef5d-ee27-7e4f-b0c2-16bec95e641c",
+      "at": "2026-11-18T15:54:32.871Z",
+      "actorUserId": "01a1ea93-a5e3-7a03-9628-5813336d045d",
+      "actorEmail": "admin@bonplan.local",
+      "actorKeyId": null,
+      "action": "auth.totp_enabled",
+      "targetType": "user",
+      "targetId": "01a1ea93-a5e3-7a03-9628-5813336d045d",
+      "siteId": null,
+      "details": {}
+    },
+    {
+      "id": "01a1ef5d-c903-75dc-90cd-cfc8081cbeff",
+      "at": "2026-11-18T15:54:23.363Z",
+      "actorUserId": "01a1ea93-a5e3-7a03-9628-5813336d045d",
+      "actorEmail": "admin@bonplan.local",
+      "actorKeyId": null,
+      "action": "auth.login",
+      "targetType": "user",
+      "targetId": "01a1ea93-a5e3-7a03-9628-5813336d045d",
+      "siteId": null,
+      "details": {}
+    },
+    {
+      "id": "01a1ede5-4ec3-7e36-bba5-d3170857920e",
+      "at": "2026-11-18T09:03:10.531Z",
+      "actorUserId": "01a1ea93-a5e3-7a03-9628-5813336d045d",
+      "actorEmail": "admin@bonplan.local",
+      "actorKeyId": null,
+      "action": "article.approve",
+      "targetType": "article",
+      "targetId": "01a1ede4-ef6a-717e-b926-2fb3b8faf8ca",
+      "siteId": "01a1ea93-a5cf-7cfc-a185-046dfa76104f",
+      "details": {}
+    },
+    {
+      "id": "01a1ede5-2c2f-7874-be50-3515e168bc48",
+      "at": "2026-11-18T09:03:01.679Z",
+      "actorUserId": null,
+      "actorEmail": null,
+      "actorKeyId": "01a1ede4-bfde-73bf-902a-f7e2991d80de",
+      "action": "article.ingest_update",
+      "targetType": "article",
+      "targetId": "01a1ede4-ef6a-717e-b926-2fb3b8faf8ca",
+      "siteId": "01a1ea93-a5cf-7cfc-a185-046dfa76104f",
+      "details": {
+        "status": "in_review",
+        "externalId": "atogo-news-77",
+        "statusBefore": "in_review"
+      }
+    },
+    {
+      "id": "01a1ede4-ef73-7355-9c2c-42a26d6742e4",
+      "at": "2026-11-18T09:02:46.131Z",
+      "actorUserId": null,
+      "actorEmail": null,
+      "actorKeyId": "01a1ede4-bfde-73bf-902a-f7e2991d80de",
+      "action": "article.ingest",
+      "targetType": "article",
+      "targetId": "01a1ede4-ef6a-717e-b926-2fb3b8faf8ca",
+      "siteId": "01a1ea93-a5cf-7cfc-a185-046dfa76104f",
+      "details": {
+        "status": "in_review",
+        "externalId": "atogo-news-77"
+      }
+    },
+    {
+      "id": "01a1ede4-ee0b-7f0d-b9f3-d03dfb86869f",
+      "at": "2026-11-18T09:02:45.771Z",
+      "actorUserId": null,
+      "actorEmail": null,
+      "actorKeyId": "01a1ede4-bfde-73bf-902a-f7e2991d80de",
+      "action": "asset.ingest",
+      "targetType": "asset",
+      "targetId": "01a1ede4-ee09-7626-ba5b-01c46b088f3d",
+      "siteId": "01a1ea93-a5cf-7cfc-a185-046dfa76104f",
+      "details": {}
+    },
+    {
+      "id": "01a1ede4-bff0-7c57-ae34-b00ab316219d",
+      "at": "2026-11-18T09:02:33.968Z",
+      "actorUserId": "01a1ea93-a5e3-7a03-9628-5813336d045d",
+      "actorEmail": "admin@bonplan.local",
+      "actorKeyId": null,
+      "action": "api_key.create",
+      "targetType": "api_key",
+      "targetId": "01a1ede4-bfee-7d5b-bdca-29bb7514a3a6",
+      "siteId": "01a1ea93-a5cf-7cfc-a185-046dfa76104f",
+      "details": {
+        "type": "publishable",
+        "prefix": "pk_live_dy5P",
+        "scopes": []
+      }
+    },
+    {
+      "id": "01a1ede4-bfe3-70e4-b1e2-0f9f4460130f",
+      "at": "2026-11-18T09:02:33.954Z",
+      "actorUserId": "01a1ea93-a5e3-7a03-9628-5813336d045d",
+      "actorEmail": "admin@bonplan.local",
+      "actorKeyId": null,
+      "action": "api_key.create",
+      "targetType": "api_key",
+      "targetId": "01a1ede4-bfde-73bf-902a-f7e2991d80de",
+      "siteId": "01a1ea93-a5cf-7cfc-a185-046dfa76104f",
+      "details": {
+        "type": "secret",
+        "prefix": "sk_live_zptd",
+        "scopes": ["articles:write", "assets:write"]
+      }
+    },
+    {
+      "id": "01a1ede4-b9b3-7897-95b4-db32169c76b9",
+      "at": "2026-11-18T09:02:32.371Z",
+      "actorUserId": "01a1ea93-a5e3-7a03-9628-5813336d045d",
+      "actorEmail": "admin@bonplan.local",
+      "actorKeyId": null,
+      "action": "auth.totp_enabled",
+      "targetType": "user",
+      "targetId": "01a1ea93-a5e3-7a03-9628-5813336d045d",
+      "siteId": null,
+      "details": {}
+    },
+    {
+      "id": "01a1ede4-7a45-7039-9003-4add5762b993",
+      "at": "2026-11-18T09:02:16.132Z",
+      "actorUserId": "01a1ea93-a5e3-7a03-9628-5813336d045d",
+      "actorEmail": "admin@bonplan.local",
+      "actorKeyId": null,
+      "action": "auth.login",
+      "targetType": "user",
+      "targetId": "01a1ea93-a5e3-7a03-9628-5813336d045d",
+      "siteId": null,
+      "details": {}
+    },
+    {
+      "id": "01a1ea95-4db5-76e6-9f25-cfd540ae180f",
+      "at": "2026-11-17T17:36:55.733Z",
+      "actorUserId": "01a1ea93-a5e3-7a03-9628-5813336d045d",
+      "actorEmail": "admin@bonplan.local",
+      "actorKeyId": null,
+      "action": "api_key.create",
+      "targetType": "api_key",
+      "targetId": "01a1ea95-4db3-7853-89d9-8cb5d5779ff1",
+      "siteId": "01a1ea93-a5ca-7a61-9c4e-c35a57bd9281",
+      "details": {
+        "type": "publishable",
+        "prefix": "pk_live_F652",
+        "scopes": []
+      }
+    },
+    {
+      "id": "01a1ea95-4da8-72ce-b735-fb6cbfcc3c33",
+      "at": "2026-11-17T17:36:55.719Z",
+      "actorUserId": "01a1ea93-a5e3-7a03-9628-5813336d045d",
+      "actorEmail": "admin@bonplan.local",
+      "actorKeyId": null,
+      "action": "api_key.create",
+      "targetType": "api_key",
+      "targetId": "01a1ea95-4da4-76d3-ada7-f62168643e61",
+      "siteId": "01a1ea93-a5c2-7ba4-bcd9-df7c02d7f677",
+      "details": {
+        "type": "publishable",
+        "prefix": "pk_live_VwVc",
+        "scopes": []
+      }
+    },
+    {
+      "id": "01a1ea95-24ee-7b87-aa5d-696ffadcf8ce",
+      "at": "2026-11-17T17:36:45.294Z",
+      "actorUserId": "01a1ea93-a5e3-7a03-9628-5813336d045d",
+      "actorEmail": "admin@bonplan.local",
+      "actorKeyId": null,
+      "action": "promotion.create",
+      "targetType": "promotion",
+      "targetId": "01a1ea95-24de-7258-afa9-cf150998df01",
+      "siteId": null,
+      "details": {
+        "sites": ["01a1ea93-a5c2-7ba4-bcd9-df7c02d7f677", "01a1ea93-a5c6-7b61-927c-527ac95517af"],
+        "status": "published"
+      }
+    },
+    {
+      "id": "01a1ea95-1c45-7fb1-bd5f-5c78292ddee1",
+      "at": "2026-11-17T17:36:43.077Z",
+      "actorUserId": "01a1ea93-a5e3-7a03-9628-5813336d045d",
+      "actorEmail": "admin@bonplan.local",
+      "actorKeyId": null,
+      "action": "asset.upload",
+      "targetType": "asset",
+      "targetId": "01a1ea95-1c43-750c-a1cf-a5536db0173c",
+      "siteId": null,
+      "details": {
+        "mime": "image/webp",
+        "size": 6902
+      }
+    },
+    {
+      "id": "01a1ea94-d017-7fc4-b2d7-df8232069977",
+      "at": "2026-11-17T17:36:23.575Z",
+      "actorUserId": "01a1ea93-a5e3-7a03-9628-5813336d045d",
+      "actorEmail": "admin@bonplan.local",
+      "actorKeyId": null,
+      "action": "auth.totp_enabled",
+      "targetType": "user",
+      "targetId": "01a1ea93-a5e3-7a03-9628-5813336d045d",
+      "siteId": null,
+      "details": {}
+    },
+    {
+      "id": "01a1ea94-8a8a-73a0-83f9-0cacd02f48d2",
+      "at": "2026-11-17T17:36:05.769Z",
+      "actorUserId": "01a1ea93-a5e3-7a03-9628-5813336d045d",
+      "actorEmail": "admin@bonplan.local",
+      "actorKeyId": null,
+      "action": "auth.login",
+      "targetType": "user",
+      "targetId": "01a1ea93-a5e3-7a03-9628-5813336d045d",
+      "siteId": null,
+      "details": {}
+    }
+  ]
+}

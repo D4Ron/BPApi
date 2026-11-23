@@ -101,7 +101,7 @@ const assetRoutes: FastifyPluginAsyncZod = async (app) => {
     },
     async (req) => {
       const [row] = await db.select().from(assets).where(eq(assets.id, req.params.id));
-      // Private files (future tender responses) are never exposed through this route.
+      // Private files are never exposed through this route.
       if (!row || row.deletedAt || row.bucket !== 'public') throw notFound();
       return toAdminAsset(row, storage);
     },

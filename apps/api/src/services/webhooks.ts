@@ -6,8 +6,7 @@
  *   visible → visible : content.updated
  *   visible → hidden  : content.unpublished
  * Future `publishAt` / `unpublishAt` moments are scheduled as pg-boss jobs, so sites revalidate
- * when a poster goes live or expires even though visibility itself needs no cron. A tender's
- * deadline is scheduled the same way: `open` becomes `evaluating` and sites are told to revalidate.
+ * when a poster goes live or expires even though visibility itself needs no cron.
  */
 import type { ContentType, WebhookEvent } from '@kapi/bonplan-contracts';
 import { and, eq } from 'drizzle-orm';
@@ -19,7 +18,6 @@ import { hmacSha256Hex, type SecretBox } from '../lib/crypto.ts';
 import { type Jobs, QUEUES } from '../lib/jobs.ts';
 import { articles } from '../modules/articles/schema.ts';
 import { promotions } from '../modules/promotions/schema.ts';
-import { tenders } from '../modules/tenders/schema.ts';
 
 export type VisibilityRow = {
   status: string;
@@ -31,7 +29,6 @@ export type VisibilityRow = {
 export const PLURAL: Record<ContentType, string> = {
   promotion: 'promotions',
   article: 'articles',
-  tender: 'tenders',
 };
 
 /** Tags sites pass to Next.js `revalidateTag`. Mirrored in the SDK (`bonPlanTags`). */
@@ -48,11 +45,11 @@ const MAX_ATTEMPTS = 12;
 export type TransitionJob = {
   contentType: ContentType;
   id: string;
-  kind: 'publish' | 'unpublish' | 'deadline';
+  kind: 'publish' | 'unpublish';
   at: string;
 };
 
-const TABLES = { promotion: promotions, article: articles, tender: tenders } as const;
+const TABLES = { promotion: promotions, article: articles } as const;
 
 export class ContentEvents {
   private readonly db: Db;
@@ -91,8 +88,6 @@ export class ContentEvents {
     after: VisibilityRow | null;
     sitesBefore: string[];
     sitesAfter: string[];
-    /** Tenders: the deadline, scheduled so `open` turns into `evaluating` on time. */
-    deadline?: Date | null;
   }) {
     try {
       const now = new Date();
@@ -110,9 +105,6 @@ export class ContentEvents {
         await this.#schedule(input.type, input.id, 'publish', input.after.publishAt, now);
         await this.#schedule(input.type, input.id, 'unpublish', input.after.unpublishAt, now);
       }
-      if (input.type === 'tender' && input.after && !input.after.deletedAt) {
-        await this.#schedule(input.type, input.id, 'deadline', input.deadline ?? null, now);
-      }
     } catch (err) {
       this.log.error({ err }, 'webhook enqueue failed');
     }
@@ -129,7 +121,6 @@ export class ContentEvents {
 
   /** Worker: a scheduled publishAt/unpublishAt moment arrived. Skips if the dates were edited since. */
   async runTransition(job: TransitionJob) {
-    if (job.kind === 'deadline') return this.#runDeadline(job);
     const row = await this.#loadVisibility(job.contentType, job.id);
     if (!row || row.deletedAt || row.status !== 'published') return;
     const current = job.kind === 'publish' ? row.publishAt : row.unpublishAt;
@@ -144,19 +135,6 @@ export class ContentEvents {
     if (!event) return;
     for (const siteId of await this.placedSiteIds(job.contentType, job.id)) {
       await this.enqueue(siteId, event, job.contentType, [job.id]);
-    }
-  }
-
-  /** Persists open → evaluating at the deadline (reads already treat it so) and tells sites. */
-  async #runDeadline(job: TransitionJob) {
-    const [row] = await this.db
-      .update(tenders)
-      .set({ phase: 'evaluating', updatedAt: new Date() })
-      .where(and(eq(tenders.id, job.id), eq(tenders.phase, 'open'), eq(tenders.deadline, new Date(job.at))))
-      .returning();
-    if (!row || !isVisible(row)) return;
-    for (const siteId of await this.placedSiteIds('tender', job.id)) {
-      await this.enqueue(siteId, 'content.updated', 'tender', [job.id]);
     }
   }
 

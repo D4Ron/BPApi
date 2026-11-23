@@ -6,10 +6,13 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "build:demo": "vite build --mode demo --base / --outDir dist-demo && node -e \"require('fs').copyFileSync('vercel.demo.json','dist-demo/vercel.json')\"",
+    "deploy:demo": "node scripts/deploy-demo.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource/poppins": "^5.3.0",
+    "@fontsource/ubuntu": "^5.3.0",
     "@kapi/bonplan-contracts": "workspace:*",
     "@tanstack/react-query": "^5.108.0",
     "@tanstack/react-router": "^1.170.46",

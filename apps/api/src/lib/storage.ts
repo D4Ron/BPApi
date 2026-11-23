@@ -34,7 +34,7 @@ export class Storage {
     return this.#buckets[b];
   }
 
-  /** Private files never get a public URL; they go through signed URLs (tender-responses). */
+  /** Private files never get a public URL; they would go through signed URLs. */
   publicUrl(key: string) {
     return `${this.#publicBase}/${key}`;
   }

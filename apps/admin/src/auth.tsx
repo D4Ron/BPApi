@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ArrowRight, Eye, EyeOff, KeyRound, Lock, LogOut, Mail, ShieldCheck, Smartphone } from 'lucide-react';
 import { createContext, type FormEvent, type ReactNode, useContext, useState } from 'react';
-import { ApiError, api, type Me, setCsrfToken } from './api.ts';
+import { ApiError, api, IS_DEMO, type Me, setCsrfToken } from './api.ts';
 import { Brand } from './brand.tsx';
 import { Button, ErrorBox, Field, Input, Secret } from './ui.tsx';
 
@@ -78,8 +78,8 @@ function AuthShell({ title, subtitle, children }: { title: string; subtitle: str
 
 function LoginPage() {
   const qc = useQueryClient();
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [email, setEmail] = useState(IS_DEMO ? 'demo@oseor.tg' : '');
+  const [password, setPassword] = useState(IS_DEMO ? 'demo' : '');
   const [showPw, setShowPw] = useState(false);
   const [totp, setTotp] = useState('');
   const [needTotp, setNeedTotp] = useState(false);
@@ -99,14 +99,19 @@ function LoginPage() {
   };
   const showError = login.error && !(login.error instanceof ApiError && login.error.code === 'totp_required');
   return (
-    <AuthShell title="Connexion" subtitle="Accédez à l'administration Bon Plan.">
+    <AuthShell
+      title="Connexion"
+      subtitle={
+        IS_DEMO ? 'Version de démonstration : cliquez sur « Se connecter ».' : "Accédez à l'administration Bon Plan."
+      }
+    >
       <form onSubmit={submit} className="space-y-5">
         <Field label="Adresse e-mail">
           <Input
             icon={Mail}
             type="email"
             autoComplete="username"
-            placeholder="prenom.nom@kapiconsult.tg"
+            placeholder="prenom.nom@oseor.tg"
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}

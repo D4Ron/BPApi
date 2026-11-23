@@ -8,18 +8,18 @@ Design brief and decisions: [CLAUDE.md](CLAUDE.md). Site integration guide: [doc
 
 ## Status: API for rollout phases 1–4 built; sites not switched yet
 
-| Area                                                                                                                   | State                                                                           |
-| ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| Foundation: monorepo, Docker, schema, admin auth (argon2id, sessions, CSRF, TOTP), sites, users, keys, sections, audit | done                                                                            |
-| Module registry + admin "Modules" page                                                                                 | done: `promotions`, `articles`, `tenders` available; `tender-responses` planned |
-| Promotions, articles, tenders: public read API, admin CRUD, multi-site placements                                      | done                                                                            |
-| Tenders: offline reply details, `open` → `evaluating` at the deadline (computed on read, persisted by a job)           | done                                                                            |
-| Ingestion API (secret keys, idempotent, ClamAV scan of uploads) + moderation queue                                     | done                                                                            |
-| Uploads: magic-byte sniffing, sharp re-encode to WebP/AVIF variants, blur placeholder                                  | done                                                                            |
-| Revalidation webhooks (signed, retried ~24 h via pg-boss, scheduled at publish/unpublish/deadline)                     | done                                                                            |
-| SDK `@kapi/bonplan-sdk` (promotions, articles, tenders, Next.js tags, `mergeSections`, webhook verifier)               | done                                                                            |
-| Importers: Diwa posters, Zener cards, Bonici, atogo (`tools/importers`)                                                | written; Diwa and Zener run against dev, Bonici and atogo need their databases  |
-| Switching the consumer sites (rollout steps 2–3 on the sites themselves)                                               | not started: changes the sites' own repos                                       |
+| Area                                                                                                                   | State                                                                          |
+| ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| Foundation: monorepo, Docker, schema, admin auth (argon2id, sessions, CSRF, TOTP), sites, users, keys, sections, audit | done                                                                           |
+| Module registry + admin "Modules" page                                                                                 | done: `promotions` and `articles` available                                    |
+| Promotions and articles: public read API, admin CRUD, multi-site placements                                            | done                                                                           |
+| Tenders (appels d'offres) and `tender-responses`                                                                       | removed on 2026-11-20 at Ronald's request                                      |
+| Ingestion API (secret keys, idempotent, ClamAV scan of uploads) + moderation queue                                     | done                                                                           |
+| Uploads: magic-byte sniffing, sharp re-encode to WebP/AVIF variants, blur placeholder                                  | done                                                                           |
+| Revalidation webhooks (signed, retried ~24 h via pg-boss, scheduled at publish/unpublish)                              | done                                                                           |
+| SDK `@kapi/bonplan-sdk` (promotions, articles, Next.js tags, `mergeSections`, webhook verifier)                        | done                                                                           |
+| Importers: Diwa posters, Zener cards, Bonici, atogo (`tools/importers`)                                                | written; Diwa and Zener run against dev, Bonici and atogo need their databases |
+| Connecting the consumer sites (rollout steps 2–3 on the sites themselves)                                              | code in place on every site, see "Consumer sites"; not deployed                |
 
 ## Run it locally
 
@@ -94,8 +94,55 @@ node --env-file=.env tools/importers/bonici.ts --db <bonici DATABASE_URL> --uplo
 node --env-file=.env tools/importers/atogo.ts --db <atogo DATABASE_URL> --storage <atogo STORAGE_DIR>
 ```
 
-The Bonici run prints how many tenders are `IN_PROGRESS` (mapped to `evaluating`; confirm that meaning first). The
-atogo run prints every free-text deadline it could not parse (stored as open-ended).
+Both import news only. Their tenders stay in the sites' own databases, since the API no longer has tenders.
+
+`static-promotions.ts` places the shared ZenCard posters and the "Excel RH" card on every promotions site; re-run it
+after adding a site (`--sites` lists them) and it only adds the missing placements.
+
+## Consumer sites
+
+Each site reads its Bon Plan content from the API and keeps its own local content as a fallback: with the variables
+below unset, or the API down, the page shows what it showed before. Vite sites use `VITE_`-prefixed names and read
+from the browser (their origin must be in the site's allowlist); Next.js and Django sites read on the server.
+
+| Site (slug)           | Repo / page                                                      | Reads      | Variables                 |
+| --------------------- | ---------------------------------------------------------------- | ---------- | ------------------------- |
+| Kapi Consult (`kapi`) | `New Website/Kapiconsult/frontend`, `pages/BonsPlansPage.jsx`    | promotions | `VITE_BONPLAN_*`          |
+| OSEOR (`oseor`)       | `OSEOR-SITE-/oseor-react`, `pages/BonPlan.jsx`                   | promotions | `VITE_BONPLAN_*`          |
+| PGS (`pgs`)           | `PGS`, `pages/BonPlan.tsx`                                       | promotions | `VITE_BONPLAN_*`          |
+| PLS (`pls`)           | `PLS`, `main.jsx` → `BonPlanPage`                                | promotions | `VITE_BONPLAN_*`          |
+| TRFS (`trfs`)         | `TRFS`, `pages/BonPlan.jsx`                                      | promotions | `VITE_BONPLAN_*`          |
+| Zener (`zener`)       | `Zener/Reference/Zener/frontend`, `pages/BonPlan.jsx`            | promotions | `VITE_BONPLAN_*`          |
+| Zener (`zener`)       | `Zener/kbs/kbs/frontend`, `nos-solutions/[segment]` (bons-plans) | cards      | `BONPLAN_*`               |
+| Daba (`daba`)         | `daba/Projet-Daba-Frontend-`, `bonPlan/pages/Actualites.tsx`     | posters    | `VITE_BONPLAN_*`          |
+| Diwa (`diwa`)         | `Diwa Industries/web`, `[locale]/bons-plans`                     | promotions | `BONPLAN_*`               |
+| JCEM (`jcem`)         | `JCEMTOGO`, `client/views.py` → `bon_plan`                       | promotions | `BONPLAN_*`               |
+| Bonici (`bonici`)     | `Bonici/web`, `(site)/bon-plan/actualites`                       | news       | `BONPLAN_*`, after import |
+| atogo (`atogo`)       | `atogo-site`, `api/public/news`                                  | news       | `BONPLAN_*`, after import |
+
+Variables: `BONPLAN_API_URL`, `BONPLAN_KEY` (the site's publishable key from the admin, Sites → Clés) and
+`BONPLAN_SITE` (the slug). Set Bonici's and atogo's only after their news is imported, or their news page will list
+only what the API holds. For local development, this creates a key per site and allows the dev origins:
+
+```bash
+cd apps/api && node --env-file=../../.env src/scripts/dev-site-keys.ts --out keys.json kapi=http://localhost:5175 diwa=
+```
+
+## Online demo (Vercel)
+
+A read-only demo of the admin runs at https://bonplan-admin-demo.vercel.app, with no backend. It is
+the same UI built with `VITE_DEMO=true`, serving a snapshot of real data (`apps/admin/src/demo/`).
+Any login works, and saving shows "Démo : non enregistré". Normal builds contain none of this.
+
+To refresh the data and redeploy (Vercel CLI signed in):
+
+```bash
+cd apps/api && node --env-file=../../.env src/scripts/demo-snapshot.ts
+```
+
+```bash
+cd apps/admin && node scripts/deploy-demo.mjs
+```
 
 ## Layout
 

@@ -68,7 +68,7 @@ function NewSite({ onDone }: { onDone: () => void }) {
           create.mutate();
         }}
       >
-        <Field label="Identifiant (slug)" hint="ex. kbs">
+        <Field label="Identifiant (slug)" hint="ex. diwa">
           <Input required pattern="[a-z0-9-]+" value={slug} onChange={(e) => setSlug(e.target.value)} />
         </Field>
         <Field label="Nom">

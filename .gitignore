@@ -1,9 +1,11 @@
 node_modules/
 dist/
+dist-demo/
 coverage/
 .env
 .env.*
 !.env.example
+!apps/admin/.env.demo
 *.log
 .DS_Store
 .turbo/

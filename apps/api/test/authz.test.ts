@@ -137,7 +137,6 @@ describe('public routes', () => {
   it('need a publishable key for the same site, from an allowed origin', async () => {
     const { site } = await createSite(app, { allowedOrigins: ['https://diwa.test'] });
     await addModuleSection(app, site.id, 'articles');
-    await addModuleSection(app, site.id, 'tenders');
     const { site: other } = await createSite(app);
     const { key } = await createKey(app, site.id);
     const { key: otherKey } = await createKey(app, other.id);
@@ -179,7 +178,7 @@ describe('public routes', () => {
   it('return 404 for a module that is off for the site', async () => {
     const { site } = await createSite(app, { promotions: false });
     const { key } = await createKey(app, site.id);
-    for (const path of ['promotions', 'articles', 'articles/x', 'tenders', 'tenders/AO-1']) {
+    for (const path of ['promotions', 'articles', 'articles/x']) {
       const res = await app.inject({ url: `/v1/sites/${site.slug}/${path}`, headers: { 'x-bonplan-key': key } });
       expect(res.statusCode, path).toBe(404);
     }

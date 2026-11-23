@@ -2,7 +2,6 @@
 import {
   Bug,
   Clock,
-  FileText,
   Globe,
   Image,
   KeyRound,
@@ -34,9 +33,6 @@ export const AUDIT_ACTIONS: Record<string, [string, LucideIcon, Tone]> = {
   'article.ingest_archive': ['Article archivé par l’API', Newspaper, 'slate'],
   'article.approve': ['Article approuvé', ShieldCheck, 'green'],
   'article.reject': ['Article rejeté', ShieldCheck, 'red'],
-  'tender.create': ["Appel d'offres créé", FileText, 'navy'],
-  'tender.update': ["Appel d'offres modifié", FileText, 'navy'],
-  'tender.delete': ["Appel d'offres supprimé", FileText, 'red'],
   'asset.upload': ['Fichier téléversé', Image, 'brand'],
   'asset.ingest': ['Image reçue par l’API', Image, 'amber'],
   'asset.rejected_infected': ['Fichier refusé par l’antivirus', Bug, 'red'],

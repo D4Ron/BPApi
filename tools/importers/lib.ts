@@ -30,7 +30,7 @@ import { processUpload, safeOriginalName } from '../../apps/api/src/lib/uploads.
 
 export { renderMarkdown, slugify };
 
-export type ContentType = 'promotion' | 'article' | 'tender';
+export type ContentType = 'promotion' | 'article';
 
 export function arg(name: string): string | undefined {
   const i = process.argv.indexOf(`--${name}`);
@@ -73,7 +73,7 @@ export async function openImport(source: string) {
   }
 
   /** First section of `type` on the site; the module must be on (it is in the seed). */
-  async function section(siteId: string, type: 'promotions' | 'articles' | 'tenders', slug?: string) {
+  async function section(siteId: string, type: 'promotions' | 'articles', slug?: string) {
     const rows = await db
       .select()
       .from(sections)
@@ -141,8 +141,12 @@ export async function openImport(source: string) {
     contentId: string,
     placements: { siteId: string; sectionId: string; position: number }[],
   ) {
+    // Idempotent: a re-run only adds the sections the item is not placed in yet.
     if (placements.length) {
-      await dbx.insert(contentPlacements).values(placements.map((p) => ({ contentType: type, contentId, ...p })));
+      await dbx
+        .insert(contentPlacements)
+        .values(placements.map((p) => ({ contentType: type, contentId, ...p })))
+        .onConflictDoNothing();
     }
   }
 

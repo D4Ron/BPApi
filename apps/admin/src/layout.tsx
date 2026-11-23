@@ -1,9 +1,8 @@
-/** App shell: navy KBS sidebar, top bar with live API status, animated page transitions. */
+/** App shell: navy sidebar, top bar with live API status, animated page transitions. */
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, Outlet, useRouterState } from '@tanstack/react-router';
 import {
   BookOpen,
-  FileText,
   Globe,
   LayoutDashboard,
   LogOut,
@@ -19,7 +18,7 @@ import {
   X,
 } from 'lucide-react';
 import { type ReactNode, useEffect, useState } from 'react';
-import { type Article, api } from './api.ts';
+import { type Article, api, formatDate, IS_DEMO } from './api.ts';
 import { useMe } from './auth.tsx';
 import { Brand } from './brand.tsx';
 import { Avatar, cx } from './ui.tsx';
@@ -30,6 +29,7 @@ function ApiStatus() {
   const q = useQuery({
     queryKey: ['readyz'],
     queryFn: async () => (await fetch('/readyz')).ok,
+    enabled: !IS_DEMO,
     refetchInterval: 30_000,
     retry: false,
   });
@@ -69,13 +69,13 @@ function NavSection({ title, items, onNavigate }: { title: string; items: NavIte
           className="group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-white/70 transition-all duration-200 hover:bg-white/5 hover:text-white"
           activeProps={{
             className:
-              'bg-white/10 !text-white shadow-inner before:absolute before:top-2 before:bottom-2 before:-left-3 before:w-1 before:rounded-r-full before:bg-accent-400',
+              'bg-white/10 !text-white shadow-inner before:absolute before:top-2 before:bottom-2 before:-left-3 before:w-1 before:rounded-r-full before:bg-oseor-red',
           }}
         >
           <Icon className="size-[18px] shrink-0 transition-transform duration-200 group-hover:scale-110" aria-hidden />
           <span className="flex-1">{label}</span>
           {badge ? (
-            <span className="rounded-full bg-accent-400 px-2 py-0.5 text-[11px] font-bold text-navy-900 animate-scale-in">
+            <span className="rounded-full bg-oseor-red px-2 py-0.5 text-[11px] font-bold text-white animate-scale-in">
               {badge}
             </span>
           ) : null}
@@ -111,7 +111,6 @@ function Sidebar({ onNavigate }: { onNavigate: () => void }) {
             { to: '/', label: 'Tableau de bord', icon: LayoutDashboard, exact: true },
             { to: '/promotions', label: 'Promotions', icon: Megaphone },
             { to: '/articles', label: 'Actualités', icon: Newspaper },
-            { to: '/tenders', label: "Appels d'offres", icon: FileText },
             { to: '/moderation', label: 'Modération', icon: ShieldCheck, badge: queue.data?.total },
           ]}
         />
@@ -213,18 +212,27 @@ export function Layout() {
             <Brand light={false} />
           </div>
           <div className="flex-1" />
-          <ApiStatus />
-          <a
-            href="/docs"
-            target="_blank"
-            rel="noreferrer"
-            className="hidden items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-slate-600 shadow-card transition hover:-translate-y-px hover:text-brand-700 sm:inline-flex"
-          >
-            <BookOpen className="size-4" /> Documentation API
-          </a>
+          {IS_DEMO ? (
+            <span className="inline-flex items-center gap-2 rounded-full bg-accent-300/40 px-3 py-1 text-xs font-semibold text-navy-800 ring-1 ring-accent-400">
+              <span className="size-2 rounded-full bg-accent-500" /> Démo
+            </span>
+          ) : (
+            <ApiStatus />
+          )}
+          {!IS_DEMO && (
+            <a
+              href="/docs"
+              target="_blank"
+              rel="noreferrer"
+              className="hidden items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-slate-600 shadow-card transition hover:-translate-y-px hover:text-brand-700 sm:inline-flex"
+            >
+              <BookOpen className="size-4" /> Documentation API
+            </a>
+          )}
         </div>
       </header>
 
+      {IS_DEMO && <DemoBanner />}
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-10">
         <PageTransition key={path}>
           <Outlet />
@@ -235,3 +243,17 @@ export function Layout() {
 }
 
 const PageTransition = ({ children }: { children: ReactNode }) => <div className="animate-fade-up">{children}</div>;
+
+/** Demo build only: says plainly that this is a snapshot and nothing is saved. */
+function DemoBanner() {
+  const [takenAt, setTakenAt] = useState<string | null>(null);
+  useEffect(() => {
+    if (import.meta.env.VITE_DEMO === 'true') void import('./demo/mock.ts').then((m) => setTakenAt(m.DEMO_TAKEN_AT));
+  }, []);
+  return (
+    <div className="border-b border-accent-400/60 bg-accent-300/30 px-4 py-2 text-center text-sm text-navy-800">
+      <strong>Démo</strong> : données réelles copiées le {takenAt ? formatDate(takenAt) : '…'}. Vous pouvez tout
+      parcourir ; les modifications ne sont pas enregistrées.
+    </div>
+  );
+}

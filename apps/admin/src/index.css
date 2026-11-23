@@ -1,36 +1,46 @@
-@import "@fontsource-variable/inter";
+@import "@fontsource/poppins/400.css";
+@import "@fontsource/poppins/500.css";
+@import "@fontsource/poppins/600.css";
+@import "@fontsource/poppins/700.css";
+@import "@fontsource/ubuntu/500.css";
+@import "@fontsource/ubuntu/700.css";
 @import "tailwindcss";
 
 /*
- * Kapi Consult / KBS look: KBS navy (#002060) as the brand, a brighter blue for actions (as in the
- * KBS mockups), the Kapi yellow (#F8E05A) as a sparing accent, and the pale #F2F8FE as surface.
+ * OSEOR theme (https://oseor.tg): blue #036EB1 for actions, navy #0B2A4A for the sidebar, the logo
+ * red #AE151E for markers, gold #D4A94A as highlight; Poppins for text, Ubuntu for headings.
+ * Each group site keeps its own colours on its card (sites.brand_color / brand_accent).
  */
 @theme {
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Ubuntu", "Poppins", ui-sans-serif, system-ui, sans-serif;
 
-  --color-navy-950: #00102f;
-  --color-navy-900: #001a47;
-  --color-navy-800: #002060;
-  --color-navy-700: #0a2f7a;
+  --color-navy-950: #061a2f;
+  --color-navy-900: #08223e;
+  --color-navy-800: #0b2a4a;
+  --color-navy-700: #13406b;
 
-  --color-brand-50: #eef5ff;
-  --color-brand-100: #dbe8ff;
-  --color-brand-200: #bdd5ff;
-  --color-brand-300: #8fb8fb;
-  --color-brand-400: #5b93f2;
-  --color-brand-500: #2f6fe4;
-  --color-brand-600: #1a5ccf;
-  --color-brand-700: #154aa8;
-  --color-brand-800: #163f86;
+  --color-brand-50: #edf6fc;
+  --color-brand-100: #d5eaf8;
+  --color-brand-200: #a9d3f0;
+  --color-brand-300: #6fb3e2;
+  --color-brand-400: #2f8fd0;
+  --color-brand-500: #0a7cc1;
+  --color-brand-600: #036eb1;
+  --color-brand-700: #02508a;
+  --color-brand-800: #033f6c;
 
-  --color-accent-300: #fbec9a;
-  --color-accent-400: #f8e05a;
-  --color-accent-500: #e9c92c;
+  --color-oseor-red: #ae151e;
+  --color-oseor-red-dark: #8a0f17;
 
-  --color-surface: #f4f7fc;
+  --color-accent-300: #f5d78e;
+  --color-accent-400: #d4a94a;
+  --color-accent-500: #b8892a;
 
-  --shadow-card: 0 1px 2px rgb(16 24 40 / 0.04), 0 1px 3px rgb(16 24 40 / 0.06);
-  --shadow-lift: 0 10px 30px -12px rgb(0 32 96 / 0.25);
+  --color-surface: #f4f8fb;
+
+  --shadow-card: 0 1px 2px rgb(11 42 74 / 0.04), 0 1px 3px rgb(11 42 74 / 0.06);
+  --shadow-lift: 0 10px 30px -12px rgb(3 110 177 / 0.3);
 
   --animate-fade-up: fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-fade-in: fade-in 0.35s ease-out both;
@@ -109,11 +119,15 @@
 @layer base {
   html {
     -webkit-font-smoothing: antialiased;
-    font-feature-settings: "cv11", "ss01";
   }
   body {
     background: var(--color-surface);
     color: var(--color-slate-900);
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
   }
   ::selection {
     background: var(--color-brand-200);

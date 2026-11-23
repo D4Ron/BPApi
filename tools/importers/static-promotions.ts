@@ -1,13 +1,15 @@
 /**
  * Phase 2: the shared ZenCard poster set (hard-coded today in Diwa, Zener reference, Daba and Kapi)
  * becomes one set of promotions, placed on each of those sites. Titles in fr/en/pt come from Diwa's
- * messages files (CLAUDE.md §4.4, importer mapping). Diwa's "Excel RH" tip becomes a card on Diwa.
+ * messages files (CLAUDE.md §4.4, importer mapping). Diwa's "Excel RH" tip becomes a card on every
+ * listed site. Re-running with more sites places the existing set on the new ones.
  *
  *   node --env-file=.env tools/importers/static-promotions.ts --diwa "../Diwa Industries/web" [--dry-run]
- *     [--sites diwa,zener,daba,kapi]
+ *     [--sites diwa,zener,daba,kapi,oseor,pgs,pls,trfs,jcem]
  */
 import { readFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
+import { and, eq, isNull } from 'drizzle-orm';
 import { promotions, promotionTranslations } from '../../apps/api/src/modules/promotions/schema.ts';
 import { arg, dryRun, openImport, renderMarkdown, slugify } from './lib.ts';
 
@@ -35,7 +37,7 @@ type Messages = {
 };
 
 const diwaDir = resolve(arg('diwa') ?? '../Diwa Industries/web');
-const siteSlugs = (arg('sites') ?? 'diwa,zener,daba,kapi').split(',');
+const siteSlugs = (arg('sites') ?? 'diwa,zener,daba,kapi,oseor,pgs,pls,trfs,jcem').split(',');
 const imp = await openImport('diwa-static');
 
 const locales = ['fr', 'en', 'pt'] as const;
@@ -56,7 +58,17 @@ const targets = await Promise.all(
 );
 
 for (const [i, [key, file]] of POSTERS.entries()) {
-  if (await imp.legacy('promotion', key)) {
+  const existing = await imp.legacy('promotion', key);
+  if (existing) {
+    // Already imported: only place it on sites added since (e.g. --sites …,oseor,pgs).
+    if (!dryRun) {
+      await imp.place(
+        imp.db,
+        'promotion',
+        existing,
+        targets.map((t) => ({ ...t, position: (i + 1) * 10 })),
+      );
+    }
     imp.stats.skipped++;
     continue;
   }
@@ -94,15 +106,33 @@ for (const [i, [key, file]] of POSTERS.entries()) {
   imp.stats.created++;
 }
 
-// Diwa's "tip" card (Formation gratuite Excel RH), on Diwa only.
-if (await imp.legacy('promotion', 'tip')) {
+// The "tip" card (Formation gratuite Excel RH), after the posters on every site, as on Kapi's page.
+// It links to the article on Kapi's site, as PLS already does.
+const TIP_URL = 'https://kapiconsult.tg/articles/formation-gratuite-maitrisez-excel-pour-les-rh-69b2408f8940d';
+const tipPlacements = targets.map((t) => ({ ...t, position: (POSTERS.length + 1) * 10 }));
+const existingTip = await imp.legacy('promotion', 'tip');
+if (existingTip) {
+  if (!dryRun) {
+    await imp.place(imp.db, 'promotion', existingTip, tipPlacements);
+    // Fill the link only if nobody set one in the admin yet.
+    await imp.db
+      .update(promotions)
+      .set({ ctaUrl: TIP_URL, updatedAt: new Date() })
+      .where(and(eq(promotions.id, existingTip), isNull(promotions.ctaUrl)));
+  }
   imp.stats.skipped++;
 } else if (!dryRun) {
-  const diwa = targets[siteSlugs.indexOf('diwa')];
   await imp.db.transaction(async (tx) => {
     const [p] = await tx
       .insert(promotions)
-      .values({ kind: 'card', icon: 'graduation-cap', status: 'published', publishAt: new Date(), source: 'admin' })
+      .values({
+        kind: 'card',
+        icon: 'graduation-cap',
+        status: 'published',
+        publishAt: new Date(),
+        ctaUrl: TIP_URL,
+        source: 'admin',
+      })
       .returning();
     await tx.insert(promotionTranslations).values(
       locales.map((l) => {
@@ -120,11 +150,10 @@ if (await imp.legacy('promotion', 'tip')) {
         };
       }),
     );
-    if (diwa) await imp.place(tx, 'promotion', p!.id, [{ ...diwa, position: 0 }]);
+    await imp.place(tx, 'promotion', p!.id, tipPlacements);
     await imp.remember(tx, 'promotion', 'tip', p!.id);
   });
   imp.stats.created++;
-  imp.warn('the tip card has no link yet (Diwa shows "Voir le détail" without a URL): set ctaUrl in the admin');
 } else {
   imp.stats.created++;
 }
