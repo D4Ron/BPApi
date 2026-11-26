@@ -254,6 +254,19 @@ export const ModuleParams = z.object({ siteId: Uuid, key: z.string().max(60) });
 export const MarkdownPreviewBody = z.object({ markdown: z.string().max(100_000) });
 export const MarkdownPreview = z.object({ html: z.string() });
 
+export const TranslateStatus = z.object({
+  available: z.boolean(),
+  languages: z.array(z.string()),
+  /** Characters used and allowed on the DeepL account; null when DeepL can't be asked. */
+  usage: z.object({ used: z.number().int(), limit: z.number().int() }).nullable(),
+});
+export const TranslateBody = z.object({
+  texts: z.array(z.string().max(20_000)).min(1).max(20),
+  source: Locale,
+  target: Locale,
+});
+export const TranslateResult = z.object({ texts: z.array(z.string()) });
+
 export const ModuleUpdateBody = z.object({
   enabled: z.boolean().optional(),
   settings: z.record(z.string(), z.unknown()).optional(),
@@ -297,6 +310,8 @@ export const PromotionTranslation = z.object({
   bodyMd: z.string().max(50_000).nullable().default(null),
   ctaLabel: z.string().max(80).nullable().default(null),
   badge: z.string().max(60).nullable().default(null),
+  /** Image for this language only (a poster whose text is in the image); null = the promotion's image. */
+  imageAssetId: Uuid.nullable().default(null),
 });
 
 export const PromotionBody = z
@@ -338,7 +353,13 @@ export const AdminPromotion = z.object({
   ctaUrl: z.string().nullable(),
   imageAssetId: Uuid.nullable(),
   image: AdminAsset.nullable(),
-  translations: z.array(PromotionTranslation.extend({ slug: z.string(), bodyHtml: z.string().nullable() })),
+  translations: z.array(
+    PromotionTranslation.extend({
+      slug: z.string(),
+      bodyHtml: z.string().nullable(),
+      image: AdminAsset.nullable(),
+    }),
+  ),
   placements: z.array(Placement),
   visible: z.boolean(),
   createdAt: IsoDateTime,

@@ -34,7 +34,7 @@ export async function api<T>(
   if (import.meta.env.VITE_DEMO === 'true') {
     const demo = await import('./demo/mock.ts');
     try {
-      return await demo.demoApi<T>(method, path);
+      return await demo.demoApi<T>(method, path, body);
     } catch (e) {
       if (e instanceof demo.DemoError) throw new ApiError(e.status, e.problem);
       throw e;

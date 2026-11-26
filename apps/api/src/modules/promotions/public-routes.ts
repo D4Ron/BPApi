@@ -55,10 +55,7 @@ const promotionPublicRoutes: FastifyPluginAsyncZod = async (app) => {
               ),
           ])
         : [[], []];
-      const imgs = await loadAssets(
-        app,
-        items.map((p) => p.imageAssetId),
-      );
+      const imgs = await loadAssets(app, [...items.map((p) => p.imageAssetId), ...trs.map((t) => t.imageAssetId)]);
 
       const out = rows.flatMap((r) => {
         const p = items.find((x) => x.id === r.id);
@@ -83,7 +80,11 @@ const promotionPublicRoutes: FastifyPluginAsyncZod = async (app) => {
             badge: t.badge,
             icon: p.icon,
             featured: p.featured,
-            image: publicImage(p.imageAssetId ? imgs.get(p.imageAssetId) : undefined, storage),
+            // The language's own poster when it has one, else the promotion's image.
+            image: publicImage(
+              (t.imageAssetId ?? p.imageAssetId) ? imgs.get((t.imageAssetId ?? p.imageAssetId)!) : undefined,
+              storage,
+            ),
             section: r.section,
             pinned: r.pinned,
             position: r.position,

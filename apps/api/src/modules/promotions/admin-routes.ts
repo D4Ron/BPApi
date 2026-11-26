@@ -34,7 +34,9 @@ const promotionAdminRoutes: FastifyPluginAsyncZod = async (app) => {
       db.select().from(promotionTranslations).where(inArray(promotionTranslations.promotionId, ids)),
       kit.placementsOf(ids),
     ]);
-    const imageIds = rows.map((r) => r.imageAssetId).filter((x): x is string => !!x);
+    const imageIds = [...rows.map((r) => r.imageAssetId), ...trs.map((t) => t.imageAssetId)].filter(
+      (x): x is string => !!x,
+    );
     const imgs = imageIds.length ? await db.select().from(assets).where(inArray(assets.id, imageIds)) : [];
     return rows.map((p) => {
       const img = imgs.find((a) => a.id === p.imageAssetId);
@@ -61,6 +63,11 @@ const promotionAdminRoutes: FastifyPluginAsyncZod = async (app) => {
             bodyHtml: t.bodyHtml,
             ctaLabel: t.ctaLabel,
             badge: t.badge,
+            imageAssetId: t.imageAssetId,
+            image: (() => {
+              const a = imgs.find((x) => x.id === t.imageAssetId);
+              return a ? toAdminAsset(a, storage) : null;
+            })(),
           })),
         placements: kit.toPlacements(pls, p.id),
         visible: isVisible(p),
@@ -90,10 +97,21 @@ const promotionAdminRoutes: FastifyPluginAsyncZod = async (app) => {
       bodyHtml: renderMarkdown(t.bodyMd),
       ctaLabel: t.ctaLabel,
       badge: t.badge,
+      imageAssetId: t.imageAssetId,
     }));
 
-  const assertImage = (id: string | null) =>
-    assertPublicAssets(app, id ? [id] : [], { path: 'body.imageAssetId', kind: 'image' });
+  /** The promotion's image and each language's own image must be public images. */
+  async function assertImages(body: PromotionBody) {
+    await assertPublicAssets(app, body.imageAssetId ? [body.imageAssetId] : [], {
+      path: 'body.imageAssetId',
+      kind: 'image',
+    });
+    for (const [i, t] of body.translations.entries()) {
+      if (t.imageAssetId) {
+        await assertPublicAssets(app, [t.imageAssetId], { path: `body.translations.${i}.imageAssetId`, kind: 'image' });
+      }
+    }
+  }
 
   app.get(
     '/promotions',
@@ -144,7 +162,7 @@ const promotionAdminRoutes: FastifyPluginAsyncZod = async (app) => {
     { config: anyAdmin, schema: { tags, body: Admin.PromotionBody, response: { 200: Admin.AdminPromotion } } },
     async (req) => {
       const user = currentUser(req);
-      await assertImage(req.body.imageAssetId);
+      await assertImages(req.body);
       const final = await kit.resolvePlacements(req, req.body.placements, []);
       const row = await db.transaction(async (tx) => {
         const [p] = await tx
@@ -187,7 +205,7 @@ const promotionAdminRoutes: FastifyPluginAsyncZod = async (app) => {
     },
     async (req) => {
       const before = await kit.getManageable(req, req.params.id);
-      await assertImage(req.body.imageAssetId);
+      await assertImages(req.body);
       const existing = await kit.placementsOf([before.id]);
       const final = await kit.resolvePlacements(req, req.body.placements, existing);
       const row = await db.transaction(async (tx) => {

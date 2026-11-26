@@ -86,7 +86,33 @@ const byId = <T extends { id: string }>(rows: T[], id: string | undefined) => {
   return row;
 };
 
-export async function demoApi<T>(method: string, fullPath: string): Promise<T> {
+/** Minimal Markdown for the demo preview: escaped text, headings, bold/italic, lists, paragraphs. */
+function demoMarkdown(md: string): string {
+  const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const inline = (s: string) =>
+    esc(s)
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\*(.+?)\*/g, '<em>$1</em>');
+  return md
+    .split(/\n{2,}/)
+    .map((block) => {
+      const b = block.trim();
+      if (!b) return '';
+      const h = b.match(/^(#{2,3})\s+(.*)$/);
+      if (h) return `<h${h[1]!.length}>${inline(h[2]!)}</h${h[1]!.length}>`;
+      if (/^[-*]\s/.test(b)) {
+        const items = b.split(/\n/).map((l) => `<li>${inline(l.replace(/^[-*]\s+/, ''))}</li>`);
+        return `<ul>${items.join('')}</ul>`;
+      }
+      return `<p>${inline(b).replace(/\n/g, '<br>')}</p>`;
+    })
+    .join('');
+}
+
+/** Simulated DeepL credit used, so the demo's credit counter moves. */
+let demoChars = 41_250;
+
+export async function demoApi<T>(method: string, fullPath: string, body?: unknown): Promise<T> {
   await new Promise((r) => setTimeout(r, 120)); // feel like a network call
   const [path = '', query = ''] = fullPath.split('?');
   const q = new URLSearchParams(query);
@@ -103,6 +129,20 @@ export async function demoApi<T>(method: string, fullPath: string): Promise<T> {
   if (path === '/auth/me') {
     if (!isSignedIn()) throw new DemoError(401, 'Connexion requise.', 'unauthenticated');
     return DEMO_ME as T;
+  }
+  if (path === '/preview/markdown' && method === 'POST') {
+    // No API in the demo: a plain-text approximation, so the editors' preview still shows the text.
+    const md = String((body as { markdown?: string } | undefined)?.markdown ?? '');
+    return { html: demoMarkdown(md) } as T;
+  }
+  if (path === '/translate/status') {
+    return { available: true, languages: ['fr', 'en', 'pt'], usage: { used: demoChars, limit: 1_000_000 } } as T;
+  }
+  if (path === '/translate' && method === 'POST') {
+    // Simulated: the real admin calls DeepL through the API.
+    const { texts = [], target = 'en' } = (body ?? {}) as { texts?: string[]; target?: string };
+    demoChars += texts.reduce((n, t) => n + t.length, 0);
+    return { texts: texts.map((t) => (t.trim() ? `[${target.toUpperCase()}] ${t}` : t)) } as T;
   }
   if (method !== 'GET') {
     throw new DemoError(403, 'Démo : les modifications ne sont pas enregistrées.');

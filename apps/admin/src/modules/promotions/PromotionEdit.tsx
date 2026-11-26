@@ -26,6 +26,7 @@ import {
   Step,
   useSitesAndSections,
 } from '../../content/shared.tsx';
+import { TranslateButton } from '../../content/translate.tsx';
 import { Badge, Checkbox, cx, ErrorBox, Field, Input, Loading, Textarea } from '../../ui.tsx';
 
 type Tr = {
@@ -36,6 +37,9 @@ type Tr = {
   bodyMd: string | null;
   ctaLabel: string | null;
   badge: string | null;
+  /** This language's own poster (its text is part of the image); null = the main image. */
+  image?: Asset | null;
+  imageAssetId?: string | null;
 };
 type Form = {
   status: string;
@@ -57,6 +61,7 @@ const emptyTr = (locale: string): Tr => ({
   bodyMd: null,
   ctaLabel: null,
   badge: null,
+  image: null,
 });
 const blank: Form = {
   status: 'draft',
@@ -132,8 +137,9 @@ function Editor({ id, initial }: { id: string | null; initial: Form }) {
     icon: f.kind === 'card' ? f.icon || null : null,
     ctaUrl: f.ctaUrl || null,
     imageAssetId: f.image?.id ?? null,
-    translations: f.translations.map((t) => ({
+    translations: f.translations.map(({ image, ...t }) => ({
       ...t,
+      imageAssetId: image?.id ?? null,
       slug: t.slug || undefined,
       excerpt: t.excerpt || null,
       bodyMd: t.bodyMd || null,
@@ -250,6 +256,14 @@ function Editor({ id, initial }: { id: string | null; initial: Form }) {
               onRemove={(l) => setF({ ...f, translations: f.translations.filter((t) => t.locale !== l) })}
             />
             {tr && (
+              <TranslateButton
+                items={f.translations}
+                target={tab}
+                fields={['title', 'badge', 'ctaLabel', 'excerpt', 'bodyMd']}
+                onFill={setTr}
+              />
+            )}
+            {tr && (
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="sm:col-span-2">
                   <Field label="Titre">
@@ -312,10 +326,21 @@ function Editor({ id, initial }: { id: string | null; initial: Form }) {
           </Step>
 
           <ImageCard
-            title={isPoster ? '3. Affiche (image portrait 3:4 conseillée)' : '3. Image (facultative)'}
+            title={
+              isPoster
+                ? '3. Affiche (image portrait 3:4 conseillée), pour toutes les langues'
+                : '3. Image (facultative)'
+            }
             image={f.image}
             onChange={(image) => setF({ ...f, image })}
           />
+          {isPoster && f.translations.length > 1 && tr && (
+            <ImageCard
+              title={`Affiche en ${tab.toUpperCase()} (facultative) : remplace l’affiche principale pour cette langue`}
+              image={tr.image ?? null}
+              onChange={(image) => setTr({ image })}
+            />
+          )}
 
           <PublicationFields
             value={f}
@@ -355,7 +380,7 @@ function Editor({ id, initial }: { id: string | null; initial: Form }) {
                   isPoster ? (
                     <PosterThumb
                       title={tr?.title ?? ''}
-                      imageUrl={f.image?.url ?? null}
+                      imageUrl={(tr?.image ?? f.image)?.url ?? null}
                       badge={tr?.badge || 'ZenCard'}
                     />
                   ) : (
@@ -364,7 +389,7 @@ function Editor({ id, initial }: { id: string | null; initial: Form }) {
                       text={tr?.excerpt ?? ''}
                       badge={tr?.badge || 'Bon plan'}
                       icon={f.icon}
-                      imageUrl={f.image?.url ?? null}
+                      imageUrl={(tr?.image ?? f.image)?.url ?? null}
                       linkLabel={tr?.ctaLabel ?? ''}
                       hasLink={Boolean(f.ctaUrl)}
                     />
@@ -375,12 +400,12 @@ function Editor({ id, initial }: { id: string | null; initial: Form }) {
                 label: isPoster ? 'Agrandie' : 'Détail',
                 render: () =>
                   isPoster ? (
-                    <PosterViewer title={tr?.title ?? ''} imageUrl={f.image?.url ?? null} />
+                    <PosterViewer title={tr?.title ?? ''} imageUrl={(tr?.image ?? f.image)?.url ?? null} />
                   ) : (
                     <FullView
                       title={tr?.title ?? ''}
                       lead={tr?.excerpt ?? ''}
-                      imageUrl={f.image?.url ?? null}
+                      imageUrl={(tr?.image ?? f.image)?.url ?? null}
                       imagePlaceholder={false}
                       meta={tr?.badge || undefined}
                       html={md.html}

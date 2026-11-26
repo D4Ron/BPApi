@@ -35,6 +35,8 @@ export const promotionTranslations = pgTable(
     bodyHtml: text('body_html'),
     ctaLabel: text('cta_label'),
     badge: text('badge'),
+    /** A poster in this language (its text is part of the image); null = the promotion's image. */
+    imageAssetId: uuid('image_asset_id').references(() => assets.id, { onDelete: 'set null' }),
   },
   (t) => [primaryKey({ columns: [t.promotionId, t.locale] })],
 );

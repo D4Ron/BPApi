@@ -25,7 +25,7 @@ await app.ready();
 const { db } = app.ctx;
 
 const [admin] = await db.select().from(users).where(sql`lower(${users.email}) = ${email.toLowerCase()}`);
-if (!admin || admin.role !== 'super_admin') throw new Error(`no super admin ${email}`);
+if (admin?.role !== 'super_admin') throw new Error(`no super admin ${email}`);
 const token = randomToken();
 await db.insert(sessions).values({
   id: sha256(token),

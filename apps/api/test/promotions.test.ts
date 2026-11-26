@@ -147,6 +147,117 @@ describe('public visibility', () => {
   });
 });
 
+describe('posters per language', () => {
+  const upload = async (admin: Awaited<ReturnType<typeof createUser>>, background: string) => {
+    const png = await sharp({ create: { width: 600, height: 800, channels: 3, background } })
+      .png()
+      .toBuffer();
+    const form = multipart('file', 'affiche.png', 'image/png', png);
+    const res = await app.inject({
+      method: 'POST',
+      url: '/v1/admin/assets',
+      headers: { ...admin.write, 'content-type': form.contentType },
+      payload: form.payload,
+    });
+    return res.json().id as string;
+  };
+
+  it('serves a language its own poster, and the main image otherwise', async () => {
+    const { create, promo, read, admin } = await setup();
+    const main = await upload(admin, '#1e88e5');
+    const english = await upload(admin, '#43a047');
+    const res = await create(
+      promo('Affiche', {
+        imageAssetId: main,
+        translations: [
+          { locale: 'fr', title: 'Affiche' },
+          { locale: 'en', title: 'Poster', imageAssetId: english },
+        ],
+      }),
+    );
+    expect(res.statusCode).toBe(200);
+    const en = res.json().translations.find((t: { locale: string }) => t.locale === 'en');
+    expect(en.image.id).toBe(english);
+
+    const urlOf = async (locale: string) => (await read(`?locale=${locale}`)).json().items[0].image.url as string;
+    const enUrl = await urlOf('en');
+    const frUrl = await urlOf('fr');
+    expect(enUrl).not.toBe(frUrl);
+
+    const bad = await create(
+      promo('Bad', {
+        translations: [{ locale: 'fr', title: 'Bad', imageAssetId: '01900000-0000-7000-8000-000000000000' }],
+      }),
+    );
+    expect(bad.statusCode).toBe(422);
+    expect(bad.json().errors[0].path).toBe('body.translations.0.imageAssetId');
+  });
+});
+
+describe('machine translation (DeepL)', () => {
+  it('is off without a key, translates through DeepL with one, and keeps empty texts', async () => {
+    const { admin } = await setup();
+    const post = (payload: object) =>
+      app.inject({ method: 'POST', url: '/v1/admin/translate', headers: admin.write, payload });
+    const status = async () => (await app.inject({ url: '/v1/admin/translate/status', headers: admin.get })).json();
+
+    expect(await status()).toMatchObject({ available: false, usage: null });
+    expect((await post({ texts: ['Bonjour'], source: 'fr', target: 'en' })).statusCode).toBe(503);
+
+    const seen: { auth?: string; body: { text: string[]; source_lang: string; target_lang: string } }[] = [];
+    const server = createServer((req, res) => {
+      let raw = '';
+      req.on('data', (c) => {
+        raw += c;
+      });
+      req.on('end', () => {
+        if (req.url === '/v2/usage') {
+          res.writeHead(200, { 'content-type': 'application/json' });
+          res.end(JSON.stringify({ character_count: 1234, character_limit: 1_000_000 }));
+          return;
+        }
+        const body = JSON.parse(raw);
+        seen.push({ auth: req.headers.authorization, body });
+        if (body.text.includes('quota')) {
+          res.writeHead(456).end();
+          return;
+        }
+        res.writeHead(200, { 'content-type': 'application/json' });
+        res.end(
+          JSON.stringify({ translations: body.text.map((t: string) => ({ text: `[${body.target_lang}] ${t}` })) }),
+        );
+      });
+    });
+    await new Promise<void>((r) => server.listen(0, r));
+    app.ctx.config.DEEPL_API_KEY = 'test-key:fx';
+    app.ctx.config.DEEPL_API_URL = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
+    try {
+      expect(await status()).toMatchObject({ available: true, usage: { used: 1234, limit: 1_000_000 } });
+      const ok = await post({ texts: ['Bonjour', '', 'Offre'], source: 'fr', target: 'pt' });
+      expect(ok.statusCode).toBe(200);
+      expect(ok.json().texts).toEqual(['[PT-PT] Bonjour', '', '[PT-PT] Offre']);
+      expect(seen[0]).toEqual({
+        auth: 'DeepL-Auth-Key test-key:fx',
+        body: { text: ['Bonjour', 'Offre'], source_lang: 'FR', target_lang: 'PT-PT', preserve_formatting: true },
+      });
+      expect((await post({ texts: ['quota'], source: 'fr', target: 'en' })).json().code).toBe('translation_quota');
+      expect((await post({ texts: ['x'], source: 'fr', target: 'fr' })).statusCode).toBe(400);
+      // CSRF like every admin mutation.
+      const noCsrf = await app.inject({
+        method: 'POST',
+        url: '/v1/admin/translate',
+        headers: admin.get,
+        payload: { texts: ['x'], source: 'fr', target: 'en' },
+      });
+      expect(noCsrf.statusCode).toBe(403);
+    } finally {
+      app.ctx.config.DEEPL_API_KEY = undefined;
+      app.ctx.config.DEEPL_API_URL = undefined;
+      server.close();
+    }
+  });
+});
+
 describe('page layout', () => {
   it('serves defaults, then the layout set in the admin, with texts per language', async () => {
     const { site, admin, read } = await setup();

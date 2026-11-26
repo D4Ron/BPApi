@@ -6,20 +6,21 @@ Features beyond the core are **modules**, switched on per site.
 
 Design brief and decisions: [CLAUDE.md](CLAUDE.md). Site integration guide: [docs/consuming.md](docs/consuming.md).
 
-## Status: API for rollout phases 1–4 built; sites not switched yet
+## Status: API built; every site connected on its `bonplan-api` branch (not merged or deployed)
 
-| Area                                                                                                                   | State                                                                          |
-| ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| Foundation: monorepo, Docker, schema, admin auth (argon2id, sessions, CSRF, TOTP), sites, users, keys, sections, audit | done                                                                           |
-| Module registry + admin "Modules" page                                                                                 | done: `promotions` and `articles` available                                    |
-| Promotions and articles: public read API, admin CRUD, multi-site placements                                            | done                                                                           |
-| Tenders (appels d'offres) and `tender-responses`                                                                       | removed on 2026-11-20 at Ronald's request                                      |
-| Ingestion API (secret keys, idempotent, ClamAV scan of uploads) + moderation queue                                     | done                                                                           |
-| Uploads: magic-byte sniffing, sharp re-encode to WebP/AVIF variants, blur placeholder                                  | done                                                                           |
-| Revalidation webhooks (signed, retried ~24 h via pg-boss, scheduled at publish/unpublish)                              | done                                                                           |
-| SDK `@kapi/bonplan-sdk` (promotions, articles, Next.js tags, `mergeSections`, webhook verifier)                        | done                                                                           |
-| Importers: Diwa posters, Zener cards, Bonici, atogo (`tools/importers`)                                                | written; Diwa and Zener run against dev, Bonici and atogo need their databases |
-| Connecting the consumer sites (rollout steps 2–3 on the sites themselves)                                              | code in place on every site, see "Consumer sites"; not deployed                |
+| Area                                                                                                                           | State                                                                          |
+| ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| Foundation: monorepo, Docker, schema, admin auth (argon2id, sessions, CSRF, TOTP), sites, users, keys, sections, audit         | done                                                                           |
+| Module registry + admin "Modules" page                                                                                         | done: `promotions` and `articles` available                                    |
+| Promotions and articles: public read API, admin CRUD, multi-site placements                                                    | done                                                                           |
+| Tenders (appels d'offres) and `tender-responses`                                                                               | removed on 2026-11-20 at Ronald's request                                      |
+| Ingestion API (secret keys, idempotent, ClamAV scan of uploads) + moderation queue                                             | done                                                                           |
+| Uploads: magic-byte sniffing, sharp re-encode to WebP/AVIF variants, blur placeholder                                          | done                                                                           |
+| Editors: live preview, DeepL translation (`DEEPL_API_KEY`), a poster image per language                                        | done                                                                           |
+| Revalidation webhooks (signed, retried ~24 h via pg-boss, scheduled at publish/unpublish)                                      | done                                                                           |
+| SDK `@kapi/bonplan-sdk` (connection link, promotions + page layout, articles, Next.js tags, `mergeSections`, webhook verifier) | done                                                                           |
+| Importers: Diwa posters, Zener cards, Bonici, atogo (`tools/importers`)                                                        | written; Diwa and Zener run against dev, Bonici and atogo need their databases |
+| Connecting the consumer sites (rollout steps 2–3 on the sites themselves)                                                      | code in place on every site, see "Consumer sites"; not deployed                |
 
 ## Run it locally
 
@@ -59,7 +60,7 @@ For admin UI work with hot reload, run `pnpm dev:admin` too and open http://loca
 
 ### Ports
 
-API 4100, admin dev 4101, Postgres **5545**, Valkey 6391, MinIO 9110/9111, Mailpit 8035/1035.
+API 4100, admin dev 4101, Postgres **5545**, Valkey **6290** (`BONPLAN_VALKEY_PORT`), MinIO 9110/9111, Mailpit 8035/1035.
 Postgres moved from the planned 5441 because Windows reserves 5433–5532 on this machine
 (`netsh interface ipv4 show excludedportrange protocol=tcp`). Override with `BONPLAN_PG_PORT`.
 

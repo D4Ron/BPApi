@@ -1,5 +1,5 @@
 {
-  "takenAt": "2026-11-20T09:14:53.005Z",
+  "takenAt": "2026-11-24T08:54:20.334Z",
   "sites": [
     {
       "id": "01a1ea93-a5cf-7cfc-a185-046dfa76104f",
@@ -15,8 +15,8 @@
       "autoPublishIngested": false,
       "captchaRequired": false,
       "connection": {
-        "activeKeys": 0,
-        "lastApiCallAt": null
+        "activeKeys": 1,
+        "lastApiCallAt": "2026-11-23T10:29:20.251Z"
       },
       "branding": {
         "color": "#1e9fe8",
@@ -25,7 +25,7 @@
         "logoUrl": "demo-asset:site-atogo.webp"
       },
       "createdAt": "2026-11-17T17:35:07.215Z",
-      "updatedAt": "2026-11-20T08:57:28.906Z"
+      "updatedAt": "2026-11-23T16:50:42.721Z"
     },
     {
       "id": "01a1ea93-a5ce-7458-9982-95d74baf1f23",
@@ -41,8 +41,8 @@
       "autoPublishIngested": false,
       "captchaRequired": false,
       "connection": {
-        "activeKeys": 0,
-        "lastApiCallAt": null
+        "activeKeys": 1,
+        "lastApiCallAt": "2026-11-23T10:29:14.239Z"
       },
       "branding": {
         "color": "#c3102f",
@@ -51,7 +51,7 @@
         "logoUrl": "demo-asset:site-bonici.webp"
       },
       "createdAt": "2026-11-17T17:35:07.214Z",
-      "updatedAt": "2026-11-20T08:57:27.821Z"
+      "updatedAt": "2026-11-23T16:50:42.316Z"
     },
     {
       "id": "01a1ea93-a5ca-7a61-9c4e-c35a57bd9281",
@@ -59,7 +59,15 @@
       "name": "Daba",
       "defaultLocale": "fr",
       "locales": ["fr"],
-      "allowedOrigins": [],
+      "allowedOrigins": [
+        "http://localhost:5173",
+        "http://localhost:5174",
+        "http://localhost:5176",
+        "http://localhost:5177",
+        "http://localhost:5178",
+        "http://localhost:5179",
+        "http://localhost:5180"
+      ],
       "routeBase": "/",
       "revalidateWebhookUrl": null,
       "hasWebhookSecret": false,
@@ -67,8 +75,8 @@
       "autoPublishIngested": false,
       "captchaRequired": false,
       "connection": {
-        "activeKeys": 0,
-        "lastApiCallAt": null
+        "activeKeys": 1,
+        "lastApiCallAt": "2026-11-23T09:35:23.630Z"
       },
       "branding": {
         "color": "#42b649",
@@ -77,7 +85,7 @@
         "logoUrl": "demo-asset:site-daba.webp"
       },
       "createdAt": "2026-11-17T17:35:07.210Z",
-      "updatedAt": "2026-11-20T08:57:27.152Z"
+      "updatedAt": "2026-11-23T16:50:42.093Z"
     },
     {
       "id": "01a1ea93-a5c2-7ba4-bcd9-df7c02d7f677",
@@ -93,8 +101,8 @@
       "autoPublishIngested": false,
       "captchaRequired": false,
       "connection": {
-        "activeKeys": 0,
-        "lastApiCallAt": null
+        "activeKeys": 1,
+        "lastApiCallAt": "2026-11-23T09:37:40.384Z"
       },
       "branding": {
         "color": "#5d5b9d",
@@ -103,12 +111,38 @@
         "logoUrl": "demo-asset:site-diwa.webp"
       },
       "createdAt": "2026-11-17T17:35:07.202Z",
-      "updatedAt": "2026-11-20T08:57:24.485Z"
+      "updatedAt": "2026-11-23T16:50:40.712Z"
     },
     {
-      "id": "01a1ea93-a59b-7124-abba-b69d3f0b0a3e",
-      "slug": "kapi",
-      "name": "Kapi Consult",
+      "id": "01a20951-109d-7fba-9a33-e97109a4feb1",
+      "slug": "diwa-intl",
+      "name": "Diwa International",
+      "defaultLocale": "fr",
+      "locales": ["fr"],
+      "allowedOrigins": ["http://localhost:5173", "http://localhost:5181"],
+      "routeBase": "/bons-plans",
+      "revalidateWebhookUrl": null,
+      "hasWebhookSecret": false,
+      "notificationEmails": [],
+      "autoPublishIngested": false,
+      "captchaRequired": false,
+      "connection": {
+        "activeKeys": 1,
+        "lastApiCallAt": "2026-11-23T16:51:48.910Z"
+      },
+      "branding": {
+        "color": "#73020d",
+        "accent": "#116bab",
+        "logoAssetId": "01a20951-30cf-7316-bf1b-b5dbc7d41e62",
+        "logoUrl": "demo-asset:site-diwa-intl.webp"
+      },
+      "createdAt": "2026-11-23T16:50:37.341Z",
+      "updatedAt": "2026-11-23T16:50:46.439Z"
+    },
+    {
+      "id": "01a207a7-6682-7f59-96b5-5e4f7a871aa5",
+      "slug": "jcem",
+      "name": "JCEM Groupe Togo",
       "defaultLocale": "fr",
       "locales": ["fr"],
       "allowedOrigins": [],
@@ -119,8 +153,34 @@
       "autoPublishIngested": false,
       "captchaRequired": false,
       "connection": {
-        "activeKeys": 0,
-        "lastApiCallAt": null
+        "activeKeys": 1,
+        "lastApiCallAt": "2026-11-23T09:37:43.398Z"
+      },
+      "branding": {
+        "color": "#6b1214",
+        "accent": "#1f1f1f",
+        "logoAssetId": "01a207a7-8909-76b6-ab0f-2b73cf409416",
+        "logoUrl": "demo-asset:site-jcem.webp"
+      },
+      "createdAt": "2026-11-23T09:05:40.994Z",
+      "updatedAt": "2026-11-23T16:50:43.634Z"
+    },
+    {
+      "id": "01a1ea93-a59b-7124-abba-b69d3f0b0a3e",
+      "slug": "kapi",
+      "name": "Kapi Consult",
+      "defaultLocale": "fr",
+      "locales": ["fr"],
+      "allowedOrigins": ["http://localhost:5175"],
+      "routeBase": "/bons-plans",
+      "revalidateWebhookUrl": null,
+      "hasWebhookSecret": false,
+      "notificationEmails": [],
+      "autoPublishIngested": false,
+      "captchaRequired": false,
+      "connection": {
+        "activeKeys": 1,
+        "lastApiCallAt": "2026-11-23T09:12:50.463Z"
       },
       "branding": {
         "color": "#2e3192",
@@ -129,7 +189,143 @@
         "logoUrl": "demo-asset:site-kapi.webp"
       },
       "createdAt": "2026-11-17T17:35:07.162Z",
-      "updatedAt": "2026-11-20T08:57:23.864Z"
+      "updatedAt": "2026-11-23T16:50:40.177Z"
+    },
+    {
+      "id": "01a207a7-6654-7f08-8d37-fc31df251db7",
+      "slug": "oseor",
+      "name": "OSEOR",
+      "defaultLocale": "fr",
+      "locales": ["fr", "en", "pt"],
+      "allowedOrigins": [
+        "http://localhost:5173",
+        "http://localhost:5174",
+        "http://localhost:5176",
+        "http://localhost:5177",
+        "http://localhost:5178",
+        "http://localhost:5179",
+        "http://localhost:5180"
+      ],
+      "routeBase": "/bon-plan",
+      "revalidateWebhookUrl": null,
+      "hasWebhookSecret": false,
+      "notificationEmails": [],
+      "autoPublishIngested": false,
+      "captchaRequired": false,
+      "connection": {
+        "activeKeys": 1,
+        "lastApiCallAt": "2026-11-23T09:12:51.001Z"
+      },
+      "branding": {
+        "color": "#036eb1",
+        "accent": "#ae151e",
+        "logoAssetId": "01a207a7-802d-7557-9566-3be536f62a90",
+        "logoUrl": "demo-asset:site-oseor.webp"
+      },
+      "createdAt": "2026-11-23T09:05:40.948Z",
+      "updatedAt": "2026-11-23T16:50:42.873Z"
+    },
+    {
+      "id": "01a207a7-665f-76e8-94ed-baeca43672bd",
+      "slug": "pgs",
+      "name": "PGS",
+      "defaultLocale": "fr",
+      "locales": ["fr"],
+      "allowedOrigins": [
+        "http://localhost:5173",
+        "http://localhost:5174",
+        "http://localhost:5176",
+        "http://localhost:5177",
+        "http://localhost:5178",
+        "http://localhost:5179",
+        "http://localhost:5180"
+      ],
+      "routeBase": "/bon-plan",
+      "revalidateWebhookUrl": null,
+      "hasWebhookSecret": false,
+      "notificationEmails": [],
+      "autoPublishIngested": false,
+      "captchaRequired": false,
+      "connection": {
+        "activeKeys": 1,
+        "lastApiCallAt": "2026-11-23T10:29:12.587Z"
+      },
+      "branding": {
+        "color": "#ff7a1a",
+        "accent": "#131317",
+        "logoAssetId": "01a207a7-8115-7390-9b39-f0a6f5b27fdf",
+        "logoUrl": "demo-asset:site-pgs.webp"
+      },
+      "createdAt": "2026-11-23T09:05:40.959Z",
+      "updatedAt": "2026-11-23T16:50:42.948Z"
+    },
+    {
+      "id": "01a207a7-6665-790d-861f-639468746f17",
+      "slug": "pls",
+      "name": "PLS",
+      "defaultLocale": "fr",
+      "locales": ["fr"],
+      "allowedOrigins": [
+        "http://localhost:5173",
+        "http://localhost:5174",
+        "http://localhost:5176",
+        "http://localhost:5177",
+        "http://localhost:5178",
+        "http://localhost:5179",
+        "http://localhost:5180"
+      ],
+      "routeBase": "/#/bon-plan",
+      "revalidateWebhookUrl": null,
+      "hasWebhookSecret": false,
+      "notificationEmails": [],
+      "autoPublishIngested": false,
+      "captchaRequired": false,
+      "connection": {
+        "activeKeys": 1,
+        "lastApiCallAt": "2026-11-23T09:37:37.995Z"
+      },
+      "branding": {
+        "color": "#0000f7",
+        "accent": "#0b1020",
+        "logoAssetId": "01a207a7-81c2-7e16-9947-4203663e221c",
+        "logoUrl": "demo-asset:site-pls.webp"
+      },
+      "createdAt": "2026-11-23T09:05:40.965Z",
+      "updatedAt": "2026-11-23T16:50:42.996Z"
+    },
+    {
+      "id": "01a207a7-6671-7de4-8da1-a60cbdb49653",
+      "slug": "trfs",
+      "name": "TRFS",
+      "defaultLocale": "fr",
+      "locales": ["fr"],
+      "allowedOrigins": [
+        "http://localhost:5173",
+        "http://localhost:5174",
+        "http://localhost:5176",
+        "http://localhost:5177",
+        "http://localhost:5178",
+        "http://localhost:5179",
+        "http://localhost:5180"
+      ],
+      "routeBase": "/bon-plan",
+      "revalidateWebhookUrl": null,
+      "hasWebhookSecret": false,
+      "notificationEmails": [],
+      "autoPublishIngested": false,
+      "captchaRequired": false,
+      "connection": {
+        "activeKeys": 1,
+        "lastApiCallAt": "2026-11-23T09:35:28.022Z"
+      },
+      "branding": {
+        "color": "#008000",
+        "accent": "#ff8c00",
+        "logoAssetId": "01a207a7-8228-734e-9ae3-6d2298ce08cf",
+        "logoUrl": "demo-asset:site-trfs.webp"
+      },
+      "createdAt": "2026-11-23T09:05:40.977Z",
+      "updatedAt": "2026-11-23T16:50:43.028Z"
     },
     {
       "id": "01a1ea93-a5c6-7b61-927c-527ac95517af",
@@ -137,7 +333,15 @@
       "name": "Zener",
       "defaultLocale": "fr",
       "locales": ["fr"],
-      "allowedOrigins": [],
+      "allowedOrigins": [
+        "http://localhost:5173",
+        "http://localhost:5174",
+        "http://localhost:5176",
+        "http://localhost:5177",
+        "http://localhost:5178",
+        "http://localhost:5179",
+        "http://localhost:5180"
+      ],
       "routeBase": "/bons-plans",
       "revalidateWebhookUrl": null,
       "hasWebhookSecret": false,
@@ -145,8 +349,8 @@
       "autoPublishIngested": false,
       "captchaRequired": false,
       "connection": {
-        "activeKeys": 0,
-        "lastApiCallAt": null
+        "activeKeys": 1,
+        "lastApiCallAt": "2026-11-23T09:37:38.985Z"
       },
       "branding": {
         "color": "#1b60ad",
@@ -155,7 +359,7 @@
         "logoUrl": "demo-asset:site-zener.webp"
       },
       "createdAt": "2026-11-17T17:35:07.206Z",
-      "updatedAt": "2026-11-20T08:57:25.226Z"
+      "updatedAt": "2026-11-23T16:50:41.336Z"
     }
   ],
   "sections": {
@@ -172,6 +376,20 @@
         "position": 0,
         "visible": true,
         "linkUrl": null
+      },
+      {
+        "id": "01a207df-4ffe-7b81-9237-2e456c679e22",
+        "siteId": "01a1ea93-a5cf-7cfc-a185-046dfa76104f",
+        "slug": "bons-plans",
+        "type": "promotions",
+        "titles": {
+          "en": "Deals",
+          "fr": "Bons plans",
+          "pt": "Boas ofertas"
+        },
+        "position": 0,
+        "visible": true,
+        "linkUrl": null
       }
     ],
     "01a1ea93-a5ce-7458-9982-95d74baf1f23": [
@@ -183,6 +401,20 @@
         "titles": {
           "en": "News",
           "fr": "Actualités"
+        },
+        "position": 0,
+        "visible": true,
+        "linkUrl": null
+      },
+      {
+        "id": "01a207df-4ff3-77d4-b0cb-095dc7603b0a",
+        "siteId": "01a1ea93-a5ce-7458-9982-95d74baf1f23",
+        "slug": "bons-plans",
+        "type": "promotions",
+        "titles": {
+          "en": "Deals",
+          "fr": "Bons plans",
+          "pt": "Boas ofertas"
         },
         "position": 0,
         "visible": true,
@@ -234,10 +466,106 @@
         "linkUrl": null
       }
     ],
+    "01a20951-109d-7fba-9a33-e97109a4feb1": [
+      {
+        "id": "01a20951-10a4-7e82-9372-aaeac8cea387",
+        "siteId": "01a20951-109d-7fba-9a33-e97109a4feb1",
+        "slug": "bons-plans",
+        "type": "promotions",
+        "titles": {
+          "en": "Deals",
+          "fr": "Bons plans",
+          "pt": "Boas ofertas"
+        },
+        "position": 0,
+        "visible": true,
+        "linkUrl": null
+      }
+    ],
+    "01a207a7-6682-7f59-96b5-5e4f7a871aa5": [
+      {
+        "id": "01a207a7-6686-740e-8493-cb760d64d16a",
+        "siteId": "01a207a7-6682-7f59-96b5-5e4f7a871aa5",
+        "slug": "bons-plans",
+        "type": "promotions",
+        "titles": {
+          "en": "Deals",
+          "fr": "Bons plans",
+          "pt": "Boas ofertas"
+        },
+        "position": 0,
+        "visible": true,
+        "linkUrl": null
+      }
+    ],
     "01a1ea93-a59b-7124-abba-b69d3f0b0a3e": [
       {
         "id": "01a1ea93-a5c0-7904-8c0e-3bad4cd8ddb2",
         "siteId": "01a1ea93-a59b-7124-abba-b69d3f0b0a3e",
+        "slug": "bons-plans",
+        "type": "promotions",
+        "titles": {
+          "en": "Deals",
+          "fr": "Bons plans",
+          "pt": "Boas ofertas"
+        },
+        "position": 0,
+        "visible": true,
+        "linkUrl": null
+      }
+    ],
+    "01a207a7-6654-7f08-8d37-fc31df251db7": [
+      {
+        "id": "01a207a7-665c-78e7-b58f-8fb6e6b319aa",
+        "siteId": "01a207a7-6654-7f08-8d37-fc31df251db7",
+        "slug": "bons-plans",
+        "type": "promotions",
+        "titles": {
+          "en": "Deals",
+          "fr": "Bons plans",
+          "pt": "Boas ofertas"
+        },
+        "position": 0,
+        "visible": true,
+        "linkUrl": null
+      }
+    ],
+    "01a207a7-665f-76e8-94ed-baeca43672bd": [
+      {
+        "id": "01a207a7-6663-76f2-a59e-12a3c8144715",
+        "siteId": "01a207a7-665f-76e8-94ed-baeca43672bd",
+        "slug": "bons-plans",
+        "type": "promotions",
+        "titles": {
+          "en": "Deals",
+          "fr": "Bons plans",
+          "pt": "Boas ofertas"
+        },
+        "position": 0,
+        "visible": true,
+        "linkUrl": null
+      }
+    ],
+    "01a207a7-6665-790d-861f-639468746f17": [
+      {
+        "id": "01a207a7-666f-7808-95dc-daab080e02ba",
+        "siteId": "01a207a7-6665-790d-861f-639468746f17",
+        "slug": "bons-plans",
+        "type": "promotions",
+        "titles": {
+          "en": "Deals",
+          "fr": "Bons plans",
+          "pt": "Boas ofertas"
+        },
+        "position": 0,
+        "visible": true,
+        "linkUrl": null
+      }
+    ],
+    "01a207a7-6671-7de4-8da1-a60cbdb49653": [
+      {
+        "id": "01a207a7-6680-7108-83a9-3fc63fc5d1af",
+        "siteId": "01a207a7-6671-7de4-8da1-a60cbdb49653",
         "slug": "bons-plans",
         "type": "promotions",
         "titles": {
@@ -286,31 +614,120 @@
             "type": "integer",
             "minimum": 1,
             "maximum": 100
+          },
+          "page": {
+            "title": "Mise en page",
+            "default": {},
+            "type": "object",
+            "properties": {
+              "showCounter": {
+                "default": true,
+                "type": "boolean"
+              },
+              "showZencardButton": {
+                "default": true,
+                "type": "boolean"
+              },
+              "showCards": {
+                "default": true,
+                "type": "boolean"
+              },
+              "columns": {
+                "default": 4,
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "const": 3
+                  },
+                  {
+                    "type": "number",
+                    "const": 4
+                  }
+                ]
+              },
+              "texts": {
+                "default": {},
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "object",
+                  "properties": {
+                    "heroEyebrow": {
+                      "type": "string",
+                      "maxLength": 60
+                    },
+                    "heroTitle": {
+                      "type": "string",
+                      "maxLength": 120
+                    },
+                    "heroText": {
+                      "type": "string",
+                      "maxLength": 300
+                    },
+                    "buttonLabel": {
+                      "type": "string",
+                      "maxLength": 60
+                    },
+                    "sectionEyebrow": {
+                      "type": "string",
+                      "maxLength": 60
+                    },
+                    "sectionTitle": {
+                      "type": "string",
+                      "maxLength": 120
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       },
       "sites": [
         {
           "siteId": "01a1ea93-a5cf-7cfc-a185-046dfa76104f",
-          "enabled": false,
+          "enabled": true,
           "settings": {
-            "maxPerPage": 24
+            "maxPerPage": 24,
+            "page": {
+              "showCounter": true,
+              "showZencardButton": true,
+              "showCards": true,
+              "columns": 4,
+              "texts": {}
+            }
           },
-          "enabledAt": null
+          "enabledAt": "2026-11-23T10:06:45.243Z"
         },
         {
           "siteId": "01a1ea93-a5ce-7458-9982-95d74baf1f23",
-          "enabled": false,
+          "enabled": true,
           "settings": {
-            "maxPerPage": 24
+            "maxPerPage": 24,
+            "page": {
+              "showCounter": true,
+              "showZencardButton": true,
+              "showCards": true,
+              "columns": 4,
+              "texts": {}
+            }
           },
-          "enabledAt": null
+          "enabledAt": "2026-11-23T10:06:45.232Z"
         },
         {
           "siteId": "01a1ea93-a5ca-7a61-9c4e-c35a57bd9281",
           "enabled": true,
           "settings": {
-            "maxPerPage": 24
+            "maxPerPage": 24,
+            "page": {
+              "showCounter": true,
+              "showZencardButton": true,
+              "showCards": true,
+              "columns": 4,
+              "texts": {}
+            }
           },
           "enabledAt": "2026-11-17T17:35:07.211Z"
         },
@@ -318,23 +735,134 @@
           "siteId": "01a1ea93-a5c2-7ba4-bcd9-df7c02d7f677",
           "enabled": true,
           "settings": {
-            "maxPerPage": 24
+            "maxPerPage": 24,
+            "page": {
+              "showCounter": true,
+              "showZencardButton": true,
+              "showCards": true,
+              "columns": 4,
+              "texts": {}
+            }
           },
           "enabledAt": "2026-11-17T17:35:07.203Z"
+        },
+        {
+          "siteId": "01a20951-109d-7fba-9a33-e97109a4feb1",
+          "enabled": true,
+          "settings": {
+            "maxPerPage": 24,
+            "page": {
+              "showCounter": true,
+              "showZencardButton": true,
+              "showCards": true,
+              "columns": 4,
+              "texts": {}
+            }
+          },
+          "enabledAt": "2026-11-23T16:50:37.343Z"
+        },
+        {
+          "siteId": "01a207a7-6682-7f59-96b5-5e4f7a871aa5",
+          "enabled": true,
+          "settings": {
+            "maxPerPage": 24,
+            "page": {
+              "showCounter": true,
+              "showZencardButton": true,
+              "showCards": true,
+              "columns": 4,
+              "texts": {}
+            }
+          },
+          "enabledAt": "2026-11-23T09:05:40.996Z"
         },
         {
           "siteId": "01a1ea93-a59b-7124-abba-b69d3f0b0a3e",
           "enabled": true,
           "settings": {
-            "maxPerPage": 24
+            "maxPerPage": 24,
+            "page": {
+              "showCounter": true,
+              "showZencardButton": true,
+              "showCards": true,
+              "columns": 4,
+              "texts": {}
+            }
           },
           "enabledAt": "2026-11-17T17:35:07.196Z"
+        },
+        {
+          "siteId": "01a207a7-6654-7f08-8d37-fc31df251db7",
+          "enabled": true,
+          "settings": {
+            "maxPerPage": 24,
+            "page": {
+              "showCounter": true,
+              "showZencardButton": true,
+              "showCards": true,
+              "columns": 4,
+              "texts": {}
+            }
+          },
+          "enabledAt": "2026-11-23T09:05:40.952Z"
+        },
+        {
+          "siteId": "01a207a7-665f-76e8-94ed-baeca43672bd",
+          "enabled": true,
+          "settings": {
+            "maxPerPage": 24,
+            "page": {
+              "showCounter": true,
+              "showZencardButton": true,
+              "showCards": true,
+              "columns": 4,
+              "texts": {}
+            }
+          },
+          "enabledAt": "2026-11-23T09:05:40.961Z"
+        },
+        {
+          "siteId": "01a207a7-6665-790d-861f-639468746f17",
+          "enabled": true,
+          "settings": {
+            "maxPerPage": 24,
+            "page": {
+              "showCounter": true,
+              "showZencardButton": true,
+              "showCards": true,
+              "columns": 4,
+              "texts": {}
+            }
+          },
+          "enabledAt": "2026-11-23T09:05:40.973Z"
+        },
+        {
+          "siteId": "01a207a7-6671-7de4-8da1-a60cbdb49653",
+          "enabled": true,
+          "settings": {
+            "maxPerPage": 24,
+            "page": {
+              "showCounter": true,
+              "showZencardButton": true,
+              "showCards": true,
+              "columns": 4,
+              "texts": {}
+            }
+          },
+          "enabledAt": "2026-11-23T09:05:40.981Z"
         },
         {
           "siteId": "01a1ea93-a5c6-7b61-927c-527ac95517af",
           "enabled": true,
           "settings": {
-            "maxPerPage": 24
+            "maxPerPage": 24,
+            "page": {
+              "showCounter": true,
+              "showZencardButton": true,
+              "showCards": true,
+              "columns": 4,
+              "texts": {}
+            }
           },
           "enabledAt": "2026-11-17T17:35:07.207Z"
         }
@@ -361,19 +889,19 @@
       "sites": [
         {
           "siteId": "01a1ea93-a5cf-7cfc-a185-046dfa76104f",
-          "enabled": true,
+          "enabled": false,
           "settings": {
             "showAuthor": true
           },
-          "enabledAt": "2026-11-18T08:57:00.107Z"
+          "enabledAt": null
         },
         {
           "siteId": "01a1ea93-a5ce-7458-9982-95d74baf1f23",
-          "enabled": true,
+          "enabled": false,
           "settings": {
             "showAuthor": true
           },
-          "enabledAt": "2026-11-18T08:57:00.099Z"
+          "enabledAt": null
         },
         {
           "siteId": "01a1ea93-a5ca-7a61-9c4e-c35a57bd9281",
@@ -392,7 +920,55 @@
           "enabledAt": null
         },
         {
+          "siteId": "01a20951-109d-7fba-9a33-e97109a4feb1",
+          "enabled": false,
+          "settings": {
+            "showAuthor": true
+          },
+          "enabledAt": null
+        },
+        {
+          "siteId": "01a207a7-6682-7f59-96b5-5e4f7a871aa5",
+          "enabled": false,
+          "settings": {
+            "showAuthor": true
+          },
+          "enabledAt": null
+        },
+        {
           "siteId": "01a1ea93-a59b-7124-abba-b69d3f0b0a3e",
+          "enabled": false,
+          "settings": {
+            "showAuthor": true
+          },
+          "enabledAt": null
+        },
+        {
+          "siteId": "01a207a7-6654-7f08-8d37-fc31df251db7",
+          "enabled": false,
+          "settings": {
+            "showAuthor": true
+          },
+          "enabledAt": null
+        },
+        {
+          "siteId": "01a207a7-665f-76e8-94ed-baeca43672bd",
+          "enabled": false,
+          "settings": {
+            "showAuthor": true
+          },
+          "enabledAt": null
+        },
+        {
+          "siteId": "01a207a7-6665-790d-861f-639468746f17",
+          "enabled": false,
+          "settings": {
+            "showAuthor": true
+          },
+          "enabledAt": null
+        },
+        {
+          "siteId": "01a207a7-6671-7de4-8da1-a60cbdb49653",
           "enabled": false,
           "settings": {
             "showAuthor": true
@@ -411,6 +987,128 @@
     }
   ],
   "promotions": [
+    {
+      "id": "01a1ede0-1db8-7835-9000-a18361897d02",
+      "status": "published",
+      "publishAt": "2026-11-18T08:57:30.293Z",
+      "unpublishAt": null,
+      "source": "admin",
+      "kind": "card",
+      "icon": "graduation-cap",
+      "featured": false,
+      "ctaUrl": "https://kapiconsult.tg/articles/formation-gratuite-maitrisez-excel-pour-les-rh-69b2408f8940d",
+      "imageAssetId": null,
+      "image": null,
+      "translations": [
+        {
+          "locale": "fr",
+          "title": "Formation Gratuite : Maîtrisez Excel pour les RH",
+          "slug": "formation-gratuite-maitrisez-excel-pour-les-rh",
+          "excerpt": "Diwa Industries vous offre un accès gratuit à sa formation en ligne « Excel pour les professionnels RH » pour tout abonnement...",
+          "bodyMd": "Diwa Industries vous offre un accès gratuit à sa formation en ligne « Excel pour les professionnels RH » pour tout abonnement...",
+          "ctaLabel": "Voir le détail",
+          "badge": "Bon Plan",
+          "bodyHtml": "<p>Diwa Industries vous offre un accès gratuit à sa formation en ligne « Excel pour les professionnels RH » pour tout abonnement…</p>"
+        },
+        {
+          "locale": "en",
+          "title": "Free training: master Excel for HR",
+          "slug": "free-training-master-excel-for-hr",
+          "excerpt": "Diwa Industries is offering free access to its online course “Excel for HR professionals” with any subscription...",
+          "bodyMd": "Diwa Industries is offering free access to its online course “Excel for HR professionals” with any subscription...",
+          "ctaLabel": "See details",
+          "badge": "Good Deal",
+          "bodyHtml": "<p>Diwa Industries is offering free access to its online course “Excel for HR professionals” with any subscription…</p>"
+        },
+        {
+          "locale": "pt",
+          "title": "Formação gratuita: domine o Excel para RH",
+          "slug": "formacao-gratuita-domine-o-excel-para-rh",
+          "excerpt": "A Diwa Industries oferece acesso gratuito à sua formação online «Excel para profissionais de RH» com qualquer subscrição...",
+          "bodyMd": "A Diwa Industries oferece acesso gratuito à sua formação online «Excel para profissionais de RH» com qualquer subscrição...",
+          "ctaLabel": "Ver detalhes",
+          "badge": "Promoção",
+          "bodyHtml": "<p>A Diwa Industries oferece acesso gratuito à sua formação online «Excel para profissionais de RH» com qualquer subscrição…</p>"
+        }
+      ],
+      "placements": [
+        {
+          "siteId": "01a1ea93-a5c2-7ba4-bcd9-df7c02d7f677",
+          "sectionId": "01a1ea93-a5c5-74a9-9c02-b6f77be8e6b8",
+          "position": 0,
+          "pinned": false
+        },
+        {
+          "siteId": "01a1ea93-a5c6-7b61-927c-527ac95517af",
+          "sectionId": "01a1ea93-a5c9-739f-b1e5-18ba482ecb8b",
+          "position": 90,
+          "pinned": false
+        },
+        {
+          "siteId": "01a1ea93-a5ca-7a61-9c4e-c35a57bd9281",
+          "sectionId": "01a1ea93-a5cd-7004-a2a7-44d77dfe357d",
+          "position": 90,
+          "pinned": false
+        },
+        {
+          "siteId": "01a1ea93-a59b-7124-abba-b69d3f0b0a3e",
+          "sectionId": "01a1ea93-a5c0-7904-8c0e-3bad4cd8ddb2",
+          "position": 90,
+          "pinned": false
+        },
+        {
+          "siteId": "01a207a7-6654-7f08-8d37-fc31df251db7",
+          "sectionId": "01a207a7-665c-78e7-b58f-8fb6e6b319aa",
+          "position": 90,
+          "pinned": false
+        },
+        {
+          "siteId": "01a207a7-665f-76e8-94ed-baeca43672bd",
+          "sectionId": "01a207a7-6663-76f2-a59e-12a3c8144715",
+          "position": 90,
+          "pinned": false
+        },
+        {
+          "siteId": "01a207a7-6665-790d-861f-639468746f17",
+          "sectionId": "01a207a7-666f-7808-95dc-daab080e02ba",
+          "position": 90,
+          "pinned": false
+        },
+        {
+          "siteId": "01a207a7-6671-7de4-8da1-a60cbdb49653",
+          "sectionId": "01a207a7-6680-7108-83a9-3fc63fc5d1af",
+          "position": 90,
+          "pinned": false
+        },
+        {
+          "siteId": "01a207a7-6682-7f59-96b5-5e4f7a871aa5",
+          "sectionId": "01a207a7-6686-740e-8493-cb760d64d16a",
+          "position": 90,
+          "pinned": false
+        },
+        {
+          "siteId": "01a1ea93-a5ce-7458-9982-95d74baf1f23",
+          "sectionId": "01a207df-4ff3-77d4-b0cb-095dc7603b0a",
+          "position": 90,
+          "pinned": false
+        },
+        {
+          "siteId": "01a1ea93-a5cf-7cfc-a185-046dfa76104f",
+          "sectionId": "01a207df-4ffe-7b81-9237-2e456c679e22",
+          "position": 90,
+          "pinned": false
+        },
+        {
+          "siteId": "01a20951-109d-7fba-9a33-e97109a4feb1",
+          "sectionId": "01a20951-10a4-7e82-9372-aaeac8cea387",
+          "position": 90,
+          "pinned": false
+        }
+      ],
+      "visible": true,
+      "createdAt": "2026-11-18T08:57:30.295Z",
+      "updatedAt": "2026-11-23T09:05:42.217Z"
+    },
     {
       "id": "01a1ede0-2391-7fa0-a6f3-c1304928a1ae",
       "status": "published",
@@ -598,62 +1296,6 @@
       "updatedAt": "2026-11-18T08:57:31.503Z"
     },
     {
-      "id": "01a1ede0-1db8-7835-9000-a18361897d02",
-      "status": "published",
-      "publishAt": "2026-11-18T08:57:30.293Z",
-      "unpublishAt": null,
-      "source": "admin",
-      "kind": "card",
-      "icon": "graduation-cap",
-      "featured": false,
-      "ctaUrl": null,
-      "imageAssetId": null,
-      "image": null,
-      "translations": [
-        {
-          "locale": "fr",
-          "title": "Formation Gratuite : Maîtrisez Excel pour les RH",
-          "slug": "formation-gratuite-maitrisez-excel-pour-les-rh",
-          "excerpt": "Diwa Industries vous offre un accès gratuit à sa formation en ligne « Excel pour les professionnels RH » pour tout abonnement...",
-          "bodyMd": "Diwa Industries vous offre un accès gratuit à sa formation en ligne « Excel pour les professionnels RH » pour tout abonnement...",
-          "ctaLabel": "Voir le détail",
-          "badge": "Bon Plan",
-          "bodyHtml": "<p>Diwa Industries vous offre un accès gratuit à sa formation en ligne « Excel pour les professionnels RH » pour tout abonnement…</p>"
-        },
-        {
-          "locale": "en",
-          "title": "Free training: master Excel for HR",
-          "slug": "free-training-master-excel-for-hr",
-          "excerpt": "Diwa Industries is offering free access to its online course “Excel for HR professionals” with any subscription...",
-          "bodyMd": "Diwa Industries is offering free access to its online course “Excel for HR professionals” with any subscription...",
-          "ctaLabel": "See details",
-          "badge": "Good Deal",
-          "bodyHtml": "<p>Diwa Industries is offering free access to its online course “Excel for HR professionals” with any subscription…</p>"
-        },
-        {
-          "locale": "pt",
-          "title": "Formação gratuita: domine o Excel para RH",
-          "slug": "formacao-gratuita-domine-o-excel-para-rh",
-          "excerpt": "A Diwa Industries oferece acesso gratuito à sua formação online «Excel para profissionais de RH» com qualquer subscrição...",
-          "bodyMd": "A Diwa Industries oferece acesso gratuito à sua formação online «Excel para profissionais de RH» com qualquer subscrição...",
-          "ctaLabel": "Ver detalhes",
-          "badge": "Promoção",
-          "bodyHtml": "<p>A Diwa Industries oferece acesso gratuito à sua formação online «Excel para profissionais de RH» com qualquer subscrição…</p>"
-        }
-      ],
-      "placements": [
-        {
-          "siteId": "01a1ea93-a5c2-7ba4-bcd9-df7c02d7f677",
-          "sectionId": "01a1ea93-a5c5-74a9-9c02-b6f77be8e6b8",
-          "position": 0,
-          "pinned": false
-        }
-      ],
-      "visible": true,
-      "createdAt": "2026-11-18T08:57:30.295Z",
-      "updatedAt": "2026-11-18T08:57:30.295Z"
-    },
-    {
       "id": "01a1ede0-1db0-7b94-8c7e-750d980fa79f",
       "status": "published",
       "publishAt": "2026-11-18T08:57:30.285Z",
@@ -771,6 +1413,54 @@
           "sectionId": "01a1ea93-a5c0-7904-8c0e-3bad4cd8ddb2",
           "position": 80,
           "pinned": false
+        },
+        {
+          "siteId": "01a207a7-6654-7f08-8d37-fc31df251db7",
+          "sectionId": "01a207a7-665c-78e7-b58f-8fb6e6b319aa",
+          "position": 80,
+          "pinned": false
+        },
+        {
+          "siteId": "01a207a7-665f-76e8-94ed-baeca43672bd",
+          "sectionId": "01a207a7-6663-76f2-a59e-12a3c8144715",
+          "position": 80,
+          "pinned": false
+        },
+        {
+          "siteId": "01a207a7-6665-790d-861f-639468746f17",
+          "sectionId": "01a207a7-666f-7808-95dc-daab080e02ba",
+          "position": 80,
+          "pinned": false
+        },
+        {
+          "siteId": "01a207a7-6671-7de4-8da1-a60cbdb49653",
+          "sectionId": "01a207a7-6680-7108-83a9-3fc63fc5d1af",
+          "position": 80,
+          "pinned": false
+        },
+        {
+          "siteId": "01a207a7-6682-7f59-96b5-5e4f7a871aa5",
+          "sectionId": "01a207a7-6686-740e-8493-cb760d64d16a",
+          "position": 80,
+          "pinned": false
+        },
+        {
+          "siteId": "01a1ea93-a5ce-7458-9982-95d74baf1f23",
+          "sectionId": "01a207df-4ff3-77d4-b0cb-095dc7603b0a",
+          "position": 80,
+          "pinned": false
+        },
+        {
+          "siteId": "01a1ea93-a5cf-7cfc-a185-046dfa76104f",
+          "sectionId": "01a207df-4ffe-7b81-9237-2e456c679e22",
+          "position": 80,
+          "pinned": false
+        },
+        {
+          "siteId": "01a20951-109d-7fba-9a33-e97109a4feb1",
+          "sectionId": "01a20951-10a4-7e82-9372-aaeac8cea387",
+          "position": 80,
+          "pinned": false
         }
       ],
       "visible": true,
@@ -881,6 +1571,54 @@
         {
           "siteId": "01a1ea93-a59b-7124-abba-b69d3f0b0a3e",
           "sectionId": "01a1ea93-a5c0-7904-8c0e-3bad4cd8ddb2",
+          "position": 70,
+          "pinned": false
+        },
+        {
+          "siteId": "01a207a7-6654-7f08-8d37-fc31df251db7",
+          "sectionId": "01a207a7-665c-78e7-b58f-8fb6e6b319aa",
+          "position": 70,
+          "pinned": false
+        },
+        {
+          "siteId": "01a207a7-665f-76e8-94ed-baeca43672bd",
+          "sectionId": "01a207a7-6663-76f2-a59e-12a3c8144715",
+          "position": 70,
+          "pinned": false
+        },
+        {
+          "siteId": "01a207a7-6665-790d-861f-639468746f17",
+          "sectionId": "01a207a7-666f-7808-95dc-daab080e02ba",
+          "position": 70,
+          "pinned": false
+        },
+        {
+          "siteId": "01a207a7-6671-7de4-8da1-a60cbdb49653",
+          "sectionId": "01a207a7-6680-7108-83a9-3fc63fc5d1af",
+          "position": 70,
+          "pinned": false
+        },
+        {
+          "siteId": "01a207a7-6682-7f59-96b5-5e4f7a871aa5",
+          "sectionId": "01a207a7-6686-740e-8493-cb760d64d16a",
+          "position": 70,
+          "pinned": false
+        },
+        {
+          "siteId": "01a1ea93-a5ce-7458-9982-95d74baf1f23",
+          "sectionId": "01a207df-4ff3-77d4-b0cb-095dc7603b0a",
+          "position": 70,
+          "pinned": false
+        },
+        {
+          "siteId": "01a1ea93-a5cf-7cfc-a185-046dfa76104f",
+          "sectionId": "01a207df-4ffe-7b81-9237-2e456c679e22",
+          "position": 70,
+          "pinned": false
+        },
+        {
+          "siteId": "01a20951-109d-7fba-9a33-e97109a4feb1",
+          "sectionId": "01a20951-10a4-7e82-9372-aaeac8cea387",
           "position": 70,
           "pinned": false
         }
@@ -995,6 +1733,54 @@
           "sectionId": "01a1ea93-a5c0-7904-8c0e-3bad4cd8ddb2",
           "position": 60,
           "pinned": false
+        },
+        {
+          "siteId": "01a207a7-6654-7f08-8d37-fc31df251db7",
+          "sectionId": "01a207a7-665c-78e7-b58f-8fb6e6b319aa",
+          "position": 60,
+          "pinned": false
+        },
+        {
+          "siteId": "01a207a7-665f-76e8-94ed-baeca43672bd",
+          "sectionId": "01a207a7-6663-76f2-a59e-12a3c8144715",
+          "position": 60,
+          "pinned": false
+        },
+        {
+          "siteId": "01a207a7-6665-790d-861f-639468746f17",
+          "sectionId": "01a207a7-666f-7808-95dc-daab080e02ba",
+          "position": 60,
+          "pinned": false
+        },
+        {
+          "siteId": "01a207a7-6671-7de4-8da1-a60cbdb49653",
+          "sectionId": "01a207a7-6680-7108-83a9-3fc63fc5d1af",
+          "position": 60,
+          "pinned": false
+        },
+        {
+          "siteId": "01a207a7-6682-7f59-96b5-5e4f7a871aa5",
+          "sectionId": "01a207a7-6686-740e-8493-cb760d64d16a",
+          "position": 60,
+          "pinned": false
+        },
+        {
+          "siteId": "01a1ea93-a5ce-7458-9982-95d74baf1f23",
+          "sectionId": "01a207df-4ff3-77d4-b0cb-095dc7603b0a",
+          "position": 60,
+          "pinned": false
+        },
+        {
+          "siteId": "01a1ea93-a5cf-7cfc-a185-046dfa76104f",
+          "sectionId": "01a207df-4ffe-7b81-9237-2e456c679e22",
+          "position": 60,
+          "pinned": false
+        },
+        {
+          "siteId": "01a20951-109d-7fba-9a33-e97109a4feb1",
+          "sectionId": "01a20951-10a4-7e82-9372-aaeac8cea387",
+          "position": 60,
+          "pinned": false
         }
       ],
       "visible": true,
@@ -1105,6 +1891,54 @@
         {
           "siteId": "01a1ea93-a59b-7124-abba-b69d3f0b0a3e",
           "sectionId": "01a1ea93-a5c0-7904-8c0e-3bad4cd8ddb2",
+          "position": 50,
+          "pinned": false
+        },
+        {
+          "siteId": "01a207a7-6654-7f08-8d37-fc31df251db7",
+          "sectionId": "01a207a7-665c-78e7-b58f-8fb6e6b319aa",
+          "position": 50,
+          "pinned": false
+        },
+        {
+          "siteId": "01a207a7-665f-76e8-94ed-baeca43672bd",
+          "sectionId": "01a207a7-6663-76f2-a59e-12a3c8144715",
+          "position": 50,
+          "pinned": false
+        },
+        {
+          "siteId": "01a207a7-6665-790d-861f-639468746f17",
+          "sectionId": "01a207a7-666f-7808-95dc-daab080e02ba",
+          "position": 50,
+          "pinned": false
+        },
+        {
+          "siteId": "01a207a7-6671-7de4-8da1-a60cbdb49653",
+          "sectionId": "01a207a7-6680-7108-83a9-3fc63fc5d1af",
+          "position": 50,
+          "pinned": false
+        },
+        {
+          "siteId": "01a207a7-6682-7f59-96b5-5e4f7a871aa5",
+          "sectionId": "01a207a7-6686-740e-8493-cb760d64d16a",
+          "position": 50,
+          "pinned": false
+        },
+        {
+          "siteId": "01a1ea93-a5ce-7458-9982-95d74baf1f23",
+          "sectionId": "01a207df-4ff3-77d4-b0cb-095dc7603b0a",
+          "position": 50,
+          "pinned": false
+        },
+        {
+          "siteId": "01a1ea93-a5cf-7cfc-a185-046dfa76104f",
+          "sectionId": "01a207df-4ffe-7b81-9237-2e456c679e22",
+          "position": 50,
+          "pinned": false
+        },
+        {
+          "siteId": "01a20951-109d-7fba-9a33-e97109a4feb1",
+          "sectionId": "01a20951-10a4-7e82-9372-aaeac8cea387",
           "position": 50,
           "pinned": false
         }
@@ -1219,6 +2053,54 @@
           "sectionId": "01a1ea93-a5c0-7904-8c0e-3bad4cd8ddb2",
           "position": 40,
           "pinned": false
+        },
+        {
+          "siteId": "01a207a7-6654-7f08-8d37-fc31df251db7",
+          "sectionId": "01a207a7-665c-78e7-b58f-8fb6e6b319aa",
+          "position": 40,
+          "pinned": false
+        },
+        {
+          "siteId": "01a207a7-665f-76e8-94ed-baeca43672bd",
+          "sectionId": "01a207a7-6663-76f2-a59e-12a3c8144715",
+          "position": 40,
+          "pinned": false
+        },
+        {
+          "siteId": "01a207a7-6665-790d-861f-639468746f17",
+          "sectionId": "01a207a7-666f-7808-95dc-daab080e02ba",
+          "position": 40,
+          "pinned": false
+        },
+        {
+          "siteId": "01a207a7-6671-7de4-8da1-a60cbdb49653",
+          "sectionId": "01a207a7-6680-7108-83a9-3fc63fc5d1af",
+          "position": 40,
+          "pinned": false
+        },
+        {
+          "siteId": "01a207a7-6682-7f59-96b5-5e4f7a871aa5",
+          "sectionId": "01a207a7-6686-740e-8493-cb760d64d16a",
+          "position": 40,
+          "pinned": false
+        },
+        {
+          "siteId": "01a1ea93-a5ce-7458-9982-95d74baf1f23",
+          "sectionId": "01a207df-4ff3-77d4-b0cb-095dc7603b0a",
+          "position": 40,
+          "pinned": false
+        },
+        {
+          "siteId": "01a1ea93-a5cf-7cfc-a185-046dfa76104f",
+          "sectionId": "01a207df-4ffe-7b81-9237-2e456c679e22",
+          "position": 40,
+          "pinned": false
+        },
+        {
+          "siteId": "01a20951-109d-7fba-9a33-e97109a4feb1",
+          "sectionId": "01a20951-10a4-7e82-9372-aaeac8cea387",
+          "position": 40,
+          "pinned": false
         }
       ],
       "visible": true,
@@ -1331,6 +2213,54 @@
           "sectionId": "01a1ea93-a5c0-7904-8c0e-3bad4cd8ddb2",
           "position": 30,
           "pinned": false
+        },
+        {
+          "siteId": "01a207a7-6654-7f08-8d37-fc31df251db7",
+          "sectionId": "01a207a7-665c-78e7-b58f-8fb6e6b319aa",
+          "position": 30,
+          "pinned": false
+        },
+        {
+          "siteId": "01a207a7-665f-76e8-94ed-baeca43672bd",
+          "sectionId": "01a207a7-6663-76f2-a59e-12a3c8144715",
+          "position": 30,
+          "pinned": false
+        },
+        {
+          "siteId": "01a207a7-6665-790d-861f-639468746f17",
+          "sectionId": "01a207a7-666f-7808-95dc-daab080e02ba",
+          "position": 30,
+          "pinned": false
+        },
+        {
+          "siteId": "01a207a7-6671-7de4-8da1-a60cbdb49653",
+          "sectionId": "01a207a7-6680-7108-83a9-3fc63fc5d1af",
+          "position": 30,
+          "pinned": false
+        },
+        {
+          "siteId": "01a207a7-6682-7f59-96b5-5e4f7a871aa5",
+          "sectionId": "01a207a7-6686-740e-8493-cb760d64d16a",
+          "position": 30,
+          "pinned": false
+        },
+        {
+          "siteId": "01a1ea93-a5ce-7458-9982-95d74baf1f23",
+          "sectionId": "01a207df-4ff3-77d4-b0cb-095dc7603b0a",
+          "position": 30,
+          "pinned": false
+        },
+        {
+          "siteId": "01a1ea93-a5cf-7cfc-a185-046dfa76104f",
+          "sectionId": "01a207df-4ffe-7b81-9237-2e456c679e22",
+          "position": 30,
+          "pinned": false
+        },
+        {
+          "siteId": "01a20951-109d-7fba-9a33-e97109a4feb1",
+          "sectionId": "01a20951-10a4-7e82-9372-aaeac8cea387",
+          "position": 30,
+          "pinned": false
         }
       ],
       "visible": true,
@@ -1441,6 +2371,54 @@
         {
           "siteId": "01a1ea93-a59b-7124-abba-b69d3f0b0a3e",
           "sectionId": "01a1ea93-a5c0-7904-8c0e-3bad4cd8ddb2",
+          "position": 20,
+          "pinned": false
+        },
+        {
+          "siteId": "01a207a7-6654-7f08-8d37-fc31df251db7",
+          "sectionId": "01a207a7-665c-78e7-b58f-8fb6e6b319aa",
+          "position": 20,
+          "pinned": false
+        },
+        {
+          "siteId": "01a207a7-665f-76e8-94ed-baeca43672bd",
+          "sectionId": "01a207a7-6663-76f2-a59e-12a3c8144715",
+          "position": 20,
+          "pinned": false
+        },
+        {
+          "siteId": "01a207a7-6665-790d-861f-639468746f17",
+          "sectionId": "01a207a7-666f-7808-95dc-daab080e02ba",
+          "position": 20,
+          "pinned": false
+        },
+        {
+          "siteId": "01a207a7-6671-7de4-8da1-a60cbdb49653",
+          "sectionId": "01a207a7-6680-7108-83a9-3fc63fc5d1af",
+          "position": 20,
+          "pinned": false
+        },
+        {
+          "siteId": "01a207a7-6682-7f59-96b5-5e4f7a871aa5",
+          "sectionId": "01a207a7-6686-740e-8493-cb760d64d16a",
+          "position": 20,
+          "pinned": false
+        },
+        {
+          "siteId": "01a1ea93-a5ce-7458-9982-95d74baf1f23",
+          "sectionId": "01a207df-4ff3-77d4-b0cb-095dc7603b0a",
+          "position": 20,
+          "pinned": false
+        },
+        {
+          "siteId": "01a1ea93-a5cf-7cfc-a185-046dfa76104f",
+          "sectionId": "01a207df-4ffe-7b81-9237-2e456c679e22",
+          "position": 20,
+          "pinned": false
+        },
+        {
+          "siteId": "01a20951-109d-7fba-9a33-e97109a4feb1",
+          "sectionId": "01a20951-10a4-7e82-9372-aaeac8cea387",
           "position": 20,
           "pinned": false
         }
@@ -1565,6 +2543,54 @@
         {
           "siteId": "01a1ea93-a59b-7124-abba-b69d3f0b0a3e",
           "sectionId": "01a1ea93-a5c0-7904-8c0e-3bad4cd8ddb2",
+          "position": 10,
+          "pinned": false
+        },
+        {
+          "siteId": "01a207a7-6654-7f08-8d37-fc31df251db7",
+          "sectionId": "01a207a7-665c-78e7-b58f-8fb6e6b319aa",
+          "position": 10,
+          "pinned": false
+        },
+        {
+          "siteId": "01a207a7-665f-76e8-94ed-baeca43672bd",
+          "sectionId": "01a207a7-6663-76f2-a59e-12a3c8144715",
+          "position": 10,
+          "pinned": false
+        },
+        {
+          "siteId": "01a207a7-6665-790d-861f-639468746f17",
+          "sectionId": "01a207a7-666f-7808-95dc-daab080e02ba",
+          "position": 10,
+          "pinned": false
+        },
+        {
+          "siteId": "01a207a7-6671-7de4-8da1-a60cbdb49653",
+          "sectionId": "01a207a7-6680-7108-83a9-3fc63fc5d1af",
+          "position": 10,
+          "pinned": false
+        },
+        {
+          "siteId": "01a207a7-6682-7f59-96b5-5e4f7a871aa5",
+          "sectionId": "01a207a7-6686-740e-8493-cb760d64d16a",
+          "position": 10,
+          "pinned": false
+        },
+        {
+          "siteId": "01a1ea93-a5ce-7458-9982-95d74baf1f23",
+          "sectionId": "01a207df-4ff3-77d4-b0cb-095dc7603b0a",
+          "position": 10,
+          "pinned": false
+        },
+        {
+          "siteId": "01a1ea93-a5cf-7cfc-a185-046dfa76104f",
+          "sectionId": "01a207df-4ffe-7b81-9237-2e456c679e22",
+          "position": 10,
+          "pinned": false
+        },
+        {
+          "siteId": "01a20951-109d-7fba-9a33-e97109a4feb1",
+          "sectionId": "01a20951-10a4-7e82-9372-aaeac8cea387",
           "position": 10,
           "pinned": false
         }
@@ -1696,13 +2722,99 @@
       "name": "Super admin",
       "role": "super_admin",
       "siteIds": [],
-      "totpEnabled": true,
+      "totpEnabled": false,
       "disabled": false,
-      "lastLoginAt": "2026-11-20T09:01:50.613Z",
+      "lastLoginAt": "2026-11-24T08:53:22.461Z",
       "createdAt": "2026-11-17T17:35:07.235Z"
     }
   ],
   "audit": [
+    {
+      "id": "01a20cc2-7dad-7ab2-b766-d4d66d7362c5",
+      "at": "2026-11-24T08:53:22.477Z",
+      "actorUserId": "01a1ea93-a5e3-7a03-9628-5813336d045d",
+      "actorEmail": "admin@bonplan.local",
+      "actorKeyId": null,
+      "action": "auth.login",
+      "targetType": "user",
+      "targetId": "01a1ea93-a5e3-7a03-9628-5813336d045d",
+      "siteId": null,
+      "details": {}
+    },
+    {
+      "id": "01a207f5-20f2-71bf-8970-7af598452793",
+      "at": "2026-11-23T10:30:34.993Z",
+      "actorUserId": "01a1ea93-a5e3-7a03-9628-5813336d045d",
+      "actorEmail": "admin@bonplan.local",
+      "actorKeyId": null,
+      "action": "module.settings",
+      "targetType": "module",
+      "targetId": "promotions",
+      "siteId": "01a207a7-665f-76e8-94ed-baeca43672bd",
+      "details": {
+        "settings": {
+          "page": {
+            "texts": {},
+            "columns": 4,
+            "showCards": true,
+            "showCounter": true,
+            "showZencardButton": true
+          },
+          "maxPerPage": 24
+        }
+      }
+    },
+    {
+      "id": "01a207f3-933f-7ebe-8113-d8a8bc2eeb8f",
+      "at": "2026-11-23T10:28:53.183Z",
+      "actorUserId": "01a1ea93-a5e3-7a03-9628-5813336d045d",
+      "actorEmail": "admin@bonplan.local",
+      "actorKeyId": null,
+      "action": "module.settings",
+      "targetType": "module",
+      "targetId": "promotions",
+      "siteId": "01a207a7-665f-76e8-94ed-baeca43672bd",
+      "details": {
+        "settings": {
+          "page": {
+            "texts": {
+              "fr": {
+                "heroTitle": "Les offres PGS du mois"
+              }
+            },
+            "columns": 3,
+            "showCards": true,
+            "showCounter": false,
+            "showZencardButton": true
+          },
+          "maxPerPage": 24
+        }
+      }
+    },
+    {
+      "id": "01a207d6-fb62-7978-9afe-b170be7d8fa8",
+      "at": "2026-11-23T09:57:39.298Z",
+      "actorUserId": "01a1ea93-a5e3-7a03-9628-5813336d045d",
+      "actorEmail": "admin@bonplan.local",
+      "actorKeyId": null,
+      "action": "auth.login",
+      "targetType": "user",
+      "targetId": "01a1ea93-a5e3-7a03-9628-5813336d045d",
+      "siteId": null,
+      "details": {}
+    },
+    {
+      "id": "01a207d5-e330-7829-989c-ebf102899f87",
+      "at": "2026-11-23T09:56:27.568Z",
+      "actorUserId": "01a1ea93-a5e3-7a03-9628-5813336d045d",
+      "actorEmail": "admin@bonplan.local",
+      "actorKeyId": null,
+      "action": "auth.login",
+      "targetType": "user",
+      "targetId": "01a1ea93-a5e3-7a03-9628-5813336d045d",
+      "siteId": null,
+      "details": {}
+    },
     {
       "id": "01a1f830-ce9c-77e9-9cb6-458790ac3105",
       "at": "2026-11-20T09:01:50.620Z",

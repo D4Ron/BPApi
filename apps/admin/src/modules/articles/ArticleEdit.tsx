@@ -22,6 +22,7 @@ import {
   Step,
   useSitesAndSections,
 } from '../../content/shared.tsx';
+import { TranslateButton } from '../../content/translate.tsx';
 import { Badge, Button, ErrorBox, Field, Input, Loading, Textarea } from '../../ui.tsx';
 
 type Tr = { locale: string; title: string; slug?: string; excerpt: string | null; bodyMd: string | null };
@@ -171,6 +172,14 @@ function Editor({ id, article }: { id: string | null; article: Article | null })
               onAdd={(l) => setF({ ...f, translations: [...f.translations, emptyTr(l)] })}
               onRemove={(l) => setF({ ...f, translations: f.translations.filter((t) => t.locale !== l) })}
             />
+            {tr && (
+              <TranslateButton
+                items={f.translations}
+                target={tab}
+                fields={['title', 'excerpt', 'bodyMd']}
+                onFill={setTr}
+              />
+            )}
             {tr && (
               <div className="space-y-4">
                 <div>

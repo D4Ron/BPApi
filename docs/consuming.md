@@ -1,9 +1,19 @@
 # Consuming the Bon Plan API from a site
 
-Each site gets a **publishable key** (`pk_live_…`) from the admin: Sites → the site → Clés API.
-Publishable keys are read-only and safe in a browser. Calls from a browser must come from an
-origin listed in the site's "Origines autorisées"; server-side calls (Next.js server components,
-PHP) send no `Origin` and are accepted.
+Connecting a site takes two steps in the admin, Sites → the site → **Connexion du site**:
+
+1. **Authorise the website's address** (e.g. `https://www.diwa-industries.tg`). Calls from a browser must
+   come from an authorised address; server-side calls (Next.js server components, Django, PHP) send no
+   `Origin` and are accepted.
+2. **Generate the connection link** and paste it into the site's configuration as its only setting:
+   `BONPLAN_URL` (Next.js, Django, PHP) or `VITE_BONPLAN_URL` (React/Vite). It looks like
+   `https://<api>/v1/sites/<site>?key=pk_live_…`: the API address, the site, and its publishable key,
+   which is read-only and safe in a browser.
+
+The page's layout is also set in the admin (Sites → the site → **Page Bons Plans**): texts per
+language, the ZenCard button, the counter, the tip cards and 3 or 4 columns. It comes with every
+promotions list as `page`; a site applies it in its own design, and a text left empty (`null`) means
+"keep the site's own text".
 
 ## Endpoints (v1)
 
@@ -14,7 +24,7 @@ site's default language). Responses carry `ETag` and `Cache-Control: public, max
 | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
 | `GET /v1/sites/{site}`                                    | languages, `routeBase`, and `modules: { [key]: { enabled, publicSettings } }`                     |
 | `GET /v1/sites/{site}/sections`                           | visible sections in order: `{ slug, type, title, position, href, external }`                      |
-| `GET /v1/sites/{site}/promotions?section=&cursor=&limit=` | visible promotions, pinned first; `nextCursor` for the next page                                  |
+| `GET /v1/sites/{site}/promotions?section=&cursor=&limit=` | visible promotions, pinned first; `nextCursor` for the next page; `page` (the layout)             |
 | `GET /v1/sites/{site}/articles?section=&cursor=&limit=`   | visible articles (summaries, no body)                                                             |
 | `GET /v1/sites/{site}/articles/{slug}`                    | one article with `bodyMd` and sanitised `bodyHtml`; a slug from any of the site's languages works |
 
@@ -29,15 +39,14 @@ import { createBonPlanClient, withFallback } from '@kapi/bonplan-sdk';
 import localPromotions from '@/data/bons-plans.json'; // the current local data, kept during rollout
 
 export const bonplan = createBonPlanClient({
-  baseUrl: process.env.BONPLAN_API_URL!,
-  site: 'diwa',
-  key: process.env.BONPLAN_PUBLISHABLE_KEY!,
+  link: process.env.BONPLAN_URL!, // the connection link from the admin
   next: { revalidate: 3600 }, // webhooks revalidate sooner, see below
 });
 
 // The page must never break if the API is down (CLAUDE.md §7).
 export const getPromotions = (locale: string) =>
-  withFallback(() => bonplan.listPromotions({ locale }).then((r) => r.items), localPromotions);
+  withFallback(() => bonplan.listPromotions({ locale }), { items: localPromotions, page: null });
+// r.page: { showCounter, showZencardButton, showCards, columns, texts: { heroTitle, … } }
 ```
 
 Build the menu from the API's sections plus the site's own entries:
@@ -86,10 +95,14 @@ Wrap calls in `withFallback` so the page shows its empty state if the API is unr
 ## PHP (Zener back-office, KBS)
 
 ```php
-$res = Http::withHeaders(['X-BonPlan-Key' => config('services.bonplan.key')])
+// BONPLAN_URL = the connection link from the admin: https://<api>/v1/sites/zener?key=pk_live_…
+$link = parse_url(env('BONPLAN_URL'));
+parse_str($link['query'] ?? '', $q);
+$res = Http::withHeaders(['X-BonPlan-Key' => $q['key'] ?? ''])
     ->timeout(8)
-    ->get(config('services.bonplan.url') . '/v1/sites/zener/promotions', ['locale' => 'fr']);
+    ->get("{$link['scheme']}://{$link['host']}" . (isset($link['port']) ? ":{$link['port']}" : '') . $link['path'] . '/promotions', ['locale' => 'fr']);
 $promotions = $res->successful() ? $res->json('items') : [];
+$layout = $res->successful() ? $res->json('page') : null;
 ```
 
 Webhook signature check:

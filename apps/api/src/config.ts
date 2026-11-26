@@ -51,6 +51,11 @@ const ConfigSchema = z
     /** clamd over TCP. Required in production: ingested files are scanned before they are stored. */
     CLAMAV_HOST: z.string().optional(),
     CLAMAV_PORT: z.coerce.number().int().default(3310),
+
+    /** DeepL key for the editors' machine translation (a Free key ends with ":fx"). Unset = no button. */
+    DEEPL_API_KEY: z.string().optional(),
+    /** Override DeepL's address (tests); otherwise chosen from the key. */
+    DEEPL_API_URL: z.string().optional(),
   })
   .superRefine((c, ctx) => {
     if (c.NODE_ENV === 'production' && !c.VALKEY_URL) {

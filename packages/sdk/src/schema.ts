@@ -1709,6 +1709,95 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/translate/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Traduction automatique disponible ? */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            available: boolean;
+                            languages: string[];
+                            usage: {
+                                used: number;
+                                limit: number;
+                            } | null;
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/translate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Traduire des textes (DeepL), à relire avant d’enregistrer */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        texts: string[];
+                        source: string;
+                        target: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            texts: string[];
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/ingest/assets": {
         parameters: {
             query?: never;
@@ -2159,7 +2248,33 @@ export interface paths {
                                     ctaLabel: string | null;
                                     /** @default null */
                                     badge: string | null;
+                                    /** @default null */
+                                    imageAssetId: string | null;
                                     bodyHtml: string | null;
+                                    image: {
+                                        /** Format: uuid */
+                                        id: string;
+                                        /** @enum {string} */
+                                        bucket: "public" | "private";
+                                        mime: string;
+                                        size: number;
+                                        originalName: string | null;
+                                        width: number | null;
+                                        height: number | null;
+                                        placeholder: string | null;
+                                        variants: {
+                                            /** @enum {string} */
+                                            format: "webp" | "avif";
+                                            width: number;
+                                            height: number;
+                                            url: string;
+                                        }[];
+                                        url: string | null;
+                                        /** @enum {string} */
+                                        scanStatus: "pending" | "clean" | "infected" | "skipped";
+                                        /** Format: date-time */
+                                        createdAt: string;
+                                    } | null;
                                 }[];
                                 placements: {
                                     /** Format: uuid */
@@ -2225,6 +2340,8 @@ export interface paths {
                             ctaLabel?: string | null;
                             /** @default null */
                             badge?: string | null;
+                            /** @default null */
+                            imageAssetId?: string | null;
                         }[];
                         /** @default [] */
                         placements?: {
@@ -2298,7 +2415,33 @@ export interface paths {
                                 ctaLabel: string | null;
                                 /** @default null */
                                 badge: string | null;
+                                /** @default null */
+                                imageAssetId: string | null;
                                 bodyHtml: string | null;
+                                image: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    /** @enum {string} */
+                                    bucket: "public" | "private";
+                                    mime: string;
+                                    size: number;
+                                    originalName: string | null;
+                                    width: number | null;
+                                    height: number | null;
+                                    placeholder: string | null;
+                                    variants: {
+                                        /** @enum {string} */
+                                        format: "webp" | "avif";
+                                        width: number;
+                                        height: number;
+                                        url: string;
+                                    }[];
+                                    url: string | null;
+                                    /** @enum {string} */
+                                    scanStatus: "pending" | "clean" | "infected" | "skipped";
+                                    /** Format: date-time */
+                                    createdAt: string;
+                                } | null;
                             }[];
                             placements: {
                                 /** Format: uuid */
@@ -2401,7 +2544,33 @@ export interface paths {
                                 ctaLabel: string | null;
                                 /** @default null */
                                 badge: string | null;
+                                /** @default null */
+                                imageAssetId: string | null;
                                 bodyHtml: string | null;
+                                image: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    /** @enum {string} */
+                                    bucket: "public" | "private";
+                                    mime: string;
+                                    size: number;
+                                    originalName: string | null;
+                                    width: number | null;
+                                    height: number | null;
+                                    placeholder: string | null;
+                                    variants: {
+                                        /** @enum {string} */
+                                        format: "webp" | "avif";
+                                        width: number;
+                                        height: number;
+                                        url: string;
+                                    }[];
+                                    url: string | null;
+                                    /** @enum {string} */
+                                    scanStatus: "pending" | "clean" | "infected" | "skipped";
+                                    /** Format: date-time */
+                                    createdAt: string;
+                                } | null;
                             }[];
                             placements: {
                                 /** Format: uuid */
@@ -2467,6 +2636,8 @@ export interface paths {
                             ctaLabel?: string | null;
                             /** @default null */
                             badge?: string | null;
+                            /** @default null */
+                            imageAssetId?: string | null;
                         }[];
                         /** @default [] */
                         placements?: {
@@ -2540,7 +2711,33 @@ export interface paths {
                                 ctaLabel: string | null;
                                 /** @default null */
                                 badge: string | null;
+                                /** @default null */
+                                imageAssetId: string | null;
                                 bodyHtml: string | null;
+                                image: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    /** @enum {string} */
+                                    bucket: "public" | "private";
+                                    mime: string;
+                                    size: number;
+                                    originalName: string | null;
+                                    width: number | null;
+                                    height: number | null;
+                                    placeholder: string | null;
+                                    variants: {
+                                        /** @enum {string} */
+                                        format: "webp" | "avif";
+                                        width: number;
+                                        height: number;
+                                        url: string;
+                                    }[];
+                                    url: string | null;
+                                    /** @enum {string} */
+                                    scanStatus: "pending" | "clean" | "infected" | "skipped";
+                                    /** Format: date-time */
+                                    createdAt: string;
+                                } | null;
                             }[];
                             placements: {
                                 /** Format: uuid */

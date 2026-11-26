@@ -1,6 +1,6 @@
 import { createHmac } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
-import { bonPlanTags, createBonPlanClient, mergeSections, withFallback } from '../src/index.js';
+import { bonPlanTags, createBonPlanClient, mergeSections, parseConnectionLink, withFallback } from '../src/index.js';
 import { verifyBonPlanSignature } from '../src/webhooks.js';
 
 const sign = (secret: string, t: number, body: string) =>
@@ -48,6 +48,27 @@ describe('client', () => {
     expect(calls[0]!.next).toEqual({ revalidate: 60, tags: ['bonplan:diwa', 'bonplan:diwa:promotions'] });
     await expect(c.getSite()).rejects.toMatchObject({ name: 'BonPlanError', status: 401, code: 'invalid_key' });
     expect(await withFallback(() => c.getSite(), null)).toBeNull();
+  });
+});
+
+describe('connection link', () => {
+  it('parses the link from the admin and uses it', async () => {
+    expect(parseConnectionLink('https://api.test/bp/v1/sites/diwa-intl?key=pk_live_x')).toEqual({
+      baseUrl: 'https://api.test/bp',
+      site: 'diwa-intl',
+      key: 'pk_live_x',
+    });
+    expect(() => parseConnectionLink('https://api.test/v1/sites/diwa')).toThrow();
+    expect(() => parseConnectionLink('not a url')).toThrow();
+
+    const calls: { url: string; key: string | null }[] = [];
+    const fake = async (req: Request) => {
+      calls.push({ url: req.url, key: req.headers.get('x-bonplan-key') });
+      return Response.json({ locale: 'fr', items: [], nextCursor: null });
+    };
+    const c = createBonPlanClient({ link: 'https://api.test/v1/sites/pgs?key=pk_live_y', fetch: fake });
+    await c.listPromotions();
+    expect(calls[0]).toEqual({ url: 'https://api.test/v1/sites/pgs/promotions', key: 'pk_live_y' });
   });
 });
 

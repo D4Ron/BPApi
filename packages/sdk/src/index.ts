@@ -23,14 +23,23 @@ export type BonPlanPromotion = BonPlanPromotionList['items'][number];
 export type BonPlanArticleList = Awaited<ReturnType<BonPlanClient['listArticles']>>;
 export type BonPlanArticleSummary = BonPlanArticleList['items'][number];
 export type BonPlanArticle = Awaited<ReturnType<BonPlanClient['getArticle']>>;
+/** The page layout set for the site in the admin (texts: null = keep the site's own text). */
+export type BonPlanPage = BonPlanPromotionList['page'];
 
 type ListQuery = { section?: string; locale?: string; cursor?: string; limit?: number };
 
-export type BonPlanClientOptions = {
+type Connection = {
   baseUrl: string;
   site: string;
   /** Publishable key (`pk_…`). Never put a secret key (`sk_…`) in a browser. */
   key: string;
+};
+
+/**
+ * Either the connection link generated in the admin (Sites → the site → Connexion du site), e.g.
+ * `https://api.example/v1/sites/diwa?key=pk_…`, or its three parts.
+ */
+export type BonPlanClientOptions = (Connection | { link: string }) & {
   locale?: string;
   fetch?: (input: Request, init?: RequestInit) => Promise<Response>;
   /** Next.js data-cache options; tags are added per call so webhooks can revalidate them. */
@@ -61,7 +70,22 @@ export function bonPlanTags(site: string, type?: 'promotion' | 'article', id?: s
   ];
 }
 
-export function createBonPlanClient(opts: BonPlanClientOptions) {
+/** Splits a connection link into the API address, the site and its publishable key. */
+export function parseConnectionLink(link: string): Connection {
+  let u: URL;
+  try {
+    u = new URL(link);
+  } catch {
+    throw new Error('Bon Plan: invalid connection link');
+  }
+  const m = u.pathname.match(/^(.*)\/v1\/sites\/([^/]+)\/?$/);
+  const key = u.searchParams.get('key');
+  if (!m || !key) throw new Error('Bon Plan: the connection link must look like https://…/v1/sites/<site>?key=pk_…');
+  return { baseUrl: u.origin + m[1], site: decodeURIComponent(m[2]!), key };
+}
+
+export function createBonPlanClient(options: BonPlanClientOptions) {
+  const opts = { ...options, ...('link' in options ? parseConnectionLink(options.link) : options) };
   const baseFetch = opts.fetch ?? ((input: Request, init?: RequestInit) => globalThis.fetch(input, init));
   const client = createClient<paths>({
     baseUrl: opts.baseUrl.replace(/\/+$/, ''),

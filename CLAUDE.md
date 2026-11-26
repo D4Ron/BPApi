@@ -113,7 +113,7 @@ BonPlanAPI/
 | API (and `/admin`)    | 4100                                                                                          |
 | Admin Vite dev server | 4101                                                                                          |
 | Postgres              | 5545 (5441 sits in a Hyper-V reserved range on this machine; override with `BONPLAN_PG_PORT`) |
-| Valkey                | 6391                                                                                          |
+| Valkey                | 6290 (6305–7560 are reserved by Hyper-V on this machine; override with `BONPLAN_VALKEY_PORT`) |
 | MinIO                 | 9110 (API), 9111 (console)                                                                    |
 | Mailpit               | 8035 (UI), 1035 (SMTP)                                                                        |
 | ClamAV                | 3310, internal to compose only                                                                |
@@ -423,6 +423,7 @@ Choices made while building that this brief did not settle, or that differ from 
 - **Seed sections** match each site's current URLs: Bonici `/bon-plan/actualites`; Daba and atogo use `routeBase: /` with `/actualites`. The Bonici and atogo importers import news only.
 - **Layout from the admin, one-link setup (2026-11-23).** At Ronald's request the "Bons Plans & ZenCard" page layout is set per site in the admin (promotions module setting `page`: options and texts per language, returned as `page` with the promotions; still data, never markup). Each site connects with one `BONPLAN_URL` connection link. Editors have a live preview (thumbnail and full view, rendered by `POST /v1/admin/preview/markdown`). Bonici and atogo lost their Appels d'offre (atogo keeps "Réponses AO" read-only as an archive) and gained a Bons plans page; their Articles module is seeded off until their news is imported.
 - **Diwa International (2026-11-23)** (`Diwa International/`: backend, frontend, mobile repos) is site `diwa-intl`; its React frontend got a new `/bons-plans` page (it had none) in its own theme, light and dark.
+- **Translation (2026-11-24).** Editors can fill a language from another with DeepL (`POST /v1/admin/translate`, key `DEEPL_API_KEY` on the server only; a Free key ends with `:fx`); the result is a draft to review. A poster can have its own image per language (`promotion_translations.image_asset_id`, migration 0003); the public API returns it for that language, else the promotion's image.
 - **2FA is optional (2026-11-23),** at Ronald's request, unlike §3/§6. Users turn TOTP on or off in Mon compte → Sécurité (turning it off asks for the password and is audited); an enrolled user is always asked for a code at sign-in. `ADMIN_TOTP_REQUIRED=true` restores the brief's rule: super admins must enrol and cannot turn it off.
 - **TOTP enrolment** shows the secret and `otpauth://` URL for manual entry; there is no QR code yet.
 - **Webhook secrets** are generated on demand from the admin (Sites → Régénérer le secret), shown once, and stored AES-256-GCM-encrypted. Deliveries for a site without a secret are recorded as failed.

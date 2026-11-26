@@ -15,6 +15,15 @@ const messages = {
   },
   insufficient_scope: { fr: "Cette clé n'a pas la portée requise.", en: 'This key lacks the required scope.' },
   infected_file: { fr: "Fichier refusé par l'antivirus.", en: 'File rejected by the antivirus.' },
+  translation_unavailable: {
+    fr: 'Traduction automatique non configurée (clé DeepL absente).',
+    en: 'Machine translation is not configured (no DeepL key).',
+  },
+  translation_failed: { fr: 'Le service de traduction ne répond pas.', en: 'The translation service failed.' },
+  translation_quota: {
+    fr: 'Quota mensuel de traduction atteint.',
+    en: 'Monthly translation quota reached.',
+  },
   av_unavailable: {
     fr: 'Analyse antivirus indisponible, réessayez plus tard.',
     en: 'Antivirus scanning is unavailable, try again later.',
@@ -57,6 +66,7 @@ const titles: Record<number, string> = {
   422: 'Unprocessable Content',
   429: 'Too Many Requests',
   500: 'Internal Server Error',
+  502: 'Bad Gateway',
 };
 
 export class AppError extends Error {
