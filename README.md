@@ -114,7 +114,7 @@ from the browser (their origin must be in the site's allowlist); Next.js and Dja
 | PGS (`pgs`)                      | `PGS`, `pages/BonPlan.tsx`                                       | promotions | `VITE_BONPLAN_*`          |
 | PLS (`pls`)                      | `PLS`, `main.jsx` → `BonPlanPage`                                | promotions | `VITE_BONPLAN_*`          |
 | TRFS (`trfs`)                    | `TRFS`, `pages/BonPlan.jsx`                                      | promotions | `VITE_BONPLAN_*`          |
-| Zener (`zener`)                  | `Zener/Reference/Zener/frontend`, `pages/BonPlan.jsx`            | promotions | `VITE_BONPLAN_*`          |
+| Zener (`zener`)                  | `Zener/ZenerTogo/frontend` (XB19/ZenerTogo), `pages/BonPlan.jsx` | promotions | `VITE_BONPLAN_URL`        |
 | Zener (`zener`)                  | `Zener/kbs/kbs/frontend`, `nos-solutions/[segment]` (bons-plans) | cards      | `BONPLAN_*`               |
 | Daba (`daba`)                    | `daba/daba/frontend` (XB19/daba), `pages/Deals.jsx`              | promotions | `BONPLAN_URL` (build arg) |
 | Diwa (`diwa`)                    | `Diwa Industries/web`, `[locale]/bons-plans`                     | promotions | `BONPLAN_*`               |
